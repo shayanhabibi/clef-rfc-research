@@ -2,13 +2,15 @@
 
 ## What the proofs cover
 
-The model of [Language](Clef.RFC0004.Language.html) has integer variables, pure and total
-expressions, primitive operations with requirements, sequencing, branches, loops with invariants,
-`prove`, an executable check, and calls to functions that carry `require`, `ensure` and
-`modifies`. Calls may be recursive. Arguments pass through shared variables. Its semantics counts
-the checks a run executes. [Collections](Clef.RFC0004.Collections.html) and
-[Purity](Clef.RFC0004.Purity.html) add two smaller models of their own: lists with function values
-that carry contracts, and a contract-expression language with division and output.
+The model of [Language](Clef.RFC0004.Language.html) has integer variables, pure expressions whose
+division is total, primitive operations with requirements, sequencing, branches, loops with
+invariants, `prove`, an executable check, and calls to functions that carry `require`, `ensure`
+and `modifies`. Calls may be recursive. Arguments pass through shared variables. Its semantics
+counts the checks a run executes. [Definedness](Clef.RFC0004.Definedness.html) reads the same
+programs with division undefined at zero, which is what they mean.
+[Collections](Clef.RFC0004.Collections.html) and [Purity](Clef.RFC0004.Purity.html) add two
+smaller models of their own: lists with function values that carry contracts, and a
+contract-expression language with division and output.
 
 The costs are counted in the model's units. Emitted instructions are executed checks, emitted
 storage is checks and statement nodes, compiler storage is facts, expression nodes and
@@ -51,6 +53,11 @@ instruction, a byte or a second. Every theorem below is about these units.
 | A requirement that holds may be erased whatever it does | Refuted: `effectful_requirement_erasure_falsified`. Proved for requirements without output: `silent_requirement_erasable` |
 | Requirements checked in order, each guarded by those before it, are defined | Proved: `ordered_requirements_defined`, `guarded_requirement_defined`. Refuted without the guard: `undefined_requirement_falsified` |
 | A proof obligation over the core language has no run-time form | Proved: `pure_total_requirements_erasable`, `core_contracts_are_language_expressions` |
+| The elaborator, reasoning in total arithmetic, is sound for what a program means when every expression is defined: the emitted program never goes wrong and refines the source, with division undefined at zero | Proved: `defined_programs_agree`, `defined_contracts_never_go_wrong`, `defined_contracts_refine`. Met by a function whose `require` divides, elaborated with no check: `dividing_requirement_costs_nothing` |
+| The same holds for every program | Refuted: `never_wrong_without_the_rule_falsified`, `refinement_without_the_rule_falsified`. The elaborator emits a check that divides by zero (`emitted_check_divides_by_zero`), and constant folding proves a contract with no value (`folding_proves_an_undefined_contract`) |
+| A pass over the syntax decides definedness, with no solver | Proved: `checked_contracts_are_defined`, which accepts `x <> 0 && 10 / x > 2` and refuses `10 / x > 2` (`unguarded_requirement_refused`) |
+| The syntactic rule accepts every defined contract | Refuted: `syntactic_rule_is_incomplete` |
+| A prover settles definedness through a definedness condition that is exact | Proved: `definedness_condition_is_exact`, `proved_definedness_is_definedness` |
 | A requirement reading a random source is a contract | Refuted: `random_requirement_falsified` |
 | The cost units of the model match instructions and bytes of the Clef compiler | Not proved. A check is counted as one unit, and solver time is a cost the model is given, not one it measures |
 | Heap, aliasing, closures and effects in the core language | Not modelled. Frames are over variables only |
@@ -59,6 +66,10 @@ instruction, a byte or a second. Every theorem below is about these units.
 | `old E` and two-state postconditions | Not modelled |
 | Evidence stored across compilations, and its invalidation when a contract changes | Not modelled |
 | Total correctness of elaborated programs | Not proved inside the elaborator. Partial correctness is proved there, and [Induction](Clef.RFC0004.Induction.html) proves what a measure adds separately |
+| Calls inside a contract expression | Not modelled. Expressions have no calls. [Induction](Clef.RFC0004.Induction.html) shows that a partially correct contract used as a lemma proves false, which is why such a call needs `decreases` |
+| Output inside the elaborator | Not modelled. The core semantics has no output, so the purity rule is proved only in the language of [Purity](Clef.RFC0004.Purity.html) |
+| Definedness over the states where an expression is evaluated, rather than every state | Not modelled. The rule asks for every state, which is stronger, and decided once per expression |
+| Fixed-width integers, and overflow inside a check | Not modelled. Integers are unbounded, as in the platform-predicate fragment |
 
 No theorem here depends on an axiom or on a `Spec` module.
 
@@ -112,6 +123,11 @@ these.
   ([Numeric Selection §4](https://clef-lang.com/spec/draft/numeric-selection/#4-quoted-range-laws)),
   and the platform-predicate fragment excludes general calls and mutable bindings. These are the
   restrictions [Purity](Clef.RFC0004.Purity.html) argues for.
+- **Division by zero is undecided, not false.** In the platform-predicate fragment a division by
+  zero leaves the predicate undecided. That is the partial reading of
+  [Definedness](Clef.RFC0004.Definedness.html), in which such a contract has no value and is neither
+  proved nor refuted. The definedness rule is what keeps a contract from being undecided in any
+  state.
 - **Reuse carries premises.** Reused evidence must have its premises established at each use or
   kept as hypotheses (conformance §6.1, items 1 and 2). A stored contract is exactly that: the
   callee's `require` is the premise, discharged at every call.
@@ -136,6 +152,9 @@ these.
    accepted, but two implementations of different strength can disagree.
 5. **Partial contracts are not lemmas.** A function used inside a contract needs `decreases`, or a
    contract could rest on a call that never returns (`partial_contract_as_fact_falsified`).
+6. **The definedness rule refuses defined contracts.** `0 <= x && 10 / (x + 1) > 2` has a value in
+   every state, and the syntactic rule refuses it (`syntactic_rule_is_incomplete`). Such a
+   contract needs a prover for its definedness condition, or a rewrite.
 
 ## Alternatives
 
@@ -148,6 +167,7 @@ these.
 | Path-exact facts at every join | `2^k` environments after `k` branches |
 | Unrolling loops to a fixed depth | Code linear in the depth, and no unbounded loop settled |
 | Refinement or dependent types | The same obligations, moved into types. Heavier to write, and a separate RFC |
+| An undefined contract read as false, its definedness proved at each use | Accepts `require (10 / x > 2)` as `x <> 0 && 10 / x > 2`. Costs a definedness obligation at every use instead of one per contract, and under `Check` a test of the divisor inside the emitted check. Not modelled |
 
 ## Impact and migration
 
@@ -174,4 +194,8 @@ spelling through quotations such as `require <@ index < 5 @>`, which needs no ne
    library proves once and exports.
 10. **Inferred postconditions.** Whether the compiler should infer `ensure` as well as `require`,
     and whether the storage that costs is worth it.
+11. **The integers of a contract.** Whether contract arithmetic is mathematical, as in the
+    platform-predicate fragment, or uses the program's widths. An erased contract can be
+    mathematical at no cost. A `check` runs, so it needs wider arithmetic or obligations of its own
+    that its arithmetic does not overflow.
 *)

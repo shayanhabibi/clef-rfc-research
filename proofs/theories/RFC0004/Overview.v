@@ -81,7 +81,8 @@ saves and what it costs, against the alternative the
 | Facts about a collection | One quantified fact | Storage: one fact, against one per element and none that serves an unknown length. A check per element after `filter` | Nothing | [Collections](Clef.RFC0004.Collections.html) |
 | A loop | `invariant` | Three obligations for any number of iterations, and no growth of the code | One stored expression | [Induction](Clef.RFC0004.Induction.html) |
 | Recursion | The contract as its own hypothesis, and `decreases` where totality matters | One check of the body, whatever the depth | One stored measure | [Elaboration](Clef.RFC0004.Elaboration.html), [Induction](Clef.RFC0004.Induction.html) |
-| What a contract may contain | Pure, total and defined, checked in order | Erasure is sound, so nothing runs | A definedness check, left to right | [Purity](Clef.RFC0004.Purity.html) |
+| What a contract may contain | Pure, and defined in every state, each part guarded by the ones before it | Erasure is sound, and the elaborator's total arithmetic is sound for what the program means | One pass over each contract where it is written, with no solver. Some defined contracts are refused, or need a prover | [Purity](Clef.RFC0004.Purity.html), [Definedness](Clef.RFC0004.Definedness.html) |
+| A function used as a lemma | Total: `decreases` | A contract that cannot prove false | One stored measure, and its obligation | [Induction](Clef.RFC0004.Induction.html) |
 | What a call may write | `modifies`, declared or inferred | The checks that forgotten facts would need | One list of variables per function, and a footprint test per fact | [Elaboration](Clef.RFC0004.Elaboration.html) |
 
 ## What the proofs establish
@@ -97,7 +98,9 @@ saves and what it costs, against the alternative the
 | Exact joins cost an environment per path; the interval hull is the cheapest sound join and loses facts | [Paths](Clef.RFC0004.Paths.html) |
 | A quantified fact replaces per-element facts and per-element checks | [Collections](Clef.RFC0004.Collections.html) |
 | An invariant settles a loop that no unrolling settles; a measure makes a recursive contract total | [Induction](Clef.RFC0004.Induction.html) |
-| Only pure, total, defined contracts may be erased | [Purity](Clef.RFC0004.Purity.html) |
+| Only pure, defined contracts may be erased | [Purity](Clef.RFC0004.Purity.html) |
+| The elaborator, reasoning in total arithmetic, is sound for contracts that divide when every expression is defined, and is not sound without that rule | [Definedness](Clef.RFC0004.Definedness.html) |
+| A partially correct contract used as a lemma can prove false | [Induction](Clef.RFC0004.Induction.html) |
 
 ## How to read this RFC
 
@@ -111,6 +114,7 @@ saves and what it costs, against the alternative the
 | [Collections](Clef.RFC0004.Collections.html) | Quantified facts, collection laws and higher-order contracts |
 | [Induction](Clef.RFC0004.Induction.html) | Loop invariants, unrolling, recursion and termination |
 | [Purity](Clef.RFC0004.Purity.html) | What may appear inside a contract |
+| [Definedness](Clef.RFC0004.Definedness.html) | Contracts that divide: the partial reading, the rule that makes the elaborator sound for it, and how the rule is decided |
 | [Discussion](Clef.RFC0004.Discussion.html) | What the proofs do not cover, how the design meets the specification, drawbacks, alternatives and open questions |
 
 The research note

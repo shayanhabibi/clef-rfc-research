@@ -22,11 +22,15 @@ let f (x: int) =
 ```
 
 The model is a small language of contract expressions, separate from the expressions of
-[Language](Clef.RFC0004.Language.html) and larger than them: it has division, which may be
-undefined, and `print`, which emits a value to the output of the run. Its integers stand for
-truth values too: zero is false and every other value is true. Its fragment with neither
-translates into the expressions of `Language` and means what the translation means, which
-`core_contracts_are_language_expressions` shows.
+[Language](Clef.RFC0004.Language.html). Its division is undefined at zero, where the division of
+`Language` is total, and it has `print`, which emits a value to the output of the run. Its integers
+stand for truth values too: zero is false and every other value is true. Its fragment with neither
+division nor output translates into the expressions of `Language` and means what the translation
+means, which `core_contracts_are_language_expressions` shows.
+
+This module states each rule in a language small enough to show why it is needed.
+[Definedness](Clef.RFC0004.Definedness.html) carries the definedness rule to the programs of
+[Language](Clef.RFC0004.Language.html), and proves the elaborator sound under it.
 *)
 
 (**md ## Contract expressions *)
@@ -207,6 +211,8 @@ Qed.
 A requirement with a division is defined only where the divisor is not zero. The rule below lets
 a requirement divide by a variable only when a requirement before it, or the left operand of an
 `&&` around it, has shown that variable nonzero. It is a pass over the syntax and asks no solver.
+[Definedness](Clef.RFC0004.Definedness.html) states the same rule over the expressions the
+elaborator reads.
 *)
 
 (** The variables a requirement shows to be nonzero when it holds: `x <> 0`, and both sides of
@@ -499,7 +505,9 @@ Qed.
 Every run of `SProve b` executes no check and either leaves the state as it was or goes wrong.
 Where `b` holds, its runs are exactly the runs of `SSkip`. So once the compiler has discharged
 the obligation, erasing it changes no run: it costs nothing in emitted instructions or emitted
-storage. No side condition about effects or definedness is needed, because `bexp` has neither.
+storage. No side condition about effects is needed, because `bexp` has none, and none about
+definedness, because this theorem is about the total reading.
+[Definedness](Clef.RFC0004.Definedness.html) says what the partial reading adds.
 
 - [b:] the obligation.
 *)

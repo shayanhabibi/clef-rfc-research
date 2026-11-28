@@ -44,6 +44,12 @@ Definition update (st : state) (x : var) (v : Z) : state :=
 Arithmetic and Boolean expressions are pure and total: evaluating one cannot fail, loop or change
 the state. Contract expressions in this RFC are drawn from this language, which is the restriction
 [Purity](Clef.RFC0004.Purity.html) argues for.
+
+Division here is Rocq's total division, in which `x / 0` is `0`. That is not what division means in
+Clef, where a zero divisor is an error. The elaborator reasons in this total reading.
+[Definedness](Clef.RFC0004.Definedness.html) gives the partial reading, in which a division by zero
+has no value. It proves that reasoning in the total reading is sound for the partial one when every
+expression a program contains is defined, and that it is not sound without that rule.
 *)
 
 Inductive aexp : Type :=
@@ -51,7 +57,8 @@ Inductive aexp : Type :=
 | AVar (x : var)
 | AAdd (a b : aexp)
 | ASub (a b : aexp)
-| AMul (a b : aexp).
+| AMul (a b : aexp)
+| ADiv (a b : aexp).
 
 Inductive bexp : Type :=
 | BTrue
@@ -71,6 +78,7 @@ Fixpoint aeval (st : state) (a : aexp) : Z :=
   | AAdd a b => aeval st a + aeval st b
   | ASub a b => aeval st a - aeval st b
   | AMul a b => aeval st a * aeval st b
+  | ADiv a b => aeval st a / aeval st b
   end.
 
 (** The value of a Boolean expression in a state. *)
@@ -99,7 +107,7 @@ Fixpoint avars (a : aexp) : list var :=
   match a with
   | ANum _ => []
   | AVar x => [x]
-  | AAdd a b | ASub a b | AMul a b => avars a ++ avars b
+  | AAdd a b | ASub a b | AMul a b | ADiv a b => avars a ++ avars b
   end.
 
 Fixpoint bvars (b : bexp) : list var :=
@@ -194,6 +202,7 @@ Fixpoint asubst (x : var) (e : aexp) (a : aexp) : aexp :=
   | AAdd a b => AAdd (asubst x e a) (asubst x e b)
   | ASub a b => ASub (asubst x e a) (asubst x e b)
   | AMul a b => AMul (asubst x e a) (asubst x e b)
+  | ADiv a b => ADiv (asubst x e a) (asubst x e b)
   end.
 
 Fixpoint bsubst (x : var) (e : aexp) (b : bexp) : bexp :=

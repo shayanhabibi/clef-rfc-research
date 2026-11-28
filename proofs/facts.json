@@ -19,15 +19,16 @@
     "theories/RFC0003/Measures.v": "33a01f5692c9c90089eba518dc4d3f7d",
     "theories/RFC0003/Overview.v": "d14ec21533d52dad86a82fde9086709a",
     "theories/RFC0004/Collections.v": "f6e71de43108404c792c717ac68dfc03",
+    "theories/RFC0004/Definedness.v": "08077c923aabdec29b2d61c89f6cb24e",
     "theories/RFC0004/Discharge.v": "b08398c77e516d9ca1c784edc021cc5f",
-    "theories/RFC0004/Discussion.v": "a214e11b2f477c7b07ad458615910774",
+    "theories/RFC0004/Discussion.v": "b0ab1a97b13acbe4390175049bb5b911",
     "theories/RFC0004/Elaboration.v": "56e961b56f6a8ab1bb0e5403de3ff04b",
     "theories/RFC0004/Induction.v": "edd86b8da5325971c6f559cc7c25c8e7",
     "theories/RFC0004/Inference.v": "c168b476f0613d7d00e477ae211b4175",
-    "theories/RFC0004/Language.v": "53ad5a8551bd25ed7d4ba8dc0ece47fe",
-    "theories/RFC0004/Overview.v": "4c532cc9101b76febef737c3819b092b",
+    "theories/RFC0004/Language.v": "c144754e1c8baedac7e07b6de8eea5ff",
+    "theories/RFC0004/Overview.v": "f5a8264ba9800de86011c0a11414b4a4",
     "theories/RFC0004/Paths.v": "ef7c40dd5764681708e2978d5c32f57a",
-    "theories/RFC0004/Purity.v": "47eb3a8a3973648893f6a0f7b3900e5a",
+    "theories/RFC0004/Purity.v": "4469eb307c54d84d29e73b13ee6c8f75",
     "theories/Spec/Runtime.v": "08995eb04b8716d1cc3c9c69ef08783b",
     "theories/Spec/Types.v": "505927e23c38f2d5e19cb91f17f8f865",
     "theories/Spec/Witnesses.v": "ba3453af70cda2fd69ffaa0a14a96fbe"
@@ -5368,6 +5369,724 @@
       },
       "assumptions": "closed"
     },
+    "Clef.RFC0004.Definedness.PAssert": {
+      "type": "forall (P : Language.program) (st : Language.state)\n  (b : Language.bexp),\nDefinedness.beval_p st b = Some true ->\nDefinedness.pexec P (Language.SAssert b) st (Language.Done st) 1",
+      "binders": {
+        "P": "Language.program",
+        "b": "Language.bexp",
+        "st": "Language.state"
+      }
+    },
+    "Clef.RFC0004.Definedness.PAssertTrap": {
+      "type": "forall (P : Language.program) (st : Language.state)\n  (b : Language.bexp),\nDefinedness.beval_p st b = Some false ->\nDefinedness.pexec P (Language.SAssert b) st Language.Trap 1",
+      "binders": {
+        "P": "Language.program",
+        "b": "Language.bexp",
+        "st": "Language.state"
+      }
+    },
+    "Clef.RFC0004.Definedness.PAssertUndefined": {
+      "type": "forall (P : Language.program) (st : Language.state)\n  (b : Language.bexp),\nDefinedness.beval_p st b = None ->\nDefinedness.pexec P (Language.SAssert b) st Language.Wrong 1",
+      "binders": {
+        "P": "Language.program",
+        "b": "Language.bexp",
+        "st": "Language.state"
+      }
+    },
+    "Clef.RFC0004.Definedness.PAssign": {
+      "type": "forall (P : Language.program) (st : Language.state) \n  (x : Language.var) (a : Language.aexp) (v : BinNums.Z),\nDefinedness.aeval_p st a = Some v ->\nDefinedness.pexec P (Language.SAssign x a) st\n  (Language.Done (Language.update st x v)) 0",
+      "binders": {
+        "P": "Language.program",
+        "a": "Language.aexp",
+        "st": "Language.state",
+        "v": "BinNums.Z",
+        "x": "Language.var"
+      }
+    },
+    "Clef.RFC0004.Definedness.PAssignUndefined": {
+      "type": "forall (P : Language.program) (st : Language.state) \n  (x : Language.var) (a : Language.aexp),\nDefinedness.aeval_p st a = None ->\nDefinedness.pexec P (Language.SAssign x a) st Language.Wrong 0",
+      "binders": {
+        "P": "Language.program",
+        "a": "Language.aexp",
+        "st": "Language.state",
+        "x": "Language.var"
+      }
+    },
+    "Clef.RFC0004.Definedness.PCall": {
+      "type": "forall (P : Language.program) (st st' : Language.state) (f n : nat),\nDefinedness.beval_p st (Language.pre (P f)) = Some true ->\nDefinedness.pexec P (Language.body (P f)) st (Language.Done st') n ->\nDefinedness.beval_p st' (Language.post (P f)) = Some true ->\nDefinedness.pexec P (Language.SCall f) st (Language.Done st') n",
+      "binders": {
+        "P": "Language.program",
+        "f": "nat",
+        "n": "nat",
+        "st": "Language.state",
+        "st'": "Language.state"
+      }
+    },
+    "Clef.RFC0004.Definedness.PCallBroken": {
+      "type": "forall (P : Language.program) (st st' : Language.state) (f n : nat),\nDefinedness.beval_p st (Language.pre (P f)) = Some true ->\nDefinedness.pexec P (Language.body (P f)) st (Language.Done st') n ->\nDefinedness.beval_p st' (Language.post (P f)) <> Some true ->\nDefinedness.pexec P (Language.SCall f) st Language.Wrong n",
+      "binders": {
+        "P": "Language.program",
+        "f": "nat",
+        "n": "nat",
+        "st": "Language.state",
+        "st'": "Language.state"
+      }
+    },
+    "Clef.RFC0004.Definedness.PCallStop": {
+      "type": "forall (P : Language.program) (st : Language.state)\n  (o : Language.outcome) (f n : nat),\nDefinedness.beval_p st (Language.pre (P f)) = Some true ->\nDefinedness.pexec P (Language.body (P f)) st o n ->\nLanguage.stops o -> Definedness.pexec P (Language.SCall f) st o n",
+      "binders": {
+        "P": "Language.program",
+        "f": "nat",
+        "n": "nat",
+        "o": "Language.outcome",
+        "st": "Language.state"
+      }
+    },
+    "Clef.RFC0004.Definedness.PCallWrong": {
+      "type": "forall (P : Language.program) (st : Language.state) (f : nat),\nDefinedness.beval_p st (Language.pre (P f)) <> Some true ->\nDefinedness.pexec P (Language.SCall f) st Language.Wrong 0",
+      "binders": {
+        "P": "Language.program",
+        "f": "nat",
+        "st": "Language.state"
+      }
+    },
+    "Clef.RFC0004.Definedness.PIfFalse": {
+      "type": "forall (P : Language.program) (st : Language.state)\n  (o : Language.outcome) (b : Language.bexp) \n  (c1 c2 : Language.stmt) (n : nat),\nDefinedness.beval_p st b = Some false ->\nDefinedness.pexec P c2 st o n ->\nDefinedness.pexec P (Language.SIf b c1 c2) st o n",
+      "binders": {
+        "P": "Language.program",
+        "b": "Language.bexp",
+        "c1": "Language.stmt",
+        "c2": "Language.stmt",
+        "n": "nat",
+        "o": "Language.outcome",
+        "st": "Language.state"
+      }
+    },
+    "Clef.RFC0004.Definedness.PIfTrue": {
+      "type": "forall (P : Language.program) (st : Language.state)\n  (o : Language.outcome) (b : Language.bexp) \n  (c1 c2 : Language.stmt) (n : nat),\nDefinedness.beval_p st b = Some true ->\nDefinedness.pexec P c1 st o n ->\nDefinedness.pexec P (Language.SIf b c1 c2) st o n",
+      "binders": {
+        "P": "Language.program",
+        "b": "Language.bexp",
+        "c1": "Language.stmt",
+        "c2": "Language.stmt",
+        "n": "nat",
+        "o": "Language.outcome",
+        "st": "Language.state"
+      }
+    },
+    "Clef.RFC0004.Definedness.PIfUndefined": {
+      "type": "forall (P : Language.program) (st : Language.state)\n  (b : Language.bexp) (c1 c2 : Language.stmt),\nDefinedness.beval_p st b = None ->\nDefinedness.pexec P (Language.SIf b c1 c2) st Language.Wrong 0",
+      "binders": {
+        "P": "Language.program",
+        "b": "Language.bexp",
+        "c1": "Language.stmt",
+        "c2": "Language.stmt",
+        "st": "Language.state"
+      }
+    },
+    "Clef.RFC0004.Definedness.PPrim": {
+      "type": "forall (P : Language.program) (st : Language.state) \n  (x : Language.var) (r : Language.bexp) (a : Language.aexp)\n  (v : BinNums.Z),\nDefinedness.beval_p st r = Some true ->\nDefinedness.aeval_p st a = Some v ->\nDefinedness.pexec P (Language.SPrim x r a) st\n  (Language.Done (Language.update st x v)) 0",
+      "binders": {
+        "P": "Language.program",
+        "a": "Language.aexp",
+        "r": "Language.bexp",
+        "st": "Language.state",
+        "v": "BinNums.Z",
+        "x": "Language.var"
+      }
+    },
+    "Clef.RFC0004.Definedness.PPrimUndefined": {
+      "type": "forall (P : Language.program) (st : Language.state) \n  (x : Language.var) (r : Language.bexp) (a : Language.aexp),\nDefinedness.beval_p st r = Some true ->\nDefinedness.aeval_p st a = None ->\nDefinedness.pexec P (Language.SPrim x r a) st Language.Wrong 0",
+      "binders": {
+        "P": "Language.program",
+        "a": "Language.aexp",
+        "r": "Language.bexp",
+        "st": "Language.state",
+        "x": "Language.var"
+      }
+    },
+    "Clef.RFC0004.Definedness.PPrimWrong": {
+      "type": "forall (P : Language.program) (st : Language.state) \n  (x : Language.var) (r : Language.bexp) (a : Language.aexp),\nDefinedness.beval_p st r <> Some true ->\nDefinedness.pexec P (Language.SPrim x r a) st Language.Wrong 0",
+      "binders": {
+        "P": "Language.program",
+        "a": "Language.aexp",
+        "r": "Language.bexp",
+        "st": "Language.state",
+        "x": "Language.var"
+      }
+    },
+    "Clef.RFC0004.Definedness.PProve": {
+      "type": "forall (P : Language.program) (st : Language.state)\n  (b : Language.bexp),\nDefinedness.beval_p st b = Some true ->\nDefinedness.pexec P (Language.SProve b) st (Language.Done st) 0",
+      "binders": {
+        "P": "Language.program",
+        "b": "Language.bexp",
+        "st": "Language.state"
+      }
+    },
+    "Clef.RFC0004.Definedness.PProveWrong": {
+      "type": "forall (P : Language.program) (st : Language.state)\n  (b : Language.bexp),\nDefinedness.beval_p st b <> Some true ->\nDefinedness.pexec P (Language.SProve b) st Language.Wrong 0",
+      "binders": {
+        "P": "Language.program",
+        "b": "Language.bexp",
+        "st": "Language.state"
+      }
+    },
+    "Clef.RFC0004.Definedness.PSeq": {
+      "type": "forall (P : Language.program) (st st1 : Language.state)\n  (o : Language.outcome) (c1 c2 : Language.stmt) \n  (n1 n2 : nat),\nDefinedness.pexec P c1 st (Language.Done st1) n1 ->\nDefinedness.pexec P c2 st1 o n2 ->\nDefinedness.pexec P (Language.SSeq c1 c2) st o (n1 + n2)",
+      "binders": {
+        "P": "Language.program",
+        "c1": "Language.stmt",
+        "c2": "Language.stmt",
+        "n1": "nat",
+        "n2": "nat",
+        "o": "Language.outcome",
+        "st": "Language.state",
+        "st1": "Language.state"
+      }
+    },
+    "Clef.RFC0004.Definedness.PSeqStop": {
+      "type": "forall (P : Language.program) (st : Language.state)\n  (o : Language.outcome) (c1 c2 : Language.stmt) \n  (n : nat),\nDefinedness.pexec P c1 st o n ->\nLanguage.stops o -> Definedness.pexec P (Language.SSeq c1 c2) st o n",
+      "binders": {
+        "P": "Language.program",
+        "c1": "Language.stmt",
+        "c2": "Language.stmt",
+        "n": "nat",
+        "o": "Language.outcome",
+        "st": "Language.state"
+      }
+    },
+    "Clef.RFC0004.Definedness.PSkip": {
+      "type": "forall (P : Language.program) (st : Language.state),\nDefinedness.pexec P Language.SSkip st (Language.Done st) 0",
+      "binders": {
+        "P": "Language.program",
+        "st": "Language.state"
+      }
+    },
+    "Clef.RFC0004.Definedness.PWhileEnd": {
+      "type": "forall (P : Language.program) (st : Language.state)\n  (b inv : Language.bexp) (c : Language.stmt),\nDefinedness.beval_p st b = Some false ->\nDefinedness.pexec P (Language.SWhile b inv c) st (Language.Done st) 0",
+      "binders": {
+        "P": "Language.program",
+        "b": "Language.bexp",
+        "c": "Language.stmt",
+        "inv": "Language.bexp",
+        "st": "Language.state"
+      }
+    },
+    "Clef.RFC0004.Definedness.PWhileLoop": {
+      "type": "forall (P : Language.program) (st st1 : Language.state)\n  (o : Language.outcome) (b inv : Language.bexp) \n  (c : Language.stmt) (n1 n2 : nat),\nDefinedness.beval_p st b = Some true ->\nDefinedness.pexec P c st (Language.Done st1) n1 ->\nDefinedness.pexec P (Language.SWhile b inv c) st1 o n2 ->\nDefinedness.pexec P (Language.SWhile b inv c) st o (n1 + n2)",
+      "binders": {
+        "P": "Language.program",
+        "b": "Language.bexp",
+        "c": "Language.stmt",
+        "inv": "Language.bexp",
+        "n1": "nat",
+        "n2": "nat",
+        "o": "Language.outcome",
+        "st": "Language.state",
+        "st1": "Language.state"
+      }
+    },
+    "Clef.RFC0004.Definedness.PWhileStop": {
+      "type": "forall (P : Language.program) (st : Language.state)\n  (o : Language.outcome) (b inv : Language.bexp) \n  (c : Language.stmt) (n : nat),\nDefinedness.beval_p st b = Some true ->\nDefinedness.pexec P c st o n ->\nLanguage.stops o ->\nDefinedness.pexec P (Language.SWhile b inv c) st o n",
+      "binders": {
+        "P": "Language.program",
+        "b": "Language.bexp",
+        "c": "Language.stmt",
+        "inv": "Language.bexp",
+        "n": "nat",
+        "o": "Language.outcome",
+        "st": "Language.state"
+      }
+    },
+    "Clef.RFC0004.Definedness.PWhileUndefined": {
+      "type": "forall (P : Language.program) (st : Language.state)\n  (b inv : Language.bexp) (c : Language.stmt),\nDefinedness.beval_p st b = None ->\nDefinedness.pexec P (Language.SWhile b inv c) st Language.Wrong 0",
+      "binders": {
+        "P": "Language.program",
+        "b": "Language.bexp",
+        "c": "Language.stmt",
+        "inv": "Language.bexp",
+        "st": "Language.state"
+      }
+    },
+    "Clef.RFC0004.Definedness.adef": {
+      "type": "Language.aexp -> Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Definedness.adef_complete": {
+      "type": "forall (st : Language.state) (a : Language.aexp),\nDefinedness.aeval_p st a <> None ->\nLanguage.beval st (Definedness.adef a) = true",
+      "binders": {
+        "a": "Language.aexp",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.adef_sound": {
+      "type": "forall (st : Language.state) (a : Language.aexp),\nLanguage.beval st (Definedness.adef a) = true ->\nDefinedness.aeval_p st a = Some (Language.aeval st a)",
+      "binders": {
+        "a": "Language.aexp",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.adefined": {
+      "type": "Language.aexp -> Prop",
+      "binders": {}
+    },
+    "Clef.RFC0004.Definedness.aeval_p": {
+      "type": "Language.state -> Language.aexp -> option BinNums.Z",
+      "binders": {}
+    },
+    "Clef.RFC0004.Definedness.aeval_p_agrees": {
+      "type": "forall (st : Language.state) (a : Language.aexp) (v : BinNums.Z),\nDefinedness.aeval_p st a = Some v -> v = Language.aeval st a",
+      "binders": {
+        "a": "Language.aexp",
+        "st": "Language.state",
+        "v": "BinNums.Z"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.aeval_p_value": {
+      "type": "forall (st : Language.state) (a : Language.aexp),\nDefinedness.aeval_p st a <> None ->\nDefinedness.aeval_p st a = Some (Language.aeval st a)",
+      "binders": {
+        "a": "Language.aexp",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.aguarded": {
+      "type": "list Language.var -> Language.aexp -> bool",
+      "binders": {}
+    },
+    "Clef.RFC0004.Definedness.aguarded_defined": {
+      "type": "forall a : Language.aexp,\nDefinedness.aguarded nil a = true -> Definedness.adefined a",
+      "binders": {
+        "a": "Language.aexp"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.aguarded_value": {
+      "type": "forall (st : Language.state) (nz : list Language.var)\n  (a : Language.aexp),\nDefinedness.aguarded nz a = true ->\n(forall x : Language.var, List.In x nz -> st x <> BinNums.Z0) ->\nDefinedness.aeval_p st a = Some (Language.aeval st a)",
+      "binders": {
+        "a": "Language.aexp",
+        "nz": "list Language.var",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.bdef": {
+      "type": "Language.bexp -> Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Definedness.bdef_complete": {
+      "type": "forall (st : Language.state) (b : Language.bexp),\nDefinedness.beval_p st b <> None ->\nLanguage.beval st (Definedness.bdef b) = true",
+      "binders": {
+        "b": "Language.bexp",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.bdef_sound": {
+      "type": "forall (st : Language.state) (b : Language.bexp),\nLanguage.beval st (Definedness.bdef b) = true ->\nDefinedness.beval_p st b = Some (Language.beval st b)",
+      "binders": {
+        "b": "Language.bexp",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.beval_p": {
+      "type": "Language.state -> Language.bexp -> option bool",
+      "binders": {}
+    },
+    "Clef.RFC0004.Definedness.beval_p_agrees": {
+      "type": "forall (st : Language.state) (b : Language.bexp) (v : bool),\nDefinedness.beval_p st b = Some v -> v = Language.beval st b",
+      "binders": {
+        "b": "Language.bexp",
+        "st": "Language.state",
+        "v": "bool"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.beval_p_value": {
+      "type": "forall (st : Language.state) (b : Language.bexp),\nDefinedness.beval_p st b <> None ->\nDefinedness.beval_p st b = Some (Language.beval st b)",
+      "binders": {
+        "b": "Language.bexp",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.bguarded": {
+      "type": "list Language.var -> Language.bexp -> bool",
+      "binders": {}
+    },
+    "Clef.RFC0004.Definedness.bguarded_defined": {
+      "type": "forall b : Language.bexp,\nDefinedness.bguarded nil b = true -> Definedness.defined b",
+      "binders": {
+        "b": "Language.bexp"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.bguarded_value": {
+      "type": "forall (st : Language.state) (b : Language.bexp)\n  (nz : list Language.var),\nDefinedness.bguarded nz b = true ->\n(forall x : Language.var, List.In x nz -> st x <> BinNums.Z0) ->\nDefinedness.beval_p st b = Some (Language.beval st b)",
+      "binders": {
+        "b": "Language.bexp",
+        "nz": "list Language.var",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.call_scale": {
+      "type": "BinNums.Z -> Language.stmt",
+      "binders": {}
+    },
+    "Clef.RFC0004.Definedness.checked_contracts_are_defined": {
+      "type": "forall P : Language.program,\n(forall f : nat, Definedness.wd_decl (P f) = true) ->\nDefinedness.wd_program P",
+      "binders": {
+        "P": "Language.program"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.conjuncts": {
+      "type": "Language.bexp -> list Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Definedness.conjuncts_hold": {
+      "type": "forall (st : Language.state) (b : Language.bexp),\nLanguage.beval st b = true ->\nforall g : Language.bexp,\nList.In g (Definedness.conjuncts b) -> Language.beval st g = true",
+      "binders": {
+        "b": "Language.bexp",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.defined": {
+      "type": "Language.bexp -> Prop",
+      "binders": {}
+    },
+    "Clef.RFC0004.Definedness.defined_contracts_never_go_wrong": {
+      "type": "forall (pv : Elaboration.prover) (pol : Elaboration.policy)\n  (P : Language.program) (B : nat -> Language.stmt),\nElaboration.sound pv ->\nDefinedness.wd_program P ->\nElaboration.verified pv pol P B ->\nforall (c c' : Language.stmt) (G G' : list Language.bexp),\nDefinedness.wd c ->\nElaboration.elab pv pol P G c = Some (c', G') ->\nforall (st : Language.state) (o : Language.outcome) (n : nat),\nLanguage.holds st G ->\nDefinedness.pexec (Elaboration.target P B) c' st o n ->\no <> Language.Wrong /\\\n(forall st' : Language.state,\n o = Language.Done st' -> Language.holds st' G')",
+      "binders": {
+        "B": "nat -> Language.stmt",
+        "P": "Language.program",
+        "pol": "Elaboration.policy",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.defined_contracts_refine": {
+      "type": "forall (pv : Elaboration.prover) (pol : Elaboration.policy)\n  (P : Language.program) (B : nat -> Language.stmt),\nElaboration.sound pv ->\nDefinedness.wd_program P ->\nElaboration.verified pv pol P B ->\nforall (c c' : Language.stmt) (G G' : list Language.bexp),\nDefinedness.wd c ->\nElaboration.elab pv pol P G c = Some (c', G') ->\nforall (st : Language.state) (o : Language.outcome) (n : nat),\nLanguage.holds st G ->\nDefinedness.pexec P c st o n ->\nexists n' : nat,\n  Definedness.pexec (Elaboration.target P B) c' st\n    (Elaboration.trapped o) n'",
+      "binders": {
+        "B": "nat -> Language.stmt",
+        "P": "Language.program",
+        "pol": "Elaboration.policy",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.defined_false": {
+      "type": "forall (b : Language.bexp) (st : Language.state),\nDefinedness.defined b ->\nDefinedness.beval_p st b = Some false -> Language.beval st b = false",
+      "binders": {
+        "b": "Language.bexp",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.defined_not_true": {
+      "type": "forall (b : Language.bexp) (st : Language.state),\nDefinedness.defined b ->\nDefinedness.beval_p st b <> Some true -> Language.beval st b = false",
+      "binders": {
+        "b": "Language.bexp",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.defined_programs_agree": {
+      "type": "forall (P : Language.program) (c : Language.stmt),\nDefinedness.wd_program P ->\nDefinedness.wd c ->\nforall (st : Language.state) (o : Language.outcome) (n : nat),\nDefinedness.pexec P c st o n <-> Language.exec P c st o n",
+      "binders": {
+        "P": "Language.program",
+        "c": "Language.stmt"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.defined_true": {
+      "type": "forall (b : Language.bexp) (st : Language.state),\nDefinedness.defined b ->\nDefinedness.beval_p st b = Some true -> Language.beval st b = true",
+      "binders": {
+        "b": "Language.bexp",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.defined_value": {
+      "type": "forall (b : Language.bexp) (st : Language.state),\nDefinedness.defined b ->\nDefinedness.beval_p st b = Some (Language.beval st b)",
+      "binders": {
+        "b": "Language.bexp",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.definedness_condition_is_exact": {
+      "type": "forall (b : Language.bexp) (st : Language.state),\nLanguage.beval st (Definedness.bdef b) = true <->\nDefinedness.beval_p st b <> None",
+      "binders": {
+        "b": "Language.bexp",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.dividing_requirement_costs_nothing": {
+      "type": "Definedness.wd_decl Definedness.scale = true /\\\nElaboration.elab Definedness.split_prover Elaboration.Reject\n  Definedness.scaling nil\n  (Definedness.call_scale (BinNums.Zpos (BinNums.xI BinNums.xH))) =\nSome\n  (Definedness.call_scale (BinNums.Zpos (BinNums.xI BinNums.xH)),\n   (Language.BTrue\n    :: Language.BEq (Language.AVar Definedness.xv)\n         (Language.ANum (BinNums.Zpos (BinNums.xI BinNums.xH)))\n       :: nil)%list) /\\\n(forall (st : Language.state) (o : Language.outcome) (n : nat),\n Definedness.pexec\n   (Elaboration.target Definedness.scaling\n      (fun _ : nat => Definedness.scale_body))\n   (Definedness.call_scale (BinNums.Zpos (BinNums.xI BinNums.xH))) st\n   o n ->\n n = 0 /\\ o <> Language.Wrong)",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.divisor_safe": {
+      "type": "list Language.var -> Language.aexp -> bool",
+      "binders": {}
+    },
+    "Clef.RFC0004.Definedness.divisor_safe_sound": {
+      "type": "forall (nz : list Language.var) (a : Language.aexp)\n  (st : Language.state),\nDefinedness.divisor_safe nz a = true ->\n(forall x : Language.var, List.In x nz -> st x <> BinNums.Z0) ->\nLanguage.aeval st a <> BinNums.Z0",
+      "binders": {
+        "a": "Language.aexp",
+        "nz": "list Language.var",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.elab_wd": {
+      "type": "forall (pv : Elaboration.prover) (pol : Elaboration.policy)\n  (P : Language.program),\nDefinedness.wd_program P ->\nforall (c : Language.stmt) (G : list Language.bexp)\n  (c' : Language.stmt) (G' : list Language.bexp),\nElaboration.elab pv pol P G c = Some (c', G') ->\nDefinedness.wd c -> Definedness.wd c'",
+      "binders": {
+        "P": "Language.program",
+        "pol": "Elaboration.policy",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.emitted_check_divides_by_zero": {
+      "type": "~ Definedness.defined Definedness.ten_div_x_below_one /\\\nElaboration.elab Elaboration.fold_prover Elaboration.Check\n  Definedness.idle nil\n  (Language.SAssert Definedness.ten_div_x_below_one) =\nSome\n  (Language.SAssert Definedness.ten_div_x_below_one,\n   (Definedness.ten_div_x_below_one :: nil)%list) /\\\nLanguage.exec\n  (Elaboration.target Definedness.idle (fun _ : nat => Language.SSkip))\n  (Language.SAssert Definedness.ten_div_x_below_one)\n  (fun _ : Language.var => BinNums.Z0)\n  (Language.Done (fun _ : Language.var => BinNums.Z0)) 1 /\\\nDefinedness.pexec\n  (Elaboration.target Definedness.idle (fun _ : nat => Language.SSkip))\n  (Language.SAssert Definedness.ten_div_x_below_one)\n  (fun _ : Language.var => BinNums.Z0) Language.Wrong 1",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.exec_pexec": {
+      "type": "forall P : Language.program,\nDefinedness.wd_program P ->\nforall (c : Language.stmt) (st : Language.state)\n  (o : Language.outcome) (n : nat),\nLanguage.exec P c st o n ->\nDefinedness.wd c -> Definedness.pexec P c st o n",
+      "binders": {
+        "P": "Language.program"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.folding_proves_an_undefined_contract": {
+      "type": "Elaboration.elab Elaboration.fold_prover Elaboration.Reject\n  Definedness.idle nil\n  (Language.SProve Definedness.ten_div_zero_below_one) =\nSome\n  (Language.SSkip, (Definedness.ten_div_zero_below_one :: nil)%list) /\\\n(forall st : Language.state,\n Definedness.pexec Definedness.idle\n   (Language.SProve Definedness.ten_div_zero_below_one) st\n   Language.Wrong 0) /\\\n(forall (st : Language.state) (o : Language.outcome) (n : nat),\n Definedness.pexec\n   (Elaboration.target Definedness.idle\n      (fun _ : nat => Language.SSkip))\n   Language.SSkip st o n ->\n o = Language.Done st)",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.idle": {
+      "type": "Language.program",
+      "binders": {}
+    },
+    "Clef.RFC0004.Definedness.idle_verified": {
+      "type": "forall pol : Elaboration.policy,\nElaboration.verified Elaboration.fold_prover pol Definedness.idle\n  (fun _ : nat => Language.SSkip)",
+      "binders": {
+        "pol": "Elaboration.policy"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.lift2": {
+      "type": "forall A : Type,\n(BinNums.Z -> BinNums.Z -> A) ->\noption BinNums.Z -> option BinNums.Z -> option A",
+      "binders": {
+        "A": "Type"
+      }
+    },
+    "Clef.RFC0004.Definedness.lift2_some": {
+      "type": "forall (A : Type) (f : BinNums.Z -> BinNums.Z -> A)\n  (u v : option BinNums.Z) (w : A),\nDefinedness.lift2 f u v = Some w ->\nexists x y : BinNums.Z, u = Some x /\\ v = Some y /\\ w = f x y",
+      "binders": {
+        "A": "Type",
+        "f": "BinNums.Z -> BinNums.Z -> A",
+        "u": "option BinNums.Z",
+        "v": "option BinNums.Z",
+        "w": "A"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.never_wrong_without_the_rule_falsified": {
+      "type": "~\n(forall (pv : Elaboration.prover) (pol : Elaboration.policy)\n   (P : Language.program) (B : nat -> Language.stmt),\n Elaboration.sound pv ->\n Elaboration.verified pv pol P B ->\n forall (c c' : Language.stmt) (G G' : list Language.bexp),\n Elaboration.elab pv pol P G c = Some (c', G') ->\n forall (st : Language.state) (o : Language.outcome) (n : nat),\n Language.holds st G ->\n Definedness.pexec (Elaboration.target P B) c' st o n ->\n o <> Language.Wrong)",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.nonzero_of": {
+      "type": "Language.bexp -> option Language.var",
+      "binders": {}
+    },
+    "Clef.RFC0004.Definedness.nonzero_of_sound": {
+      "type": "forall (b : Language.bexp) (x : Language.var) (st : Language.state),\nDefinedness.nonzero_of b = Some x ->\nLanguage.beval st b = true -> st x <> BinNums.Z0",
+      "binders": {
+        "b": "Language.bexp",
+        "st": "Language.state",
+        "x": "Language.var"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.pexec": {
+      "type": "Language.program ->\nLanguage.stmt -> Language.state -> Language.outcome -> nat -> Prop",
+      "binders": {}
+    },
+    "Clef.RFC0004.Definedness.pexec_exec": {
+      "type": "forall P : Language.program,\nDefinedness.wd_program P ->\nforall (c : Language.stmt) (st : Language.state)\n  (o : Language.outcome) (n : nat),\nDefinedness.pexec P c st o n ->\nDefinedness.wd c -> Language.exec P c st o n",
+      "binders": {
+        "P": "Language.program"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.pexec_ind": {
+      "type": "forall (P : Language.program)\n  (P0 : Language.stmt ->\n        Language.state -> Language.outcome -> nat -> Prop),\n(forall st : Language.state, P0 Language.SSkip st (Language.Done st) 0) ->\n(forall (st : Language.state) (x : Language.var) \n   (a : Language.aexp) (v : BinNums.Z),\n Definedness.aeval_p st a = Some v ->\n P0 (Language.SAssign x a) st (Language.Done (Language.update st x v))\n   0) ->\n(forall (st : Language.state) (x : Language.var) (a : Language.aexp),\n Definedness.aeval_p st a = None ->\n P0 (Language.SAssign x a) st Language.Wrong 0) ->\n(forall (st : Language.state) (x : Language.var) \n   (r : Language.bexp) (a : Language.aexp) \n   (v : BinNums.Z),\n Definedness.beval_p st r = Some true ->\n Definedness.aeval_p st a = Some v ->\n P0 (Language.SPrim x r a) st (Language.Done (Language.update st x v))\n   0) ->\n(forall (st : Language.state) (x : Language.var) \n   (r : Language.bexp) (a : Language.aexp),\n Definedness.beval_p st r <> Some true ->\n P0 (Language.SPrim x r a) st Language.Wrong 0) ->\n(forall (st : Language.state) (x : Language.var) \n   (r : Language.bexp) (a : Language.aexp),\n Definedness.beval_p st r = Some true ->\n Definedness.aeval_p st a = None ->\n P0 (Language.SPrim x r a) st Language.Wrong 0) ->\n(forall (st st1 : Language.state) (o : Language.outcome)\n   (c1 c2 : Language.stmt) (n1 n2 : nat),\n Definedness.pexec P c1 st (Language.Done st1) n1 ->\n P0 c1 st (Language.Done st1) n1 ->\n Definedness.pexec P c2 st1 o n2 ->\n P0 c2 st1 o n2 -> P0 (Language.SSeq c1 c2) st o (n1 + n2)) ->\n(forall (st : Language.state) (o : Language.outcome)\n   (c1 c2 : Language.stmt) (n : nat),\n Definedness.pexec P c1 st o n ->\n P0 c1 st o n -> Language.stops o -> P0 (Language.SSeq c1 c2) st o n) ->\n(forall (st : Language.state) (o : Language.outcome)\n   (b : Language.bexp) (c1 c2 : Language.stmt) \n   (n : nat),\n Definedness.beval_p st b = Some true ->\n Definedness.pexec P c1 st o n ->\n P0 c1 st o n -> P0 (Language.SIf b c1 c2) st o n) ->\n(forall (st : Language.state) (o : Language.outcome)\n   (b : Language.bexp) (c1 c2 : Language.stmt) \n   (n : nat),\n Definedness.beval_p st b = Some false ->\n Definedness.pexec P c2 st o n ->\n P0 c2 st o n -> P0 (Language.SIf b c1 c2) st o n) ->\n(forall (st : Language.state) (b : Language.bexp)\n   (c1 c2 : Language.stmt),\n Definedness.beval_p st b = None ->\n P0 (Language.SIf b c1 c2) st Language.Wrong 0) ->\n(forall (st : Language.state) (b inv : Language.bexp)\n   (c : Language.stmt),\n Definedness.beval_p st b = Some false ->\n P0 (Language.SWhile b inv c) st (Language.Done st) 0) ->\n(forall (st st1 : Language.state) (o : Language.outcome)\n   (b inv : Language.bexp) (c : Language.stmt) \n   (n1 n2 : nat),\n Definedness.beval_p st b = Some true ->\n Definedness.pexec P c st (Language.Done st1) n1 ->\n P0 c st (Language.Done st1) n1 ->\n Definedness.pexec P (Language.SWhile b inv c) st1 o n2 ->\n P0 (Language.SWhile b inv c) st1 o n2 ->\n P0 (Language.SWhile b inv c) st o (n1 + n2)) ->\n(forall (st : Language.state) (o : Language.outcome)\n   (b inv : Language.bexp) (c : Language.stmt) \n   (n : nat),\n Definedness.beval_p st b = Some true ->\n Definedness.pexec P c st o n ->\n P0 c st o n ->\n Language.stops o -> P0 (Language.SWhile b inv c) st o n) ->\n(forall (st : Language.state) (b inv : Language.bexp)\n   (c : Language.stmt),\n Definedness.beval_p st b = None ->\n P0 (Language.SWhile b inv c) st Language.Wrong 0) ->\n(forall (st : Language.state) (b : Language.bexp),\n Definedness.beval_p st b = Some true ->\n P0 (Language.SProve b) st (Language.Done st) 0) ->\n(forall (st : Language.state) (b : Language.bexp),\n Definedness.beval_p st b <> Some true ->\n P0 (Language.SProve b) st Language.Wrong 0) ->\n(forall (st : Language.state) (b : Language.bexp),\n Definedness.beval_p st b = Some true ->\n P0 (Language.SAssert b) st (Language.Done st) 1) ->\n(forall (st : Language.state) (b : Language.bexp),\n Definedness.beval_p st b = Some false ->\n P0 (Language.SAssert b) st Language.Trap 1) ->\n(forall (st : Language.state) (b : Language.bexp),\n Definedness.beval_p st b = None ->\n P0 (Language.SAssert b) st Language.Wrong 1) ->\n(forall (st : Language.state) (f : nat),\n Definedness.beval_p st (Language.pre (P f)) <> Some true ->\n P0 (Language.SCall f) st Language.Wrong 0) ->\n(forall (st st' : Language.state) (f n : nat),\n Definedness.beval_p st (Language.pre (P f)) = Some true ->\n Definedness.pexec P (Language.body (P f)) st (Language.Done st') n ->\n P0 (Language.body (P f)) st (Language.Done st') n ->\n Definedness.beval_p st' (Language.post (P f)) = Some true ->\n P0 (Language.SCall f) st (Language.Done st') n) ->\n(forall (st st' : Language.state) (f n : nat),\n Definedness.beval_p st (Language.pre (P f)) = Some true ->\n Definedness.pexec P (Language.body (P f)) st (Language.Done st') n ->\n P0 (Language.body (P f)) st (Language.Done st') n ->\n Definedness.beval_p st' (Language.post (P f)) <> Some true ->\n P0 (Language.SCall f) st Language.Wrong n) ->\n(forall (st : Language.state) (o : Language.outcome) (f n : nat),\n Definedness.beval_p st (Language.pre (P f)) = Some true ->\n Definedness.pexec P (Language.body (P f)) st o n ->\n P0 (Language.body (P f)) st o n ->\n Language.stops o -> P0 (Language.SCall f) st o n) ->\nforall (s : Language.stmt) (s0 : Language.state)\n  (o : Language.outcome) (n : nat),\nDefinedness.pexec P s s0 o n -> P0 s s0 o n",
+      "binders": {
+        "P": "Language.program",
+        "P0": "Language.stmt ->\n        Language.state -> Language.outcome -> nat -> Prop"
+      }
+    },
+    "Clef.RFC0004.Definedness.pexec_sind": {
+      "type": "forall (P : Language.program)\n  (P0 : Language.stmt ->\n        Language.state -> Language.outcome -> nat -> SProp),\n(forall st : Language.state, P0 Language.SSkip st (Language.Done st) 0) ->\n(forall (st : Language.state) (x : Language.var) \n   (a : Language.aexp) (v : BinNums.Z),\n Definedness.aeval_p st a = Some v ->\n P0 (Language.SAssign x a) st (Language.Done (Language.update st x v))\n   0) ->\n(forall (st : Language.state) (x : Language.var) (a : Language.aexp),\n Definedness.aeval_p st a = None ->\n P0 (Language.SAssign x a) st Language.Wrong 0) ->\n(forall (st : Language.state) (x : Language.var) \n   (r : Language.bexp) (a : Language.aexp) \n   (v : BinNums.Z),\n Definedness.beval_p st r = Some true ->\n Definedness.aeval_p st a = Some v ->\n P0 (Language.SPrim x r a) st (Language.Done (Language.update st x v))\n   0) ->\n(forall (st : Language.state) (x : Language.var) \n   (r : Language.bexp) (a : Language.aexp),\n Definedness.beval_p st r <> Some true ->\n P0 (Language.SPrim x r a) st Language.Wrong 0) ->\n(forall (st : Language.state) (x : Language.var) \n   (r : Language.bexp) (a : Language.aexp),\n Definedness.beval_p st r = Some true ->\n Definedness.aeval_p st a = None ->\n P0 (Language.SPrim x r a) st Language.Wrong 0) ->\n(forall (st st1 : Language.state) (o : Language.outcome)\n   (c1 c2 : Language.stmt) (n1 n2 : nat),\n Definedness.pexec P c1 st (Language.Done st1) n1 ->\n P0 c1 st (Language.Done st1) n1 ->\n Definedness.pexec P c2 st1 o n2 ->\n P0 c2 st1 o n2 -> P0 (Language.SSeq c1 c2) st o (n1 + n2)) ->\n(forall (st : Language.state) (o : Language.outcome)\n   (c1 c2 : Language.stmt) (n : nat),\n Definedness.pexec P c1 st o n ->\n P0 c1 st o n -> Language.stops o -> P0 (Language.SSeq c1 c2) st o n) ->\n(forall (st : Language.state) (o : Language.outcome)\n   (b : Language.bexp) (c1 c2 : Language.stmt) \n   (n : nat),\n Definedness.beval_p st b = Some true ->\n Definedness.pexec P c1 st o n ->\n P0 c1 st o n -> P0 (Language.SIf b c1 c2) st o n) ->\n(forall (st : Language.state) (o : Language.outcome)\n   (b : Language.bexp) (c1 c2 : Language.stmt) \n   (n : nat),\n Definedness.beval_p st b = Some false ->\n Definedness.pexec P c2 st o n ->\n P0 c2 st o n -> P0 (Language.SIf b c1 c2) st o n) ->\n(forall (st : Language.state) (b : Language.bexp)\n   (c1 c2 : Language.stmt),\n Definedness.beval_p st b = None ->\n P0 (Language.SIf b c1 c2) st Language.Wrong 0) ->\n(forall (st : Language.state) (b inv : Language.bexp)\n   (c : Language.stmt),\n Definedness.beval_p st b = Some false ->\n P0 (Language.SWhile b inv c) st (Language.Done st) 0) ->\n(forall (st st1 : Language.state) (o : Language.outcome)\n   (b inv : Language.bexp) (c : Language.stmt) \n   (n1 n2 : nat),\n Definedness.beval_p st b = Some true ->\n Definedness.pexec P c st (Language.Done st1) n1 ->\n P0 c st (Language.Done st1) n1 ->\n Definedness.pexec P (Language.SWhile b inv c) st1 o n2 ->\n P0 (Language.SWhile b inv c) st1 o n2 ->\n P0 (Language.SWhile b inv c) st o (n1 + n2)) ->\n(forall (st : Language.state) (o : Language.outcome)\n   (b inv : Language.bexp) (c : Language.stmt) \n   (n : nat),\n Definedness.beval_p st b = Some true ->\n Definedness.pexec P c st o n ->\n P0 c st o n ->\n Language.stops o -> P0 (Language.SWhile b inv c) st o n) ->\n(forall (st : Language.state) (b inv : Language.bexp)\n   (c : Language.stmt),\n Definedness.beval_p st b = None ->\n P0 (Language.SWhile b inv c) st Language.Wrong 0) ->\n(forall (st : Language.state) (b : Language.bexp),\n Definedness.beval_p st b = Some true ->\n P0 (Language.SProve b) st (Language.Done st) 0) ->\n(forall (st : Language.state) (b : Language.bexp),\n Definedness.beval_p st b <> Some true ->\n P0 (Language.SProve b) st Language.Wrong 0) ->\n(forall (st : Language.state) (b : Language.bexp),\n Definedness.beval_p st b = Some true ->\n P0 (Language.SAssert b) st (Language.Done st) 1) ->\n(forall (st : Language.state) (b : Language.bexp),\n Definedness.beval_p st b = Some false ->\n P0 (Language.SAssert b) st Language.Trap 1) ->\n(forall (st : Language.state) (b : Language.bexp),\n Definedness.beval_p st b = None ->\n P0 (Language.SAssert b) st Language.Wrong 1) ->\n(forall (st : Language.state) (f : nat),\n Definedness.beval_p st (Language.pre (P f)) <> Some true ->\n P0 (Language.SCall f) st Language.Wrong 0) ->\n(forall (st st' : Language.state) (f n : nat),\n Definedness.beval_p st (Language.pre (P f)) = Some true ->\n Definedness.pexec P (Language.body (P f)) st (Language.Done st') n ->\n P0 (Language.body (P f)) st (Language.Done st') n ->\n Definedness.beval_p st' (Language.post (P f)) = Some true ->\n P0 (Language.SCall f) st (Language.Done st') n) ->\n(forall (st st' : Language.state) (f n : nat),\n Definedness.beval_p st (Language.pre (P f)) = Some true ->\n Definedness.pexec P (Language.body (P f)) st (Language.Done st') n ->\n P0 (Language.body (P f)) st (Language.Done st') n ->\n Definedness.beval_p st' (Language.post (P f)) <> Some true ->\n P0 (Language.SCall f) st Language.Wrong n) ->\n(forall (st : Language.state) (o : Language.outcome) (f n : nat),\n Definedness.beval_p st (Language.pre (P f)) = Some true ->\n Definedness.pexec P (Language.body (P f)) st o n ->\n P0 (Language.body (P f)) st o n ->\n Language.stops o -> P0 (Language.SCall f) st o n) ->\nforall (s : Language.stmt) (s0 : Language.state)\n  (o : Language.outcome) (n : nat),\nDefinedness.pexec P s s0 o n -> P0 s s0 o n",
+      "binders": {
+        "P": "Language.program",
+        "P0": "Language.stmt ->\n        Language.state -> Language.outcome -> nat -> SProp"
+      }
+    },
+    "Clef.RFC0004.Definedness.proved_definedness_is_definedness": {
+      "type": "forall (pv : Elaboration.prover) (b : Language.bexp),\nElaboration.sound pv ->\npv nil (Definedness.bdef b) = true -> Definedness.defined b",
+      "binders": {
+        "b": "Language.bexp",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.refinement_without_the_rule_falsified": {
+      "type": "~\n(forall (pv : Elaboration.prover) (pol : Elaboration.policy)\n   (P : Language.program) (B : nat -> Language.stmt),\n Elaboration.sound pv ->\n Elaboration.verified pv pol P B ->\n forall (c c' : Language.stmt) (G G' : list Language.bexp),\n Elaboration.elab pv pol P G c = Some (c', G') ->\n forall (st : Language.state) (o : Language.outcome) (n : nat),\n Language.holds st G ->\n Definedness.pexec P c st o n ->\n exists n' : nat,\n   Definedness.pexec (Elaboration.target P B) c' st\n     (Elaboration.trapped o) n')",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.scale": {
+      "type": "Language.fdecl",
+      "binders": {}
+    },
+    "Clef.RFC0004.Definedness.scale_body": {
+      "type": "Language.stmt",
+      "binders": {}
+    },
+    "Clef.RFC0004.Definedness.scale_pre": {
+      "type": "Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Definedness.scaling": {
+      "type": "Language.program",
+      "binders": {}
+    },
+    "Clef.RFC0004.Definedness.scaling_keeps_the_rule": {
+      "type": "Definedness.wd_program Definedness.scaling",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.scaling_verified": {
+      "type": "Elaboration.verified Definedness.split_prover Elaboration.Reject\n  Definedness.scaling (fun _ : nat => Definedness.scale_body)",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.shifted_divisor": {
+      "type": "Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Definedness.shown_nonzero": {
+      "type": "Language.bexp -> list Language.var",
+      "binders": {}
+    },
+    "Clef.RFC0004.Definedness.shown_nonzero_sound": {
+      "type": "forall (st : Language.state) (b : Language.bexp),\nLanguage.beval st b = true ->\nforall x : Language.var,\nList.In x (Definedness.shown_nonzero b) -> st x <> BinNums.Z0",
+      "binders": {
+        "b": "Language.bexp",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.split_prover": {
+      "type": "Elaboration.prover",
+      "binders": {}
+    },
+    "Clef.RFC0004.Definedness.split_prover_sound": {
+      "type": "Elaboration.sound Definedness.split_prover",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.syntactic_rule_is_incomplete": {
+      "type": "Definedness.defined Definedness.shifted_divisor /\\\nDefinedness.bguarded nil Definedness.shifted_divisor = false",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.target_wd": {
+      "type": "forall (pv : Elaboration.prover) (pol : Elaboration.policy)\n  (P : Language.program) (B : nat -> Language.stmt),\nDefinedness.wd_program P ->\nElaboration.verified pv pol P B ->\nDefinedness.wd_program (Elaboration.target P B)",
+      "binders": {
+        "B": "nat -> Language.stmt",
+        "P": "Language.program",
+        "pol": "Elaboration.policy",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.ten_div_x": {
+      "type": "Language.aexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Definedness.ten_div_x_below_one": {
+      "type": "Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Definedness.ten_div_zero_below_one": {
+      "type": "Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Definedness.true_not_false": {
+      "type": "forall (b : Language.bexp) (st : Language.state),\nDefinedness.defined b ->\nLanguage.beval st b = false -> Definedness.beval_p st b <> Some true",
+      "binders": {
+        "b": "Language.bexp",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.unguarded_pre": {
+      "type": "Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Definedness.unguarded_requirement_refused": {
+      "type": "Definedness.wd_decl\n  {|\n    Language.body := Definedness.scale_body;\n    Language.pre := Definedness.unguarded_pre;\n    Language.post := Language.BTrue;\n    Language.modifies := Definedness.yv :: nil\n  |} =\nfalse /\\ ~ Definedness.defined Definedness.unguarded_pre",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.wd": {
+      "type": "Language.stmt -> Prop",
+      "binders": {}
+    },
+    "Clef.RFC0004.Definedness.wd_check": {
+      "type": "Language.stmt -> bool",
+      "binders": {}
+    },
+    "Clef.RFC0004.Definedness.wd_check_sound": {
+      "type": "forall c : Language.stmt,\nDefinedness.wd_check c = true -> Definedness.wd c",
+      "binders": {
+        "c": "Language.stmt"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Definedness.wd_decl": {
+      "type": "Language.fdecl -> bool",
+      "binders": {}
+    },
+    "Clef.RFC0004.Definedness.wd_program": {
+      "type": "Language.program -> Prop",
+      "binders": {}
+    },
+    "Clef.RFC0004.Definedness.x_nonzero": {
+      "type": "Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Definedness.xv": {
+      "type": "Language.var",
+      "binders": {}
+    },
+    "Clef.RFC0004.Definedness.yv": {
+      "type": "Language.var",
+      "binders": {}
+    },
     "Clef.RFC0004.Discharge.Proved": {
       "type": "Discharge.verdict",
       "binders": {}
@@ -6825,6 +7544,10 @@
       "type": "Language.aexp -> Language.aexp -> Language.aexp",
       "binders": {}
     },
+    "Clef.RFC0004.Language.ADiv": {
+      "type": "Language.aexp -> Language.aexp -> Language.aexp",
+      "binders": {}
+    },
     "Clef.RFC0004.Language.AMul": {
       "type": "Language.aexp -> Language.aexp -> Language.aexp",
       "binders": {}
@@ -7151,25 +7874,25 @@
       "assumptions": "closed"
     },
     "Clef.RFC0004.Language.aexp_ind": {
-      "type": "forall P : Language.aexp -> Prop,\n(forall n : BinNums.Z, P (Language.ANum n)) ->\n(forall x : Language.var, P (Language.AVar x)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.AAdd a b)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.ASub a b)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.AMul a b)) ->\nforall a : Language.aexp, P a",
+      "type": "forall P : Language.aexp -> Prop,\n(forall n : BinNums.Z, P (Language.ANum n)) ->\n(forall x : Language.var, P (Language.AVar x)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.AAdd a b)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.ASub a b)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.AMul a b)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.ADiv a b)) ->\nforall a : Language.aexp, P a",
       "binders": {
         "P": "Language.aexp -> Prop"
       }
     },
     "Clef.RFC0004.Language.aexp_rec": {
-      "type": "forall P : Language.aexp -> Set,\n(forall n : BinNums.Z, P (Language.ANum n)) ->\n(forall x : Language.var, P (Language.AVar x)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.AAdd a b)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.ASub a b)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.AMul a b)) ->\nforall a : Language.aexp, P a",
+      "type": "forall P : Language.aexp -> Set,\n(forall n : BinNums.Z, P (Language.ANum n)) ->\n(forall x : Language.var, P (Language.AVar x)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.AAdd a b)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.ASub a b)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.AMul a b)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.ADiv a b)) ->\nforall a : Language.aexp, P a",
       "binders": {
         "P": "Language.aexp -> Set"
       }
     },
     "Clef.RFC0004.Language.aexp_rect": {
-      "type": "forall P : Language.aexp -> Type,\n(forall n : BinNums.Z, P (Language.ANum n)) ->\n(forall x : Language.var, P (Language.AVar x)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.AAdd a b)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.ASub a b)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.AMul a b)) ->\nforall a : Language.aexp, P a",
+      "type": "forall P : Language.aexp -> Type,\n(forall n : BinNums.Z, P (Language.ANum n)) ->\n(forall x : Language.var, P (Language.AVar x)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.AAdd a b)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.ASub a b)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.AMul a b)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.ADiv a b)) ->\nforall a : Language.aexp, P a",
       "binders": {
         "P": "Language.aexp -> Type"
       }
     },
     "Clef.RFC0004.Language.aexp_sind": {
-      "type": "forall P : Language.aexp -> SProp,\n(forall n : BinNums.Z, P (Language.ANum n)) ->\n(forall x : Language.var, P (Language.AVar x)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.AAdd a b)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.ASub a b)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.AMul a b)) ->\nforall a : Language.aexp, P a",
+      "type": "forall P : Language.aexp -> SProp,\n(forall n : BinNums.Z, P (Language.ANum n)) ->\n(forall x : Language.var, P (Language.AVar x)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.AAdd a b)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.ASub a b)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.AMul a b)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.ADiv a b)) ->\nforall a : Language.aexp, P a",
       "binders": {
         "P": "Language.aexp -> SProp"
       }
