@@ -21,14 +21,16 @@
     "theories/RFC0004/Collections.v": "f6e71de43108404c792c717ac68dfc03",
     "theories/RFC0004/Definedness.v": "08077c923aabdec29b2d61c89f6cb24e",
     "theories/RFC0004/Discharge.v": "b08398c77e516d9ca1c784edc021cc5f",
-    "theories/RFC0004/Discussion.v": "b0ab1a97b13acbe4390175049bb5b911",
+    "theories/RFC0004/Discussion.v": "17e1550b32ae9966e0786ec15ef486be",
     "theories/RFC0004/Elaboration.v": "56e961b56f6a8ab1bb0e5403de3ff04b",
+    "theories/RFC0004/Incremental.v": "99022d0feca4141978a5ca9a1e5e5791",
     "theories/RFC0004/Induction.v": "edd86b8da5325971c6f559cc7c25c8e7",
     "theories/RFC0004/Inference.v": "c168b476f0613d7d00e477ae211b4175",
     "theories/RFC0004/Language.v": "c144754e1c8baedac7e07b6de8eea5ff",
-    "theories/RFC0004/Overview.v": "f5a8264ba9800de86011c0a11414b4a4",
+    "theories/RFC0004/Overview.v": "4dfad370eab0fc27a07d87011d252f17",
     "theories/RFC0004/Paths.v": "ef7c40dd5764681708e2978d5c32f57a",
     "theories/RFC0004/Purity.v": "4469eb307c54d84d29e73b13ee6c8f75",
+    "theories/RFC0004/Width.v": "ce83f3bd4f22ceecf951dd724df0dcff",
     "theories/Spec/Runtime.v": "08995eb04b8716d1cc3c9c69ef08783b",
     "theories/Spec/Types.v": "505927e23c38f2d5e19cb91f17f8f865",
     "theories/Spec/Witnesses.v": "ba3453af70cda2fd69ffaa0a14a96fbe"
@@ -7124,6 +7126,355 @@
       "binders": {},
       "assumptions": "closed"
     },
+    "Clef.RFC0004.Incremental.accepted_verdict_is_valid": {
+      "type": "forall (pv : Elaboration.prover) (G : list Language.bexp)\n  (b : Language.bexp),\nElaboration.sound pv -> pv G b = true -> Incremental.valid (G, b)",
+      "binders": {
+        "G": "list Language.bexp",
+        "b": "Language.bexp",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Incremental.affected": {
+      "type": "Language.program -> nat -> nat -> Prop",
+      "binders": {}
+    },
+    "Clef.RFC0004.Incremental.app": {
+      "type": "Language.fdecl -> Language.program",
+      "binders": {}
+    },
+    "Clef.RFC0004.Incremental.app_bodies": {
+      "type": "Language.stmt -> nat -> Language.stmt",
+      "binders": {}
+    },
+    "Clef.RFC0004.Incremental.app_differ": {
+      "type": "forall d d' : Language.fdecl,\nIncremental.differ_only_at 1 (Incremental.app d) (Incremental.app d')",
+      "binders": {
+        "d": "Language.fdecl",
+        "d'": "Language.fdecl"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Incremental.app_verified": {
+      "type": "Elaboration.verified Width.bound_prover Elaboration.Reject\n  (Incremental.app Width.double)\n  (Incremental.app_bodies Width.double_body)",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Incremental.assigned_same": {
+      "type": "forall (P P' : Language.program) (c : Language.stmt),\nIncremental.same_contracts P P' c ->\nLanguage.assigned P' c = Language.assigned P c",
+      "binders": {
+        "P": "Language.program",
+        "P'": "Language.program",
+        "c": "Language.stmt"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Incremental.body_edit_recompiles_one_function": {
+      "type": "Elaboration.elab_fun Width.bound_prover Elaboration.Reject\n  (Incremental.app Incremental.double') 1 =\nSome Incremental.double_body' /\\\nElaboration.verified Width.bound_prover Elaboration.Reject\n  (Incremental.app Incremental.double')\n  (fun f : nat =>\n   if PeanoNat.Nat.eqb f 1\n   then Incremental.double_body'\n   else Incremental.app_bodies Width.double_body f)",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Incremental.body_edit_reelaborates_one_function": {
+      "type": "forall (pv : Elaboration.prover) (pol : Elaboration.policy)\n  (P P' : Language.program) (g : nat),\nIncremental.differ_only_at g P P' ->\nIncremental.contract (P' g) = Incremental.contract (P g) ->\nforall f : nat,\nf <> g ->\nElaboration.elab_fun pv pol P' f = Elaboration.elab_fun pv pol P f",
+      "binders": {
+        "P": "Language.program",
+        "P'": "Language.program",
+        "g": "nat",
+        "pol": "Elaboration.policy",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Incremental.body_facts_have_origins": {
+      "type": "forall (pv : Elaboration.prover) (pol : Elaboration.policy)\n  (P : Language.program) (f : nat) (c' : Language.stmt)\n  (G' : list Language.bexp),\nElaboration.elab pv pol P (Language.pre (P f) :: nil)\n  (Language.body (P f)) =\nSome (c', G') ->\nList.incl G'\n  (Language.pre (P f) :: Incremental.origins P (Language.body (P f)))",
+      "binders": {
+        "G'": "list Language.bexp",
+        "P": "Language.program",
+        "c'": "Language.stmt",
+        "f": "nat",
+        "pol": "Elaboration.policy",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Incremental.caller": {
+      "type": "Language.fdecl",
+      "binders": {}
+    },
+    "Clef.RFC0004.Incremental.caller_body": {
+      "type": "Language.stmt",
+      "binders": {}
+    },
+    "Clef.RFC0004.Incremental.calls": {
+      "type": "Language.stmt -> list nat",
+      "binders": {}
+    },
+    "Clef.RFC0004.Incremental.contract": {
+      "type": "Language.fdecl -> Language.bexp * Language.bexp * list Language.var",
+      "binders": {}
+    },
+    "Clef.RFC0004.Incremental.contract_edit_reaches_only_direct_callers": {
+      "type": "forall (pv : Elaboration.prover) (pol : Elaboration.policy)\n  (P P' : Language.program) (g : nat),\nIncremental.differ_only_at g P P' ->\nforall f : nat,\nf <> g ->\n~ List.In g (Incremental.calls (Language.body (P f))) ->\nElaboration.elab_fun pv pol P' f = Elaboration.elab_fun pv pol P f",
+      "binders": {
+        "P": "Language.program",
+        "P'": "Language.program",
+        "g": "nat",
+        "pol": "Elaboration.policy",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Incremental.contract_edit_recompiles_its_callers": {
+      "type": "Incremental.affected (Incremental.app Width.double) 1 0 /\\\nElaboration.verified Width.bound_prover Elaboration.Reject\n  (Incremental.app Incremental.double_loose)\n  (Incremental.app_bodies Width.double_body)",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Incremental.differ_only_at": {
+      "type": "nat -> Language.program -> Language.program -> Prop",
+      "binders": {}
+    },
+    "Clef.RFC0004.Incremental.double'": {
+      "type": "Language.fdecl",
+      "binders": {}
+    },
+    "Clef.RFC0004.Incremental.double_body'": {
+      "type": "Language.stmt",
+      "binders": {}
+    },
+    "Clef.RFC0004.Incremental.double_loose": {
+      "type": "Language.fdecl",
+      "binders": {}
+    },
+    "Clef.RFC0004.Incremental.elab_same": {
+      "type": "forall (pv : Elaboration.prover) (pol : Elaboration.policy)\n  (P P' : Language.program) (c : Language.stmt),\nIncremental.same_contracts P P' c ->\nforall G : list Language.bexp,\nElaboration.elab pv pol P' G c = Elaboration.elab pv pol P G c",
+      "binders": {
+        "P": "Language.program",
+        "P'": "Language.program",
+        "c": "Language.stmt",
+        "pol": "Elaboration.policy",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Incremental.elaboration_reads_only_contracts": {
+      "type": "forall (pv : Elaboration.prover) (pol : Elaboration.policy)\n  (P P' : Language.program) (f : nat),\nP' f = P f ->\nIncremental.same_contracts P P' (Language.body (P f)) ->\nElaboration.elab_fun pv pol P' f = Elaboration.elab_fun pv pol P f",
+      "binders": {
+        "P": "Language.program",
+        "P'": "Language.program",
+        "f": "nat",
+        "pol": "Elaboration.policy",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Incremental.eq_fact_length": {
+      "type": "forall (x : Language.var) (a : Language.aexp),\nlength (Elaboration.eq_fact x a) <= 1",
+      "binders": {
+        "a": "Language.aexp",
+        "x": "Language.var"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Incremental.exact_verdict_survives_resizing": {
+      "type": "forall (v : Incremental.verdict) (k : Width.rep) \n  (R : Width.renv) (st : Language.state),\nIncremental.valid v ->\nWidth.sane k ->\nWidth.in_env R st ->\n(forall g : Language.bexp,\n List.In g (fst v) -> Width.bfits (Width.held k) R g = true) ->\nWidth.bfits (Width.held k) R (snd v) = true ->\n(forall g : Language.bexp,\n List.In g (fst v) -> Width.beval_at k st g = true) ->\nWidth.beval_at k st (snd v) = true",
+      "binders": {
+        "R": "Width.renv",
+        "k": "Width.rep",
+        "st": "Language.state",
+        "v": "Incremental.verdict"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Incremental.facts_have_origins": {
+      "type": "forall (pv : Elaboration.prover) (pol : Elaboration.policy)\n  (P : Language.program) (c : Language.stmt) \n  (G : list Language.bexp) (c' : Language.stmt)\n  (G' : list Language.bexp),\nElaboration.elab pv pol P G c = Some (c', G') ->\nList.incl G' (G ++ Incremental.origins P c)",
+      "binders": {
+        "G": "list Language.bexp",
+        "G'": "list Language.bexp",
+        "P": "Language.program",
+        "c": "Language.stmt",
+        "c'": "Language.stmt",
+        "pol": "Elaboration.policy",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Incremental.idle_decl": {
+      "type": "Language.fdecl",
+      "binders": {}
+    },
+    "Clef.RFC0004.Incremental.incremental": {
+      "type": "list Incremental.verdict -> Elaboration.prover -> Elaboration.prover",
+      "binders": {}
+    },
+    "Clef.RFC0004.Incremental.incremental_sound": {
+      "type": "forall (C : list Incremental.verdict) (pv : Elaboration.prover),\nListDef.Forall Incremental.valid C ->\nElaboration.sound pv ->\nElaboration.sound (Incremental.incremental C pv)",
+      "binders": {
+        "C": "list Incremental.verdict",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Incremental.incremental_stronger": {
+      "type": "forall (C : list Incremental.verdict) (pv : Elaboration.prover),\nElaboration.stronger (Incremental.incremental C pv) pv",
+      "binders": {
+        "C": "list Incremental.verdict",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Incremental.joined_width": {
+      "type": "list BinNums.Z -> option Width.rep",
+      "binders": {}
+    },
+    "Clef.RFC0004.Incremental.joined_width_moves_with_its_callers": {
+      "type": "Incremental.joined_width\n  (BinNums.Zpos (BinNums.xI BinNums.xH)\n   :: BinNums.Zpos\n        (BinNums.xO\n           (BinNums.xI\n              (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))))\n      :: nil) =\nSome\n  {|\n    Width.signed := false;\n    Width.width := BinNums.Zpos (BinNums.xI (BinNums.xI BinNums.xH))\n  |} /\\\nIncremental.joined_width\n  (BinNums.Zpos (BinNums.xI BinNums.xH)\n   :: BinNums.Zpos\n        (BinNums.xO\n           (BinNums.xI\n              (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))))\n      :: BinNums.Zpos\n           (BinNums.xO\n              (BinNums.xO\n                 (BinNums.xO\n                    (BinNums.xI\n                       (BinNums.xO\n                          (BinNums.xI\n                             (BinNums.xI\n                                (BinNums.xI (BinNums.xI BinNums.xH)))))))))\n         :: nil) =\nSome\n  {|\n    Width.signed := false;\n    Width.width :=\n      BinNums.Zpos (BinNums.xI (BinNums.xI (BinNums.xO BinNums.xH)))\n  |} /\\\nIncremental.required_width = Some Width.byte /\\\nElaboration.elab_fun Width.bound_prover Elaboration.Reject\n  Width.doubling 0 =\nSome Width.double_body /\\\nElaboration.elab Width.bound_prover Elaboration.Reject Width.doubling\n  nil\n  (Width.call_double\n     (BinNums.Zpos\n        (BinNums.xO\n           (BinNums.xO\n              (BinNums.xO\n                 (BinNums.xI\n                    (BinNums.xO\n                       (BinNums.xI\n                          (BinNums.xI\n                             (BinNums.xI (BinNums.xI BinNums.xH))))))))))) =\nNone",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Incremental.kill_incl": {
+      "type": "forall (x : Language.var) (G : list Language.bexp),\nList.incl (Elaboration.kill x G) G",
+      "binders": {
+        "G": "list Language.bexp",
+        "x": "Language.var"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Incremental.offset_verdict": {
+      "type": "Incremental.verdict",
+      "binders": {}
+    },
+    "Clef.RFC0004.Incremental.origins": {
+      "type": "Language.program -> Language.stmt -> list Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Incremental.origins_read_only_contracts": {
+      "type": "forall (P P' : Language.program) (c : Language.stmt),\nIncremental.same_contracts P P' c ->\nIncremental.origins P' c = Incremental.origins P c",
+      "binders": {
+        "P": "Language.program",
+        "P'": "Language.program",
+        "c": "Language.stmt"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Incremental.provenance_is_linear": {
+      "type": "forall (P : Language.program) (c : Language.stmt),\nlength (Incremental.origins P c) <= 3 * Language.size c",
+      "binders": {
+        "P": "Language.program",
+        "c": "Language.stmt"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Incremental.recompiling_one_body_suffices": {
+      "type": "forall (pv : Elaboration.prover) (pol : Elaboration.policy)\n  (P P' : Language.program) (B : nat -> Language.stmt) \n  (g : nat) (b : Language.stmt),\nElaboration.verified pv pol P B ->\nIncremental.differ_only_at g P P' ->\nIncremental.contract (P' g) = Incremental.contract (P g) ->\nElaboration.elab_fun pv pol P' g = Some b ->\nElaboration.verified pv pol P'\n  (fun f : nat => if PeanoNat.Nat.eqb f g then b else B f)",
+      "binders": {
+        "B": "nat -> Language.stmt",
+        "P": "Language.program",
+        "P'": "Language.program",
+        "b": "Language.stmt",
+        "g": "nat",
+        "pol": "Elaboration.policy",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Incremental.recompiling_the_affected_functions_suffices": {
+      "type": "forall (pv : Elaboration.prover) (pol : Elaboration.policy)\n  (P P' : Language.program) (B B' : nat -> Language.stmt) \n  (g : nat),\nElaboration.verified pv pol P B ->\nIncremental.differ_only_at g P P' ->\n(forall f : nat,\n Incremental.affected P g f ->\n Elaboration.elab_fun pv pol P' f = Some (B' f)) ->\n(forall f : nat, ~ Incremental.affected P g f -> B' f = B f) ->\nElaboration.verified pv pol P' B'",
+      "binders": {
+        "B": "nat -> Language.stmt",
+        "B'": "nat -> Language.stmt",
+        "P": "Language.program",
+        "P'": "Language.program",
+        "g": "nat",
+        "pol": "Elaboration.policy",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Incremental.required_width": {
+      "type": "option Width.rep",
+      "binders": {}
+    },
+    "Clef.RFC0004.Incremental.reuse": {
+      "type": "list Incremental.verdict -> Elaboration.prover",
+      "binders": {}
+    },
+    "Clef.RFC0004.Incremental.reuse_never_adds_a_check": {
+      "type": "forall (C : list Incremental.verdict) (pv : Elaboration.prover)\n  (pol : Elaboration.policy) (P : Language.program)\n  (c : Language.stmt) (G : list Language.bexp) \n  (c1 : Language.stmt) (G' : list Language.bexp),\nElaboration.elab pv pol P G c = Some (c1, G') ->\nexists c2 : Language.stmt,\n  Elaboration.elab (Incremental.incremental C pv) pol P G c =\n  Some (c2, G') /\\ Language.checks c2 <= Language.checks c1",
+      "binders": {
+        "C": "list Incremental.verdict",
+        "G": "list Language.bexp",
+        "G'": "list Language.bexp",
+        "P": "Language.program",
+        "c": "Language.stmt",
+        "c1": "Language.stmt",
+        "pol": "Elaboration.policy",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Incremental.reused_evidence_never_goes_wrong": {
+      "type": "forall (C : list Incremental.verdict) (pv : Elaboration.prover)\n  (pol : Elaboration.policy) (P : Language.program)\n  (B : nat -> Language.stmt),\nListDef.Forall Incremental.valid C ->\nElaboration.sound pv ->\nElaboration.verified (Incremental.incremental C pv) pol P B ->\nforall (c c' : Language.stmt) (G G' : list Language.bexp),\nElaboration.elab (Incremental.incremental C pv) pol P G c =\nSome (c', G') ->\nforall (st : Language.state) (o : Language.outcome) (n : nat),\nLanguage.holds st G ->\nLanguage.exec (Elaboration.target P B) c' st o n ->\no <> Language.Wrong",
+      "binders": {
+        "B": "nat -> Language.stmt",
+        "C": "list Incremental.verdict",
+        "P": "Language.program",
+        "pol": "Elaboration.policy",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Incremental.reused_verdicts_are_sound": {
+      "type": "forall C : list Incremental.verdict,\nListDef.Forall Incremental.valid C ->\nElaboration.sound (Incremental.reuse C)",
+      "binders": {
+        "C": "list Incremental.verdict"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Incremental.same_contracts": {
+      "type": "Language.program -> Language.program -> Language.stmt -> Prop",
+      "binders": {}
+    },
+    "Clef.RFC0004.Incremental.same_contracts_app_l": {
+      "type": "forall (P P' : Language.program) (c1 c2 : Language.stmt),\n(forall g : nat,\n List.In g (Incremental.calls c1 ++ Incremental.calls c2) ->\n Incremental.contract (P' g) = Incremental.contract (P g)) ->\nIncremental.same_contracts P P' c1",
+      "binders": {
+        "P": "Language.program",
+        "P'": "Language.program",
+        "c1": "Language.stmt",
+        "c2": "Language.stmt"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Incremental.same_contracts_app_r": {
+      "type": "forall (P P' : Language.program) (c1 c2 : Language.stmt),\n(forall g : nat,\n List.In g (Incremental.calls c1 ++ Incremental.calls c2) ->\n Incremental.contract (P' g) = Incremental.contract (P g)) ->\nIncremental.same_contracts P P' c2",
+      "binders": {
+        "P": "Language.program",
+        "P'": "Language.program",
+        "c1": "Language.stmt",
+        "c2": "Language.stmt"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Incremental.site_hull": {
+      "type": "list BinNums.Z -> option Width.range",
+      "binders": {}
+    },
+    "Clef.RFC0004.Incremental.valid": {
+      "type": "Incremental.verdict -> Prop",
+      "binders": {}
+    },
+    "Clef.RFC0004.Incremental.valid_at": {
+      "type": "Width.rep -> Incremental.verdict -> Prop",
+      "binders": {}
+    },
+    "Clef.RFC0004.Incremental.verdict": {
+      "type": "Type",
+      "binders": {}
+    },
+    "Clef.RFC0004.Incremental.wrapped_verdict_goes_stale": {
+      "type": "Incremental.valid Incremental.offset_verdict /\\\nIncremental.valid_at\n  {|\n    Width.signed := false;\n    Width.width :=\n      BinNums.Zpos\n        (BinNums.xO (BinNums.xO (BinNums.xO (BinNums.xO BinNums.xH))))\n  |} Incremental.offset_verdict /\\\n~ Incremental.valid_at Width.byte Incremental.offset_verdict",
+      "binders": {},
+      "assumptions": "closed"
+    },
     "Clef.RFC0004.Induction.bounded_unrolling_falsified": {
       "type": "forall P : Language.program,\n(forall st : Language.state,\n exists st' : Language.state,\n   Language.exec P Induction.count_loop st (Language.Done st') 0) /\\\n~\n(exists k : nat,\n   forall (st : Language.state) (n : nat),\n   ~\n   Language.exec P\n     (Induction.unroll k Induction.count_test Induction.count_body) st\n     Language.Wrong n)",
       "binders": {
@@ -8668,6 +9019,520 @@
     },
     "Clef.RFC0004.Purity.x_nonzero": {
       "type": "Purity.cexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.add_range": {
+      "type": "Width.range -> Width.range -> Width.range",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.aeval_at": {
+      "type": "Width.rep -> Language.state -> Language.aexp -> BinNums.Z",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.aeval_at_exact": {
+      "type": "forall (k : Width.rep) (R : Width.renv) (st : Language.state)\n  (a : Language.aexp),\nWidth.sane k ->\nWidth.in_env R st ->\nWidth.afits (Width.held k) R a = true ->\nWidth.aeval_at k st a = Language.aeval st a",
+      "binders": {
+        "R": "Width.renv",
+        "a": "Language.aexp",
+        "k": "Width.rep",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.afits": {
+      "type": "Width.range -> Width.renv -> Language.aexp -> bool",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.ahull": {
+      "type": "Width.renv -> Language.aexp -> option Width.range",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.ahull_fits": {
+      "type": "forall (R : Width.renv) (a : Language.aexp) (h t : Width.range),\nWidth.ahull R a = Some h ->\nWidth.inside h t -> Width.afits t R a = true",
+      "binders": {
+        "R": "Width.renv",
+        "a": "Language.aexp",
+        "h": "Width.range",
+        "t": "Width.range"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.ahull_least": {
+      "type": "forall (R : Width.renv) (a : Language.aexp) (h t : Width.range),\nWidth.ahull R a = Some h ->\nWidth.afits t R a = true -> Width.inside h t",
+      "binders": {
+        "R": "Width.renv",
+        "a": "Language.aexp",
+        "h": "Width.range",
+        "t": "Width.range"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.ahull_nonempty": {
+      "type": "forall (R : Width.renv) (st : Language.state) (a : Language.aexp),\nWidth.in_env R st ->\nforall h : Width.range,\nWidth.ahull R a = Some h -> BinInt.Z.le (fst h) (snd h)",
+      "binders": {
+        "R": "Width.renv",
+        "a": "Language.aexp",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.arange": {
+      "type": "Width.renv -> Language.aexp -> option Width.range",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.below_successor": {
+      "type": "Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.beval_at": {
+      "type": "Width.rep -> Language.state -> Language.bexp -> bool",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.bfits": {
+      "type": "Width.range -> Width.renv -> Language.bexp -> bool",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.bhull": {
+      "type": "Width.renv -> Language.bexp -> option Width.range",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.bhull_fits": {
+      "type": "forall (R : Width.renv) (b : Language.bexp) (h t : Width.range),\nWidth.bhull R b = Some h ->\nWidth.inside h t -> Width.bfits t R b = true",
+      "binders": {
+        "R": "Width.renv",
+        "b": "Language.bexp",
+        "h": "Width.range",
+        "t": "Width.range"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.bhull_least": {
+      "type": "forall (R : Width.renv) (b : Language.bexp) (h t : Width.range),\nWidth.bhull R b = Some h ->\nWidth.bfits t R b = true ->\nBinInt.Z.le (fst t) BinNums.Z0 /\\ BinInt.Z.le BinNums.Z0 (snd t) ->\nWidth.inside h t",
+      "binders": {
+        "R": "Width.renv",
+        "b": "Language.bexp",
+        "h": "Width.range",
+        "t": "Width.range"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.bhull_nonempty": {
+      "type": "forall (R : Width.renv) (st : Language.state) (b : Language.bexp),\nWidth.in_env R st ->\nforall h : Width.range,\nWidth.bhull R b = Some h -> BinInt.Z.le (fst h) (snd h)",
+      "binders": {
+        "R": "Width.renv",
+        "b": "Language.bexp",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.bits": {
+      "type": "Width.range -> BinNums.Z",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.bound_prover": {
+      "type": "Elaboration.prover",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.bound_prover_sound": {
+      "type": "Elaboration.sound Width.bound_prover",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.boundary_write": {
+      "type": "Language.var -> Width.rep -> Language.aexp -> Language.stmt",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.bounded_requirement_sizes_the_boundary": {
+      "type": "Width.arange (Width.ranges_of (Width.double_pre :: nil)) Width.twice =\nSome\n  (BinNums.Z0,\n   BinNums.Zpos\n     (BinNums.xO\n        (BinNums.xO\n           (BinNums.xO\n              (BinNums.xI\n                 (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))))))) /\\\nWidth.rep_of\n  (BinNums.Z0,\n   BinNums.Zpos\n     (BinNums.xO\n        (BinNums.xO\n           (BinNums.xO\n              (BinNums.xI\n                 (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))))))) =\nWidth.byte /\\\nElaboration.elab Width.bound_prover Elaboration.Reject Width.doubling\n  nil\n  (Width.call_double\n     (BinNums.Zpos\n        (BinNums.xO\n           (BinNums.xI\n              (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH))))))) =\nSome\n  (Width.call_double\n     (BinNums.Zpos\n        (BinNums.xO\n           (BinNums.xI\n              (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))))),\n   (Language.BTrue\n    :: Language.BEq (Language.AVar Width.xv)\n         (Language.ANum\n            (BinNums.Zpos\n               (BinNums.xO\n                  (BinNums.xI\n                     (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))))))\n       :: nil)%list) /\\\n(forall (st : Language.state) (o : Language.outcome) (n : nat),\n Language.exec\n   (Elaboration.target Width.doubling\n      (fun _ : nat => Width.double_body))\n   (Width.call_double\n      (BinNums.Zpos\n         (BinNums.xO\n            (BinNums.xI\n               (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))))))\n   st o n ->\n n = 0 /\\ o <> Language.Wrong)",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.bounds": {
+      "type": "Language.var -> BinNums.Z -> BinNums.Z -> Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.byte": {
+      "type": "Width.rep",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.byte_check_in_a_byte_never_fails": {
+      "type": "Width.capacity Width.byte_ranges Width.sum_fits_byte =\nSome\n  {|\n    Width.signed := false;\n    Width.width :=\n      BinNums.Zpos (BinNums.xI (BinNums.xO (BinNums.xO BinNums.xH)))\n  |} /\\\n(forall st : Language.state,\n Width.beval_at Width.byte st Width.sum_fits_byte = true) /\\\nWidth.in_env Width.byte_ranges\n  (fun _ : Language.var =>\n   BinNums.Zpos\n     (BinNums.xO\n        (BinNums.xO\n           (BinNums.xO\n              (BinNums.xI\n                 (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))))))) /\\\nLanguage.beval\n  (fun _ : Language.var =>\n   BinNums.Zpos\n     (BinNums.xO\n        (BinNums.xO\n           (BinNums.xO\n              (BinNums.xI\n                 (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH))))))))\n  Width.sum_fits_byte =\nfalse",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.byte_ranges": {
+      "type": "Width.renv",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.byte_ranges_kept": {
+      "type": "Width.in_env Width.byte_ranges\n  (fun _ : Language.var =>\n   BinNums.Zpos\n     (BinNums.xO\n        (BinNums.xO\n           (BinNums.xO\n              (BinNums.xI\n                 (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH))))))))",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.call_double": {
+      "type": "BinNums.Z -> Language.stmt",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.capacity": {
+      "type": "Width.renv -> Language.bexp -> option Width.rep",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.capacity_is_least": {
+      "type": "forall (R : Width.renv) (b : Language.bexp) \n  (k k' : Width.rep) (st : Language.state),\nWidth.capacity R b = Some k ->\nWidth.in_env R st ->\nWidth.sane k' ->\nWidth.signed k' = Width.signed k ->\nWidth.bfits (Width.held k') R b = true ->\nBinInt.Z.le (Width.width k) (Width.width k')",
+      "binders": {
+        "R": "Width.renv",
+        "b": "Language.bexp",
+        "k": "Width.rep",
+        "k'": "Width.rep",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.check_at_capacity_is_exact": {
+      "type": "forall (R : Width.renv) (b : Language.bexp) (k : Width.rep),\nWidth.capacity R b = Some k ->\nforall st : Language.state,\nWidth.in_env R st -> Width.beval_at k st b = Language.beval st b",
+      "binders": {
+        "R": "Width.renv",
+        "b": "Language.bexp",
+        "k": "Width.rep"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.checked_boundary_needs_eleven_bits": {
+      "type": "Elaboration.elab_fun Width.bound_prover Elaboration.Reject Width.loose\n  0 =\nNone /\\\nElaboration.elab_fun Width.bound_prover Elaboration.Check Width.loose\n  0 =\nSome\n  (Language.SSeq\n     (Language.SAssert (Width.covered Width.byte Width.twice))\n     Width.double_body) /\\\nWidth.capacity\n  (Width.ranges_of\n     (Width.bounds Width.xv BinNums.Z0\n        (BinNums.Zpos\n           (BinNums.xO\n              (BinNums.xO\n                 (BinNums.xO\n                    (BinNums.xI\n                       (BinNums.xO\n                          (BinNums.xI\n                             (BinNums.xI\n                                (BinNums.xI (BinNums.xI BinNums.xH))))))))))\n      :: nil))\n  (Width.covered Width.byte Width.twice) =\nSome\n  {|\n    Width.signed := false;\n    Width.width :=\n      BinNums.Zpos (BinNums.xI (BinNums.xI (BinNums.xO BinNums.xH)))\n  |}",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.covered": {
+      "type": "Width.rep -> Language.aexp -> Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.div_abs_le": {
+      "type": "forall a b : BinNums.Z,\nBinInt.Z.le (BinInt.Z.abs (BinInt.Z.div a b)) (BinInt.Z.abs a)",
+      "binders": {
+        "a": "BinNums.Z",
+        "b": "BinNums.Z"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.div_range": {
+      "type": "Width.range -> Width.range -> Width.range",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.double": {
+      "type": "Language.fdecl",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.double_body": {
+      "type": "Language.stmt",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.double_pre": {
+      "type": "Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.doubling": {
+      "type": "Language.program",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.doubling_verified": {
+      "type": "Elaboration.verified Width.bound_prover Elaboration.Reject\n  Width.doubling (fun _ : nat => Width.double_body)",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.held": {
+      "type": "Width.rep -> Width.range",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.held_has_zero": {
+      "type": "forall k : Width.rep,\nWidth.sane k ->\nBinInt.Z.le (fst (Width.held k)) BinNums.Z0 /\\\nBinInt.Z.le BinNums.Z0 (snd (Width.held k))",
+      "binders": {
+        "k": "Width.rep"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.hull": {
+      "type": "Width.range -> Width.range -> Width.range",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.hull_least": {
+      "type": "forall r s t : Width.range,\nWidth.inside r t ->\nWidth.inside s t -> Width.inside (Width.hull r s) t",
+      "binders": {
+        "r": "Width.range",
+        "s": "Width.range",
+        "t": "Width.range"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.in_env": {
+      "type": "Width.renv -> Language.state -> Prop",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.inside": {
+      "type": "Width.range -> Width.range -> Prop",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.inside_hull_l": {
+      "type": "forall r s : Width.range, Width.inside r (Width.hull r s)",
+      "binders": {
+        "r": "Width.range",
+        "s": "Width.range"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.inside_hull_r": {
+      "type": "forall r s : Width.range, Width.inside s (Width.hull r s)",
+      "binders": {
+        "r": "Width.range",
+        "s": "Width.range"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.inside_insideb": {
+      "type": "forall r t : Width.range, Width.inside r t -> Width.insideb r t = true",
+      "binders": {
+        "r": "Width.range",
+        "t": "Width.range"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.inside_trans": {
+      "type": "forall r s t : Width.range,\nWidth.inside r s -> Width.inside s t -> Width.inside r t",
+      "binders": {
+        "r": "Width.range",
+        "s": "Width.range",
+        "t": "Width.range"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.insideb": {
+      "type": "Width.range -> Width.range -> bool",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.insideb_inside": {
+      "type": "forall r t : Width.range, Width.insideb r t = true -> Width.inside r t",
+      "binders": {
+        "r": "Width.range",
+        "t": "Width.range"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.lift_range": {
+      "type": "(Width.range -> Width.range -> Width.range) ->\noption Width.range -> option Width.range -> option Width.range",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.lift_range_some": {
+      "type": "forall (f : Width.range -> Width.range -> Width.range)\n  (u v : option Width.range) (t : Width.range),\nWidth.lift_range f u v = Some t ->\nexists r s : Width.range, u = Some r /\\ v = Some s /\\ t = f r s",
+      "binders": {
+        "f": "Width.range -> Width.range -> Width.range",
+        "t": "Width.range",
+        "u": "option Width.range",
+        "v": "option Width.range"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.loose": {
+      "type": "Language.program",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.mul_between": {
+      "type": "forall l1 h1 l2 h2 x y : BinNums.Z,\nBinInt.Z.le l1 x /\\ BinInt.Z.le x h1 ->\nBinInt.Z.le l2 y /\\ BinInt.Z.le y h2 ->\nBinInt.Z.le\n  (BinInt.Z.min\n     (BinInt.Z.min (BinInt.Z.mul l1 l2) (BinInt.Z.mul l1 h2))\n     (BinInt.Z.min (BinInt.Z.mul h1 l2) (BinInt.Z.mul h1 h2)))\n  (BinInt.Z.mul x y) /\\\nBinInt.Z.le (BinInt.Z.mul x y)\n  (BinInt.Z.max\n     (BinInt.Z.max (BinInt.Z.mul l1 l2) (BinInt.Z.mul l1 h2))\n     (BinInt.Z.max (BinInt.Z.mul h1 l2) (BinInt.Z.mul h1 h2)))",
+      "binders": {
+        "h1": "BinNums.Z",
+        "h2": "BinNums.Z",
+        "l1": "BinNums.Z",
+        "l2": "BinNums.Z",
+        "x": "BinNums.Z",
+        "y": "BinNums.Z"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.mul_range": {
+      "type": "Width.range -> Width.range -> Width.range",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.node_exact": {
+      "type": "forall (k : Width.rep) (R : Width.renv) (st : Language.state)\n  (a : Language.aexp) (r : Width.range),\nWidth.sane k ->\nWidth.in_env R st ->\nWidth.arange R a = Some r ->\nWidth.insideb r (Width.held k) = true ->\nWidth.wrap k (Language.aeval st a) = Language.aeval st a",
+      "binders": {
+        "R": "Width.renv",
+        "a": "Language.aexp",
+        "k": "Width.rep",
+        "r": "Width.range",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.outv": {
+      "type": "Language.var",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.pow_log2_up": {
+      "type": "forall a : BinNums.Z,\nBinInt.Z.le a\n  (BinInt.Z.pow (BinNums.Zpos (BinNums.xO BinNums.xH))\n     (BinInt.Z.log2_up a))",
+      "binders": {
+        "a": "BinNums.Z"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.range": {
+      "type": "Type",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.range_analysis_is_sound": {
+      "type": "forall (R : Width.renv) (st : Language.state) (a : Language.aexp),\nWidth.in_env R st ->\nforall r : Width.range,\nWidth.arange R a = Some r -> Width.within r (Language.aeval st a)",
+      "binders": {
+        "R": "Width.renv",
+        "a": "Language.aexp",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.range_fact": {
+      "type": "Language.bexp -> option (Language.var * Width.range)",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.range_fact_sound": {
+      "type": "forall (g : Language.bexp) (x : Language.var) \n  (r : Width.range) (st : Language.state),\nWidth.range_fact g = Some (x, r) ->\nLanguage.beval st g = true -> Width.within r (st x)",
+      "binders": {
+        "g": "Language.bexp",
+        "r": "Width.range",
+        "st": "Language.state",
+        "x": "Language.var"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.range_prover": {
+      "type": "Elaboration.prover",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.range_prover_sound": {
+      "type": "Elaboration.sound Width.range_prover",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.ranges_of": {
+      "type": "list Language.bexp -> Width.renv",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.ranges_of_sound": {
+      "type": "forall (st : Language.state) (G : list Language.bexp),\nLanguage.holds st G -> Width.in_env (Width.ranges_of G) st",
+      "binders": {
+        "G": "list Language.bexp",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.realization_is_exact": {
+      "type": "forall (k : Width.rep) (R : Width.renv) (st : Language.state)\n  (b : Language.bexp),\nWidth.sane k ->\nWidth.in_env R st ->\nWidth.bfits (Width.held k) R b = true ->\nWidth.beval_at k st b = Language.beval st b",
+      "binders": {
+        "R": "Width.renv",
+        "b": "Language.bexp",
+        "k": "Width.rep",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.renv": {
+      "type": "Type",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.rep": {
+      "type": "Set",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.rep_of": {
+      "type": "Width.range -> Width.rep",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.rep_of_sane": {
+      "type": "forall r : Width.range, Width.sane (Width.rep_of r)",
+      "binders": {
+        "r": "Width.range"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.sane": {
+      "type": "Width.rep -> Prop",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.signed": {
+      "type": "Width.rep -> bool",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.sub_range": {
+      "type": "Width.range -> Width.range -> Width.range",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.sum_fits_byte": {
+      "type": "Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.twice": {
+      "type": "Language.aexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.unbounded": {
+      "type": "Language.program",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.unbounded_boundary_write_refused": {
+      "type": "Elaboration.elab_fun Width.bound_prover Elaboration.Reject\n  Width.unbounded 0 =\nNone",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.width": {
+      "type": "Width.rep -> BinNums.Z",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.width_covers_range": {
+      "type": "forall r : Width.range, Width.inside r (Width.held (Width.rep_of r))",
+      "binders": {
+        "r": "Width.range"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.width_is_least": {
+      "type": "forall (r : Width.range) (w : BinNums.Z),\nBinInt.Z.le (fst r) (snd r) ->\nBinInt.Z.le BinNums.Z0 w ->\nWidth.inside r\n  (Width.held\n     {|\n       Width.signed := BinInt.Z.ltb (fst r) BinNums.Z0;\n       Width.width := w\n     |}) ->\nBinInt.Z.le (Width.bits r) w",
+      "binders": {
+        "r": "Width.range",
+        "w": "BinNums.Z"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.within": {
+      "type": "Width.range -> BinNums.Z -> Prop",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.within_inside": {
+      "type": "forall (r t : Width.range) (v : BinNums.Z),\nWidth.within r v -> Width.inside r t -> Width.within t v",
+      "binders": {
+        "r": "Width.range",
+        "t": "Width.range",
+        "v": "BinNums.Z"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.wrap": {
+      "type": "Width.rep -> BinNums.Z -> BinNums.Z",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.wrap_exact": {
+      "type": "forall (k : Width.rep) (v : BinNums.Z),\nWidth.sane k -> Width.within (Width.held k) v -> Width.wrap k v = v",
+      "binders": {
+        "k": "Width.rep",
+        "v": "BinNums.Z"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.wrapping_contract_is_false": {
+      "type": "(forall st : Language.state,\n Language.beval st Width.below_successor = true) /\\\nWidth.beval_at Width.byte\n  (fun _ : Language.var =>\n   BinNums.Zpos\n     (BinNums.xI\n        (BinNums.xI\n           (BinNums.xI\n              (BinNums.xI\n                 (BinNums.xI (BinNums.xI (BinNums.xI BinNums.xH))))))))\n  Width.below_successor =\nfalse /\\\nWidth.beval_at\n  {|\n    Width.signed := true;\n    Width.width :=\n      BinNums.Zpos\n        (BinNums.xO\n           (BinNums.xO\n              (BinNums.xO (BinNums.xO (BinNums.xO BinNums.xH)))))\n  |}\n  (fun _ : Language.var =>\n   BinNums.Zpos\n     (BinNums.xI\n        (BinNums.xI\n           (BinNums.xI\n              (BinNums.xI\n                 (BinNums.xI\n                    (BinNums.xI\n                       (BinNums.xI\n                          (BinNums.xI\n                             (BinNums.xI\n                                (BinNums.xI\n                                   (BinNums.xI\n                                      (BinNums.xI\n                                         (BinNums.xI\n                                          (BinNums.xI\n                                          (BinNums.xI\n                                          (BinNums.xI\n                                          (BinNums.xI\n                                          (BinNums.xI\n                                          (BinNums.xI (BinNums.xI ...)))))))))))))))))))))\n  Width.below_successor =\nfalse",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Width.xv": {
+      "type": "Language.var",
+      "binders": {}
+    },
+    "Clef.RFC0004.Width.yv": {
+      "type": "Language.var",
       "binders": {}
     },
     "Clef.Spec.Runtime.HAtom": {

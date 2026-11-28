@@ -1,0 +1,1606 @@
+DIGEST 99022d0feca4141978a5ca9a1e5e5791
+FClef.RFC0004.Incremental
+R27:32 Stdlib.ZArith.ZArith <> <> lib
+R34:37 Stdlib.Lists.List <> <> lib
+R39:42 Stdlib.Bool.Bool <> <> lib
+R44:46 Stdlib.micromega.Lia <> <> lib
+R56:68 Stdlib.Lists.List ListNotations <> mod
+R96:111 Clef.RFC0004.Language <> <> lib
+R113:131 Clef.RFC0004.Elaboration <> <> lib
+R133:145 Clef.RFC0004.Width <> <> lib
+def 5162:5166 <> calls
+R5173:5176 Clef.RFC0004.Language <> stmt ind
+binder 5169:5169 <> c:1
+R5181:5184 Corelib.Init.Datatypes <> list ind
+R5186:5188 Corelib.Init.Datatypes <> nat ind
+R5201:5201 Clef.RFC0004.Incremental <> c:1 var
+R5212:5216 Clef.RFC0004.Language <> SCall constr
+R5223:5223 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R5225:5225 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R5231:5234 Clef.RFC0004.Language <> SSeq constr
+R5244:5246 Clef.RFC0004.Language <> SIf constr
+R5267:5270 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R5259:5263 Clef.RFC0004.Incremental <> calls:2 def
+R5271:5275 Clef.RFC0004.Incremental <> calls:2 def
+R5267:5270 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R5259:5263 Clef.RFC0004.Incremental <> calls:2 def
+R5271:5275 Clef.RFC0004.Incremental <> calls:2 def
+R5284:5289 Clef.RFC0004.Language <> SWhile constr
+R5300:5304 Clef.RFC0004.Incremental <> calls:2 def
+R5306:5306 Clef.RFC0004.Incremental <> c:1 var
+R5312:5316 Clef.RFC0004.Language <> SSkip constr
+R5320:5326 Clef.RFC0004.Language <> SAssign constr
+R5334:5338 Clef.RFC0004.Language <> SPrim constr
+R5348:5353 Clef.RFC0004.Language <> SProve constr
+R5359:5365 Clef.RFC0004.Language <> SAssert constr
+R5372:5373 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R5372:5373 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R5372:5373 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R5372:5373 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R5372:5373 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+def 5484:5491 <> contract
+R5498:5502 Clef.RFC0004.Language <> fdecl rec
+binder 5494:5494 <> d:4
+R5518:5520 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R5511:5513 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R5507:5510 Clef.RFC0004.Language <> bexp ind
+R5514:5517 Clef.RFC0004.Language <> bexp ind
+R5521:5524 Corelib.Init.Datatypes <> list ind
+R5526:5528 Clef.RFC0004.Language <> var def
+R5533:5533 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R5539:5540 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R5547:5548 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R5559:5559 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R5534:5536 Clef.RFC0004.Language <> pre proj
+R5538:5538 Clef.RFC0004.Incremental <> d:4 var
+R5541:5544 Clef.RFC0004.Language <> post proj
+R5546:5546 Clef.RFC0004.Incremental <> d:4 var
+R5549:5556 Clef.RFC0004.Language <> modifies proj
+R5558:5558 Clef.RFC0004.Incremental <> d:4 var
+def 5643:5656 <> same_contracts
+R5666:5672 Clef.RFC0004.Language <> program def
+binder 5659:5659 <> P:5
+binder 5661:5662 <> P':6
+R5680:5683 Clef.RFC0004.Language <> stmt ind
+binder 5676:5676 <> c:7
+binder 5705:5705 <> g:8
+R5722:5725 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R5708:5709 Stdlib.Lists.List <> In def
+R5714:5718 Clef.RFC0004.Incremental <> calls def
+R5720:5720 Clef.RFC0004.Incremental <> c:7 var
+R5711:5711 Clef.RFC0004.Incremental <> g:8 var
+R5741:5743 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5726:5733 Clef.RFC0004.Incremental <> contract def
+R5736:5737 Clef.RFC0004.Incremental <> P':6 var
+R5739:5739 Clef.RFC0004.Incremental <> g:8 var
+R5744:5751 Clef.RFC0004.Incremental <> contract def
+R5754:5754 Clef.RFC0004.Incremental <> P:5 var
+R5756:5756 Clef.RFC0004.Incremental <> g:8 var
+prf 5767:5786 <> same_contracts_app_l
+R5796:5802 Clef.RFC0004.Language <> program def
+binder 5789:5789 <> P:9
+binder 5791:5792 <> P':10
+R5814:5817 Clef.RFC0004.Language <> stmt ind
+binder 5806:5807 <> c1:11
+binder 5809:5810 <> c2:12
+R5824:5824 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R5898:5904 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+binder 5832:5832 <> g:13
+R5862:5865 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R5835:5836 Stdlib.Lists.List <> In def
+R5849:5852 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R5841:5845 Clef.RFC0004.Incremental <> calls def
+R5847:5848 Clef.RFC0004.Incremental <> c1:11 var
+R5853:5857 Clef.RFC0004.Incremental <> calls def
+R5859:5860 Clef.RFC0004.Incremental <> c2:12 var
+R5838:5838 Clef.RFC0004.Incremental <> g:13 var
+R5881:5883 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5866:5873 Clef.RFC0004.Incremental <> contract def
+R5876:5877 Clef.RFC0004.Incremental <> P':10 var
+R5879:5879 Clef.RFC0004.Incremental <> g:13 var
+R5884:5891 Clef.RFC0004.Incremental <> contract def
+R5894:5894 Clef.RFC0004.Incremental <> P:9 var
+R5896:5896 Clef.RFC0004.Incremental <> g:13 var
+R5905:5918 Clef.RFC0004.Incremental <> same_contracts def
+R5920:5920 Clef.RFC0004.Incremental <> P:9 var
+R5922:5923 Clef.RFC0004.Incremental <> P':10 var
+R5925:5926 Clef.RFC0004.Incremental <> c1:11 var
+R5966:5974 Stdlib.Lists.List <> in_or_app thm
+R5966:5974 Stdlib.Lists.List <> in_or_app thm
+prf 6005:6024 <> same_contracts_app_r
+R6034:6040 Clef.RFC0004.Language <> program def
+binder 6027:6027 <> P:14
+binder 6029:6030 <> P':15
+R6052:6055 Clef.RFC0004.Language <> stmt ind
+binder 6044:6045 <> c1:16
+binder 6047:6048 <> c2:17
+R6062:6062 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R6136:6142 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+binder 6070:6070 <> g:18
+R6100:6103 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R6073:6074 Stdlib.Lists.List <> In def
+R6087:6090 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R6079:6083 Clef.RFC0004.Incremental <> calls def
+R6085:6086 Clef.RFC0004.Incremental <> c1:16 var
+R6091:6095 Clef.RFC0004.Incremental <> calls def
+R6097:6098 Clef.RFC0004.Incremental <> c2:17 var
+R6076:6076 Clef.RFC0004.Incremental <> g:18 var
+R6119:6121 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6104:6111 Clef.RFC0004.Incremental <> contract def
+R6114:6115 Clef.RFC0004.Incremental <> P':15 var
+R6117:6117 Clef.RFC0004.Incremental <> g:18 var
+R6122:6129 Clef.RFC0004.Incremental <> contract def
+R6132:6132 Clef.RFC0004.Incremental <> P:14 var
+R6134:6134 Clef.RFC0004.Incremental <> g:18 var
+R6143:6156 Clef.RFC0004.Incremental <> same_contracts def
+R6158:6158 Clef.RFC0004.Incremental <> P:14 var
+R6160:6161 Clef.RFC0004.Incremental <> P':15 var
+R6163:6164 Clef.RFC0004.Incremental <> c2:17 var
+R6204:6212 Stdlib.Lists.List <> in_or_app thm
+R6204:6212 Stdlib.Lists.List <> in_or_app thm
+prf 6244:6256 <> assigned_same
+R6266:6272 Clef.RFC0004.Language <> program def
+binder 6259:6259 <> P:19
+binder 6261:6262 <> P':20
+R6280:6283 Clef.RFC0004.Language <> stmt ind
+binder 6276:6276 <> c:21
+R6311:6314 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R6290:6303 Clef.RFC0004.Incremental <> same_contracts def
+R6305:6305 Clef.RFC0004.Incremental <> P:19 var
+R6307:6308 Clef.RFC0004.Incremental <> P':20 var
+R6310:6310 Clef.RFC0004.Incremental <> c:21 var
+R6328:6330 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6315:6322 Clef.RFC0004.Language <> assigned def
+R6324:6325 Clef.RFC0004.Incremental <> P':20 var
+R6327:6327 Clef.RFC0004.Incremental <> c:21 var
+R6331:6338 Clef.RFC0004.Language <> assigned def
+R6340:6340 Clef.RFC0004.Incremental <> P:19 var
+R6342:6342 Clef.RFC0004.Incremental <> c:21 var
+R6465:6472 Clef.RFC0004.Language <> assigned def
+R6511:6530 Clef.RFC0004.Incremental <> same_contracts_app_l thm
+R6554:6573 Clef.RFC0004.Incremental <> same_contracts_app_r thm
+R6511:6530 Clef.RFC0004.Incremental <> same_contracts_app_l thm
+R6511:6530 Clef.RFC0004.Incremental <> same_contracts_app_l thm
+R6554:6573 Clef.RFC0004.Incremental <> same_contracts_app_r thm
+R6554:6573 Clef.RFC0004.Incremental <> same_contracts_app_r thm
+R6626:6645 Clef.RFC0004.Incremental <> same_contracts_app_l thm
+R6669:6688 Clef.RFC0004.Incremental <> same_contracts_app_r thm
+R6626:6645 Clef.RFC0004.Incremental <> same_contracts_app_l thm
+R6626:6645 Clef.RFC0004.Incremental <> same_contracts_app_l thm
+R6669:6688 Clef.RFC0004.Incremental <> same_contracts_app_r thm
+R6669:6688 Clef.RFC0004.Incremental <> same_contracts_app_r thm
+R6767:6775 Corelib.Init.Logic <> or_introl constr
+R6777:6783 Corelib.Init.Logic <> eq_refl constr
+R6767:6775 Corelib.Init.Logic <> or_introl constr
+R6777:6783 Corelib.Init.Logic <> eq_refl constr
+R6795:6802 Clef.RFC0004.Incremental <> contract def
+prf 6855:6863 <> elab_same
+R6871:6876 Clef.RFC0004.Elaboration <> prover def
+binder 6866:6867 <> pv:22
+R6886:6891 Clef.RFC0004.Elaboration <> policy ind
+binder 6880:6882 <> pol:23
+R6902:6908 Clef.RFC0004.Language <> program def
+binder 6895:6895 <> P:24
+binder 6897:6898 <> P':25
+R6916:6919 Clef.RFC0004.Language <> stmt ind
+binder 6912:6912 <> c:26
+R6947:6950 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R6926:6939 Clef.RFC0004.Incremental <> same_contracts def
+R6941:6941 Clef.RFC0004.Incremental <> P:24 var
+R6943:6944 Clef.RFC0004.Incremental <> P':25 var
+R6946:6946 Clef.RFC0004.Incremental <> c:26 var
+binder 6958:6958 <> G:27
+R6979:6981 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6961:6964 Clef.RFC0004.Elaboration <> elab def
+R6966:6967 Clef.RFC0004.Incremental <> pv:22 var
+R6969:6971 Clef.RFC0004.Incremental <> pol:23 var
+R6973:6974 Clef.RFC0004.Incremental <> P':25 var
+R6976:6976 Clef.RFC0004.Incremental <> G:27 var
+R6978:6978 Clef.RFC0004.Incremental <> c:26 var
+R6982:6985 Clef.RFC0004.Elaboration <> elab def
+R6987:6988 Clef.RFC0004.Incremental <> pv:22 var
+R6990:6992 Clef.RFC0004.Incremental <> pol:23 var
+R6994:6994 Clef.RFC0004.Incremental <> P:24 var
+R6996:6996 Clef.RFC0004.Incremental <> G:27 var
+R6998:6998 Clef.RFC0004.Incremental <> c:26 var
+R7123:7126 Clef.RFC0004.Elaboration <> elab def
+R7165:7184 Clef.RFC0004.Incremental <> same_contracts_app_l thm
+R7165:7184 Clef.RFC0004.Incremental <> same_contracts_app_l thm
+R7165:7184 Clef.RFC0004.Incremental <> same_contracts_app_l thm
+R7216:7219 Clef.RFC0004.Elaboration <> elab def
+R7216:7219 Clef.RFC0004.Elaboration <> elab def
+R7288:7307 Clef.RFC0004.Incremental <> same_contracts_app_r thm
+R7288:7307 Clef.RFC0004.Incremental <> same_contracts_app_r thm
+R7288:7307 Clef.RFC0004.Incremental <> same_contracts_app_r thm
+R7356:7375 Clef.RFC0004.Incremental <> same_contracts_app_l thm
+R7399:7418 Clef.RFC0004.Incremental <> same_contracts_app_r thm
+R7356:7375 Clef.RFC0004.Incremental <> same_contracts_app_l thm
+R7356:7375 Clef.RFC0004.Incremental <> same_contracts_app_l thm
+R7399:7418 Clef.RFC0004.Incremental <> same_contracts_app_r thm
+R7399:7418 Clef.RFC0004.Incremental <> same_contracts_app_r thm
+R7464:7473 Clef.RFC0004.Elaboration <> loop_frame def
+R7485:7497 Clef.RFC0004.Incremental <> assigned_same thm
+R7485:7497 Clef.RFC0004.Incremental <> assigned_same thm
+R7485:7497 Clef.RFC0004.Incremental <> assigned_same thm
+R7553:7561 Corelib.Init.Logic <> or_introl constr
+R7563:7569 Corelib.Init.Logic <> eq_refl constr
+R7553:7561 Corelib.Init.Logic <> or_introl constr
+R7563:7569 Corelib.Init.Logic <> eq_refl constr
+R7581:7588 Clef.RFC0004.Incremental <> contract def
+prf 8209:8240 <> elaboration_reads_only_contracts
+R8248:8253 Clef.RFC0004.Elaboration <> prover def
+binder 8243:8244 <> pv:28
+R8263:8268 Clef.RFC0004.Elaboration <> policy ind
+binder 8257:8259 <> pol:29
+R8279:8285 Clef.RFC0004.Language <> program def
+binder 8272:8272 <> P:30
+binder 8274:8275 <> P':31
+R8293:8295 Corelib.Init.Datatypes <> nat ind
+binder 8289:8289 <> f:32
+R8312:8315 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R8306:8308 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8302:8303 Clef.RFC0004.Incremental <> P':31 var
+R8305:8305 Clef.RFC0004.Incremental <> f:32 var
+R8309:8309 Clef.RFC0004.Incremental <> P:30 var
+R8311:8311 Clef.RFC0004.Incremental <> f:32 var
+R8348:8351 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R8316:8329 Clef.RFC0004.Incremental <> same_contracts def
+R8331:8331 Clef.RFC0004.Incremental <> P:30 var
+R8333:8334 Clef.RFC0004.Incremental <> P':31 var
+R8337:8340 Clef.RFC0004.Language <> body proj
+R8343:8343 Clef.RFC0004.Incremental <> P:30 var
+R8345:8345 Clef.RFC0004.Incremental <> f:32 var
+R8372:8374 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8352:8359 Clef.RFC0004.Elaboration <> elab_fun def
+R8361:8362 Clef.RFC0004.Incremental <> pv:28 var
+R8364:8366 Clef.RFC0004.Incremental <> pol:29 var
+R8368:8369 Clef.RFC0004.Incremental <> P':31 var
+R8371:8371 Clef.RFC0004.Incremental <> f:32 var
+R8375:8382 Clef.RFC0004.Elaboration <> elab_fun def
+R8384:8385 Clef.RFC0004.Incremental <> pv:28 var
+R8387:8389 Clef.RFC0004.Incremental <> pol:29 var
+R8391:8391 Clef.RFC0004.Incremental <> P:30 var
+R8393:8393 Clef.RFC0004.Incremental <> f:32 var
+R8425:8432 Clef.RFC0004.Elaboration <> elab_fun def
+R8448:8456 Clef.RFC0004.Incremental <> elab_same thm
+R8477:8489 Clef.RFC0004.Incremental <> assigned_same thm
+R8448:8456 Clef.RFC0004.Incremental <> elab_same thm
+R8448:8456 Clef.RFC0004.Incremental <> elab_same thm
+R8477:8489 Clef.RFC0004.Incremental <> assigned_same thm
+R8477:8489 Clef.RFC0004.Incremental <> assigned_same thm
+def 8633:8646 <> differ_only_at
+R8653:8655 Corelib.Init.Datatypes <> nat ind
+binder 8649:8649 <> g:33
+R8666:8672 Clef.RFC0004.Language <> program def
+binder 8659:8659 <> P:34
+binder 8661:8662 <> P':35
+binder 8692:8692 <> h:36
+R8701:8704 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R8696:8699 Corelib.Init.Logic <> ::type_scope:x_'<>'_x not
+R8695:8695 Clef.RFC0004.Incremental <> h:36 var
+R8700:8700 Clef.RFC0004.Incremental <> g:33 var
+R8709:8711 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8705:8706 Clef.RFC0004.Incremental <> P':35 var
+R8708:8708 Clef.RFC0004.Incremental <> h:36 var
+R8712:8712 Clef.RFC0004.Incremental <> P:34 var
+R8714:8714 Clef.RFC0004.Incremental <> h:36 var
+def 8828:8835 <> affected
+R8842:8848 Clef.RFC0004.Language <> program def
+binder 8838:8838 <> P:37
+R8858:8860 Corelib.Init.Datatypes <> nat ind
+binder 8852:8852 <> g:38
+binder 8854:8854 <> f:39
+R8878:8881 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R8874:8876 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8873:8873 Clef.RFC0004.Incremental <> f:39 var
+R8877:8877 Clef.RFC0004.Incremental <> g:38 var
+R8882:8883 Stdlib.Lists.List <> In def
+R8888:8892 Clef.RFC0004.Incremental <> calls def
+R8895:8898 Clef.RFC0004.Language <> body proj
+R8901:8901 Clef.RFC0004.Incremental <> P:37 var
+R8903:8903 Clef.RFC0004.Incremental <> f:39 var
+R8885:8885 Clef.RFC0004.Incremental <> g:38 var
+prf 9063:9097 <> body_edit_reelaborates_one_function
+R9105:9110 Clef.RFC0004.Elaboration <> prover def
+binder 9100:9101 <> pv:40
+R9120:9125 Clef.RFC0004.Elaboration <> policy ind
+binder 9114:9116 <> pol:41
+R9136:9142 Clef.RFC0004.Language <> program def
+binder 9129:9129 <> P:42
+binder 9131:9132 <> P':43
+R9152:9154 Corelib.Init.Datatypes <> nat ind
+binder 9148:9148 <> g:44
+R9182:9185 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R9161:9174 Clef.RFC0004.Incremental <> differ_only_at def
+R9176:9176 Clef.RFC0004.Incremental <> g:44 var
+R9178:9178 Clef.RFC0004.Incremental <> P:42 var
+R9180:9181 Clef.RFC0004.Incremental <> P':43 var
+R9218:9223 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R9201:9203 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9186:9193 Clef.RFC0004.Incremental <> contract def
+R9196:9197 Clef.RFC0004.Incremental <> P':43 var
+R9199:9199 Clef.RFC0004.Incremental <> g:44 var
+R9204:9211 Clef.RFC0004.Incremental <> contract def
+R9214:9214 Clef.RFC0004.Incremental <> P:42 var
+R9216:9216 Clef.RFC0004.Incremental <> g:44 var
+binder 9231:9231 <> f:45
+R9240:9243 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R9235:9238 Corelib.Init.Logic <> ::type_scope:x_'<>'_x not
+R9234:9234 Clef.RFC0004.Incremental <> f:45 var
+R9239:9239 Clef.RFC0004.Incremental <> g:44 var
+R9264:9266 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9244:9251 Clef.RFC0004.Elaboration <> elab_fun def
+R9253:9254 Clef.RFC0004.Incremental <> pv:40 var
+R9256:9258 Clef.RFC0004.Incremental <> pol:41 var
+R9260:9261 Clef.RFC0004.Incremental <> P':43 var
+R9263:9263 Clef.RFC0004.Incremental <> f:45 var
+R9267:9274 Clef.RFC0004.Elaboration <> elab_fun def
+R9276:9277 Clef.RFC0004.Incremental <> pv:40 var
+R9279:9281 Clef.RFC0004.Incremental <> pol:41 var
+R9283:9283 Clef.RFC0004.Incremental <> P:42 var
+R9285:9285 Clef.RFC0004.Incremental <> f:45 var
+R9322:9353 Clef.RFC0004.Incremental <> elaboration_reads_only_contracts thm
+R9322:9353 Clef.RFC0004.Incremental <> elaboration_reads_only_contracts thm
+R9404:9413 Stdlib.Arith.PeanoNat Nat eq_dec thm
+R9404:9413 Stdlib.Arith.PeanoNat Nat eq_dec thm
+prf 9874:9914 <> contract_edit_reaches_only_direct_callers
+R9922:9927 Clef.RFC0004.Elaboration <> prover def
+binder 9917:9918 <> pv:46
+R9937:9942 Clef.RFC0004.Elaboration <> policy ind
+binder 9931:9933 <> pol:47
+R9953:9959 Clef.RFC0004.Language <> program def
+binder 9946:9946 <> P:48
+binder 9948:9949 <> P':49
+R9969:9971 Corelib.Init.Datatypes <> nat ind
+binder 9965:9965 <> g:50
+R9999:10004 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R9978:9991 Clef.RFC0004.Incremental <> differ_only_at def
+R9993:9993 Clef.RFC0004.Incremental <> g:50 var
+R9995:9995 Clef.RFC0004.Incremental <> P:48 var
+R9997:9998 Clef.RFC0004.Incremental <> P':49 var
+binder 10012:10012 <> f:51
+R10021:10024 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R10016:10019 Corelib.Init.Logic <> ::type_scope:x_'<>'_x not
+R10015:10015 Clef.RFC0004.Incremental <> f:51 var
+R10020:10020 Clef.RFC0004.Incremental <> g:50 var
+R10052:10055 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R10025:10026 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R10027:10028 Stdlib.Lists.List <> In def
+R10033:10037 Clef.RFC0004.Incremental <> calls def
+R10040:10043 Clef.RFC0004.Language <> body proj
+R10046:10046 Clef.RFC0004.Incremental <> P:48 var
+R10048:10048 Clef.RFC0004.Incremental <> f:51 var
+R10030:10030 Clef.RFC0004.Incremental <> g:50 var
+R10076:10078 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R10056:10063 Clef.RFC0004.Elaboration <> elab_fun def
+R10065:10066 Clef.RFC0004.Incremental <> pv:46 var
+R10068:10070 Clef.RFC0004.Incremental <> pol:47 var
+R10072:10073 Clef.RFC0004.Incremental <> P':49 var
+R10075:10075 Clef.RFC0004.Incremental <> f:51 var
+R10079:10086 Clef.RFC0004.Elaboration <> elab_fun def
+R10088:10089 Clef.RFC0004.Incremental <> pv:46 var
+R10091:10093 Clef.RFC0004.Incremental <> pol:47 var
+R10095:10095 Clef.RFC0004.Incremental <> P:48 var
+R10097:10097 Clef.RFC0004.Incremental <> f:51 var
+R10134:10165 Clef.RFC0004.Incremental <> elaboration_reads_only_contracts thm
+R10134:10165 Clef.RFC0004.Incremental <> elaboration_reads_only_contracts thm
+R10222:10225 Corelib.Init.Logic <> ::type_scope:x_'<>'_x not
+R10222:10225 Corelib.Init.Logic <> ::type_scope:x_'<>'_x not
+prf 10861:10903 <> recompiling_the_affected_functions_suffices
+R10911:10916 Clef.RFC0004.Elaboration <> prover def
+binder 10906:10907 <> pv:52
+R10926:10931 Clef.RFC0004.Elaboration <> policy ind
+binder 10920:10922 <> pol:53
+R10944:10950 Clef.RFC0004.Language <> program def
+binder 10937:10937 <> P:54
+binder 10939:10940 <> P':55
+R10964:10967 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R10961:10963 Corelib.Init.Datatypes <> nat ind
+R10968:10971 Clef.RFC0004.Language <> stmt ind
+binder 10954:10954 <> B:56
+binder 10956:10957 <> B':57
+R10979:10981 Corelib.Init.Datatypes <> nat ind
+binder 10975:10975 <> g:58
+R11007:11010 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R10988:10995 Clef.RFC0004.Elaboration <> verified def
+R10997:10998 Clef.RFC0004.Incremental <> pv:52 var
+R11000:11002 Clef.RFC0004.Incremental <> pol:53 var
+R11004:11004 Clef.RFC0004.Incremental <> P:54 var
+R11006:11006 Clef.RFC0004.Incremental <> B:56 var
+R11032:11037 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R11011:11024 Clef.RFC0004.Incremental <> differ_only_at def
+R11026:11026 Clef.RFC0004.Incremental <> g:58 var
+R11028:11028 Clef.RFC0004.Incremental <> P:54 var
+R11030:11031 Clef.RFC0004.Incremental <> P':55 var
+R11038:11038 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R11101:11107 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+binder 11046:11046 <> f:59
+R11063:11066 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R11049:11056 Clef.RFC0004.Incremental <> affected def
+R11058:11058 Clef.RFC0004.Incremental <> P:54 var
+R11060:11060 Clef.RFC0004.Incremental <> g:58 var
+R11062:11062 Clef.RFC0004.Incremental <> f:59 var
+R11087:11089 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11067:11074 Clef.RFC0004.Elaboration <> elab_fun def
+R11076:11077 Clef.RFC0004.Incremental <> pv:52 var
+R11079:11081 Clef.RFC0004.Incremental <> pol:53 var
+R11083:11084 Clef.RFC0004.Incremental <> P':55 var
+R11086:11086 Clef.RFC0004.Incremental <> f:59 var
+R11090:11093 Corelib.Init.Datatypes <> Some constr
+R11096:11097 Clef.RFC0004.Incremental <> B':57 var
+R11099:11099 Clef.RFC0004.Incremental <> f:59 var
+R11108:11108 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R11149:11155 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+binder 11116:11116 <> f:60
+R11135:11138 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R11119:11120 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R11121:11128 Clef.RFC0004.Incremental <> affected def
+R11130:11130 Clef.RFC0004.Incremental <> P:54 var
+R11132:11132 Clef.RFC0004.Incremental <> g:58 var
+R11134:11134 Clef.RFC0004.Incremental <> f:60 var
+R11143:11145 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11139:11140 Clef.RFC0004.Incremental <> B':57 var
+R11142:11142 Clef.RFC0004.Incremental <> f:60 var
+R11146:11146 Clef.RFC0004.Incremental <> B:56 var
+R11148:11148 Clef.RFC0004.Incremental <> f:60 var
+R11156:11163 Clef.RFC0004.Elaboration <> verified def
+R11165:11166 Clef.RFC0004.Incremental <> pv:52 var
+R11168:11170 Clef.RFC0004.Incremental <> pol:53 var
+R11172:11173 Clef.RFC0004.Incremental <> P':55 var
+R11175:11176 Clef.RFC0004.Incremental <> B':57 var
+R11222:11231 Stdlib.Arith.PeanoNat Nat eq_dec thm
+R11222:11231 Stdlib.Arith.PeanoNat Nat eq_dec thm
+R11297:11302 Stdlib.Lists.List <> in_dec thm
+R11318:11322 Clef.RFC0004.Incremental <> calls def
+R11325:11328 Clef.RFC0004.Language <> body proj
+R11304:11313 Stdlib.Arith.PeanoNat Nat eq_dec thm
+R11297:11302 Stdlib.Lists.List <> in_dec thm
+R11318:11322 Clef.RFC0004.Incremental <> calls def
+R11325:11328 Clef.RFC0004.Language <> body proj
+R11304:11313 Stdlib.Arith.PeanoNat Nat eq_dec thm
+R11399:11439 Clef.RFC0004.Incremental <> contract_edit_reaches_only_direct_callers thm
+R11399:11439 Clef.RFC0004.Incremental <> contract_edit_reaches_only_direct_callers thm
+R11399:11439 Clef.RFC0004.Incremental <> contract_edit_reaches_only_direct_callers thm
+binder 11489:11489 <> H:61
+R11500:11500 Clef.RFC0004.Incremental <> H:61 var
+R11507:11515 Corelib.Init.Logic <> or_introl constr
+R11529:11537 Corelib.Init.Logic <> or_intror constr
+binder 11489:11489 <> H:63
+R11500:11500 Clef.RFC0004.Incremental <> H:63 var
+R11507:11515 Corelib.Init.Logic <> or_introl constr
+R11529:11537 Corelib.Init.Logic <> or_intror constr
+binder 11489:11489 <> H:65
+R11500:11500 Clef.RFC0004.Incremental <> H:65 var
+R11507:11515 Corelib.Init.Logic <> or_introl constr
+R11529:11537 Corelib.Init.Logic <> or_intror constr
+prf 11738:11766 <> recompiling_one_body_suffices
+R11774:11779 Clef.RFC0004.Elaboration <> prover def
+binder 11769:11770 <> pv:67
+R11789:11794 Clef.RFC0004.Elaboration <> policy ind
+binder 11783:11785 <> pol:68
+R11805:11811 Clef.RFC0004.Language <> program def
+binder 11798:11798 <> P:69
+binder 11800:11801 <> P':70
+R11824:11827 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R11821:11823 Corelib.Init.Datatypes <> nat ind
+R11828:11831 Clef.RFC0004.Language <> stmt ind
+binder 11817:11817 <> B:71
+R11839:11841 Corelib.Init.Datatypes <> nat ind
+binder 11835:11835 <> g:72
+R11849:11852 Clef.RFC0004.Language <> stmt ind
+binder 11845:11845 <> b:73
+R11878:11881 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R11859:11866 Clef.RFC0004.Elaboration <> verified def
+R11868:11869 Clef.RFC0004.Incremental <> pv:67 var
+R11871:11873 Clef.RFC0004.Incremental <> pol:68 var
+R11875:11875 Clef.RFC0004.Incremental <> P:69 var
+R11877:11877 Clef.RFC0004.Incremental <> B:71 var
+R11903:11906 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R11882:11895 Clef.RFC0004.Incremental <> differ_only_at def
+R11897:11897 Clef.RFC0004.Incremental <> g:72 var
+R11899:11899 Clef.RFC0004.Incremental <> P:69 var
+R11901:11902 Clef.RFC0004.Incremental <> P':70 var
+R11939:11944 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R11922:11924 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11907:11914 Clef.RFC0004.Incremental <> contract def
+R11917:11918 Clef.RFC0004.Incremental <> P':70 var
+R11920:11920 Clef.RFC0004.Incremental <> g:72 var
+R11925:11932 Clef.RFC0004.Incremental <> contract def
+R11935:11935 Clef.RFC0004.Incremental <> P:69 var
+R11937:11937 Clef.RFC0004.Incremental <> g:72 var
+R11974:11979 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R11965:11967 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11945:11952 Clef.RFC0004.Elaboration <> elab_fun def
+R11954:11955 Clef.RFC0004.Incremental <> pv:67 var
+R11957:11959 Clef.RFC0004.Incremental <> pol:68 var
+R11961:11962 Clef.RFC0004.Incremental <> P':70 var
+R11964:11964 Clef.RFC0004.Incremental <> g:72 var
+R11968:11971 Corelib.Init.Datatypes <> Some constr
+R11973:11973 Clef.RFC0004.Incremental <> b:73 var
+R11980:11987 Clef.RFC0004.Elaboration <> verified def
+R11989:11990 Clef.RFC0004.Incremental <> pv:67 var
+R11992:11994 Clef.RFC0004.Incremental <> pol:68 var
+R11996:11997 Clef.RFC0004.Incremental <> P':70 var
+binder 12004:12004 <> f:74
+R12012:12018 Stdlib.Arith.PeanoNat Nat eqb def
+R12020:12020 Clef.RFC0004.Incremental <> f:74 var
+R12022:12022 Clef.RFC0004.Incremental <> g:72 var
+R12036:12036 Clef.RFC0004.Incremental <> B:71 var
+R12038:12038 Clef.RFC0004.Incremental <> f:74 var
+R12029:12029 Clef.RFC0004.Incremental <> b:73 var
+R12083:12089 Stdlib.Arith.PeanoNat Nat eqb def
+R12083:12089 Stdlib.Arith.PeanoNat Nat eqb def
+R12113:12122 Stdlib.Arith.PeanoNat Nat eqb_eq thm
+R12113:12122 Stdlib.Arith.PeanoNat Nat eqb_eq thm
+R12157:12167 Stdlib.Arith.PeanoNat Nat eqb_neq thm
+R12157:12167 Stdlib.Arith.PeanoNat Nat eqb_neq thm
+R12188:12222 Clef.RFC0004.Incremental <> body_edit_reelaborates_one_function thm
+R12188:12222 Clef.RFC0004.Incremental <> body_edit_reelaborates_one_function thm
+R12188:12222 Clef.RFC0004.Incremental <> body_edit_reelaborates_one_function thm
+def 12729:12737 <> site_hull
+R12745:12748 Corelib.Init.Datatypes <> list ind
+R12750:12750 Corelib.Numbers.BinNums <> Z ind
+binder 12740:12741 <> ks:75
+R12755:12760 Corelib.Init.Datatypes <> option ind
+R12762:12766 Clef.RFC0004.Width <> range def
+R12779:12780 Clef.RFC0004.Incremental <> ks:75 var
+R12791:12792 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R12797:12800 Corelib.Init.Datatypes <> None constr
+R12807:12810 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R12830:12838 Clef.RFC0004.Incremental <> site_hull:76 def
+R12857:12860 Corelib.Init.Datatypes <> None constr
+R12865:12868 Corelib.Init.Datatypes <> Some constr
+R12870:12870 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R12872:12873 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R12875:12875 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R12885:12888 Corelib.Init.Datatypes <> Some constr
+R12895:12898 Corelib.Init.Datatypes <> Some constr
+R12901:12904 Clef.RFC0004.Width <> hull def
+R12906:12906 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R12908:12909 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R12911:12911 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+def 13027:13038 <> joined_width
+R13046:13049 Corelib.Init.Datatypes <> list ind
+R13051:13051 Corelib.Numbers.BinNums <> Z ind
+binder 13041:13042 <> ks:78
+R13056:13061 Corelib.Init.Datatypes <> option ind
+R13063:13065 Clef.RFC0004.Width <> rep rec
+R13072:13081 Corelib.Init.Datatypes <> option_map def
+R13091:13096 Clef.RFC0004.Width <> arange def
+R13108:13116 Clef.RFC0004.Incremental <> site_hull def
+R13118:13119 Clef.RFC0004.Incremental <> ks:78 var
+R13122:13126 Clef.RFC0004.Width <> twice def
+R13083:13088 Clef.RFC0004.Width <> rep_of def
+def 13223:13236 <> required_width
+R13240:13245 Corelib.Init.Datatypes <> option ind
+R13247:13249 Clef.RFC0004.Width <> rep rec
+R13256:13265 Corelib.Init.Datatypes <> option_map def
+R13275:13280 Clef.RFC0004.Width <> arange def
+R13283:13291 Clef.RFC0004.Width <> ranges_of def
+R13293:13293 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R13304:13304 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R13294:13303 Clef.RFC0004.Width <> double_pre def
+R13307:13311 Clef.RFC0004.Width <> twice def
+R13267:13272 Clef.RFC0004.Width <> rep_of def
+prf 13943:13977 <> joined_width_moves_with_its_callers
+R14024:14029 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R14003:14005 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R13983:13994 Clef.RFC0004.Incremental <> joined_width def
+R13996:13996 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R13998:13999 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R14002:14002 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R14006:14009 Corelib.Init.Datatypes <> Some constr
+R14012:14014 Clef.RFC0004.Width <> Rep constr
+R14016:14020 Corelib.Init.Datatypes <> false constr
+R14078:14083 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R14056:14058 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R14030:14041 Clef.RFC0004.Incremental <> joined_width def
+R14043:14043 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R14045:14046 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R14049:14050 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R14055:14055 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R14059:14062 Corelib.Init.Datatypes <> Some constr
+R14065:14067 Clef.RFC0004.Width <> Rep constr
+R14069:14073 Corelib.Init.Datatypes <> false constr
+R14110:14115 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R14098:14100 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R14084:14097 Clef.RFC0004.Incremental <> required_width def
+R14101:14104 Corelib.Init.Datatypes <> Some constr
+R14106:14109 Clef.RFC0004.Width <> byte def
+R14174:14179 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R14155:14157 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R14116:14123 Clef.RFC0004.Elaboration <> elab_fun def
+R14125:14136 Clef.RFC0004.Width <> bound_prover def
+R14138:14143 Clef.RFC0004.Elaboration <> Reject constr
+R14145:14152 Clef.RFC0004.Width <> doubling def
+R14158:14161 Corelib.Init.Datatypes <> Some constr
+R14163:14173 Clef.RFC0004.Width <> double_body def
+R14235:14237 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R14180:14183 Clef.RFC0004.Elaboration <> elab def
+R14185:14196 Clef.RFC0004.Width <> bound_prover def
+R14198:14203 Clef.RFC0004.Elaboration <> Reject constr
+R14205:14212 Clef.RFC0004.Width <> doubling def
+R14214:14215 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R14218:14228 Clef.RFC0004.Width <> call_double def
+R14238:14241 Corelib.Init.Datatypes <> None constr
+def 14647:14653 <> origins
+R14660:14666 Clef.RFC0004.Language <> program def
+binder 14656:14656 <> P:79
+R14674:14677 Clef.RFC0004.Language <> stmt ind
+binder 14670:14670 <> c:80
+R14682:14685 Corelib.Init.Datatypes <> list ind
+R14687:14690 Clef.RFC0004.Language <> bexp ind
+R14703:14703 Clef.RFC0004.Incremental <> c:80 var
+R14714:14718 Clef.RFC0004.Language <> SSkip constr
+R14723:14724 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R14730:14736 Clef.RFC0004.Language <> SAssign constr
+R14745:14751 Clef.RFC0004.Elaboration <> eq_fact def
+R14761:14765 Clef.RFC0004.Language <> SPrim constr
+R14777:14780 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R14781:14787 Clef.RFC0004.Elaboration <> eq_fact def
+R14797:14800 Clef.RFC0004.Language <> SSeq constr
+R14823:14826 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R14811:14817 Clef.RFC0004.Incremental <> origins:81 def
+R14819:14819 Clef.RFC0004.Incremental <> P:79 var
+R14827:14833 Clef.RFC0004.Incremental <> origins:81 def
+R14835:14835 Clef.RFC0004.Incremental <> P:79 var
+R14844:14846 Clef.RFC0004.Language <> SIf constr
+R14860:14863 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R14870:14873 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R14864:14867 Clef.RFC0004.Language <> BNot constr
+R14886:14889 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R14874:14880 Clef.RFC0004.Incremental <> origins:81 def
+R14882:14882 Clef.RFC0004.Incremental <> P:79 var
+R14890:14896 Clef.RFC0004.Incremental <> origins:81 def
+R14898:14898 Clef.RFC0004.Incremental <> P:79 var
+R14907:14912 Clef.RFC0004.Language <> SWhile constr
+R14926:14929 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R14936:14939 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R14930:14933 Clef.RFC0004.Language <> BNot constr
+R14943:14946 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R14947:14953 Clef.RFC0004.Incremental <> origins:81 def
+R14957:14957 Clef.RFC0004.Incremental <> c:80 var
+R14955:14955 Clef.RFC0004.Incremental <> P:79 var
+R14963:14968 Clef.RFC0004.Language <> SProve constr
+R14974:14980 Clef.RFC0004.Language <> SAssert constr
+R14987:14987 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R14989:14989 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R14987:14987 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R14989:14989 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R14995:14999 Clef.RFC0004.Language <> SCall constr
+R15006:15006 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R15017:15017 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R15007:15010 Clef.RFC0004.Language <> post proj
+R15013:15013 Clef.RFC0004.Incremental <> P:79 var
+prf 15033:15041 <> kill_incl
+R15048:15050 Clef.RFC0004.Language <> var def
+binder 15044:15044 <> x:83
+R15058:15061 Corelib.Init.Datatypes <> list ind
+R15063:15066 Clef.RFC0004.Language <> bexp ind
+binder 15054:15054 <> G:84
+R15071:15074 Stdlib.Lists.List <> incl def
+R15087:15087 Clef.RFC0004.Incremental <> G:84 var
+R15077:15080 Clef.RFC0004.Elaboration <> kill def
+R15082:15082 Clef.RFC0004.Incremental <> x:83 var
+R15084:15084 Clef.RFC0004.Incremental <> G:84 var
+R15117:15120 Clef.RFC0004.Elaboration <> kill def
+R15135:15143 Stdlib.Lists.List <> filter_In thm
+R15135:15143 Stdlib.Lists.List <> filter_In thm
+prf 15352:15369 <> facts_have_origins
+R15377:15382 Clef.RFC0004.Elaboration <> prover def
+binder 15372:15373 <> pv:85
+R15392:15397 Clef.RFC0004.Elaboration <> policy ind
+binder 15386:15388 <> pol:86
+R15405:15411 Clef.RFC0004.Language <> program def
+binder 15401:15401 <> P:87
+binder 15425:15425 <> c:88
+binder 15427:15427 <> G:89
+binder 15429:15430 <> c':90
+binder 15432:15433 <> G':91
+R15469:15472 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R15453:15455 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R15436:15439 Clef.RFC0004.Elaboration <> elab def
+R15441:15442 Clef.RFC0004.Incremental <> pv:85 var
+R15444:15446 Clef.RFC0004.Incremental <> pol:86 var
+R15448:15448 Clef.RFC0004.Incremental <> P:87 var
+R15450:15450 Clef.RFC0004.Incremental <> G:89 var
+R15452:15452 Clef.RFC0004.Incremental <> c:88 var
+R15456:15459 Corelib.Init.Datatypes <> Some constr
+R15461:15461 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R15464:15465 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R15468:15468 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R15462:15463 Clef.RFC0004.Incremental <> c':90 var
+R15466:15467 Clef.RFC0004.Incremental <> G':91 var
+R15473:15476 Stdlib.Lists.List <> incl def
+R15483:15486 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R15482:15482 Clef.RFC0004.Incremental <> G:89 var
+R15487:15493 Clef.RFC0004.Incremental <> origins def
+R15495:15495 Clef.RFC0004.Incremental <> P:87 var
+R15497:15497 Clef.RFC0004.Incremental <> c:88 var
+R15478:15479 Clef.RFC0004.Incremental <> G':91 var
+R15630:15633 Clef.RFC0004.Elaboration <> elab def
+R15648:15654 Clef.RFC0004.Incremental <> origins def
+R15704:15712 Stdlib.Lists.List <> in_or_app thm
+R15704:15712 Stdlib.Lists.List <> in_or_app thm
+R15764:15772 Stdlib.Lists.List <> in_app_or thm
+R15800:15808 Stdlib.Lists.List <> in_or_app thm
+R15849:15857 Clef.RFC0004.Incremental <> kill_incl thm
+R15764:15772 Stdlib.Lists.List <> in_app_or thm
+R15800:15808 Stdlib.Lists.List <> in_or_app thm
+R15800:15808 Stdlib.Lists.List <> in_or_app thm
+R15849:15857 Clef.RFC0004.Incremental <> kill_incl thm
+R15885:15889 Clef.RFC0004.Elaboration <> guard def
+R15903:15907 Clef.RFC0004.Language <> SPrim constr
+R15885:15889 Clef.RFC0004.Elaboration <> guard def
+R15903:15907 Clef.RFC0004.Language <> SPrim constr
+R15972:15980 Stdlib.Lists.List <> in_or_app thm
+R15972:15980 Stdlib.Lists.List <> in_or_app thm
+R15989:15997 Stdlib.Lists.List <> in_app_or thm
+R15989:15997 Stdlib.Lists.List <> in_app_or thm
+R16057:16065 Clef.RFC0004.Incremental <> kill_incl thm
+R16057:16065 Clef.RFC0004.Incremental <> kill_incl thm
+R16159:16162 Clef.RFC0004.Elaboration <> elab def
+R16159:16162 Clef.RFC0004.Elaboration <> elab def
+R16238:16241 Clef.RFC0004.Elaboration <> elab def
+R16238:16241 Clef.RFC0004.Elaboration <> elab def
+R16373:16381 Stdlib.Lists.List <> in_app_or thm
+R16373:16381 Stdlib.Lists.List <> in_app_or thm
+R16446:16454 Stdlib.Lists.List <> in_app_or thm
+R16482:16490 Stdlib.Lists.List <> in_or_app thm
+R16532:16540 Stdlib.Lists.List <> in_or_app thm
+R16446:16454 Stdlib.Lists.List <> in_app_or thm
+R16482:16490 Stdlib.Lists.List <> in_or_app thm
+R16482:16490 Stdlib.Lists.List <> in_or_app thm
+R16532:16540 Stdlib.Lists.List <> in_or_app thm
+R16572:16580 Stdlib.Lists.List <> in_or_app thm
+R16572:16580 Stdlib.Lists.List <> in_or_app thm
+R16596:16604 Stdlib.Lists.List <> in_or_app thm
+R16596:16604 Stdlib.Lists.List <> in_or_app thm
+R16638:16641 Clef.RFC0004.Elaboration <> elab def
+R16654:16657 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R16638:16641 Clef.RFC0004.Elaboration <> elab def
+R16654:16657 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R16724:16727 Clef.RFC0004.Elaboration <> elab def
+R16745:16748 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R16739:16742 Clef.RFC0004.Language <> BNot constr
+R16724:16727 Clef.RFC0004.Elaboration <> elab def
+R16745:16748 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R16739:16742 Clef.RFC0004.Language <> BNot constr
+R16838:16846 Clef.RFC0004.Elaboration <> join_left thm
+R16838:16846 Clef.RFC0004.Elaboration <> join_left thm
+R16868:16871 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R16868:16871 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R16930:16938 Stdlib.Lists.List <> in_or_app thm
+R16930:16938 Stdlib.Lists.List <> in_or_app thm
+R16980:16988 Stdlib.Lists.List <> in_app_or thm
+R17016:17024 Stdlib.Lists.List <> in_or_app thm
+R16980:16988 Stdlib.Lists.List <> in_app_or thm
+R17016:17024 Stdlib.Lists.List <> in_or_app thm
+R17016:17024 Stdlib.Lists.List <> in_or_app thm
+R17078:17086 Stdlib.Lists.List <> in_or_app thm
+R17078:17086 Stdlib.Lists.List <> in_or_app thm
+R17119:17124 Clef.RFC0004.Elaboration <> proves def
+R17119:17124 Clef.RFC0004.Elaboration <> proves def
+R17172:17175 Clef.RFC0004.Elaboration <> elab def
+R17188:17191 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R17195:17198 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R17199:17208 Clef.RFC0004.Elaboration <> loop_frame def
+R17172:17175 Clef.RFC0004.Elaboration <> elab def
+R17188:17191 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R17195:17198 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R17199:17208 Clef.RFC0004.Elaboration <> loop_frame def
+R17284:17289 Clef.RFC0004.Elaboration <> proves def
+R17284:17289 Clef.RFC0004.Elaboration <> proves def
+R17396:17404 Stdlib.Lists.List <> in_or_app thm
+R17396:17404 Stdlib.Lists.List <> in_or_app thm
+R17452:17460 Stdlib.Lists.List <> in_or_app thm
+R17452:17460 Stdlib.Lists.List <> in_or_app thm
+R17515:17523 Stdlib.Lists.List <> in_or_app thm
+R17515:17523 Stdlib.Lists.List <> in_or_app thm
+R17539:17553 Clef.RFC0004.Elaboration <> loop_frame_incl thm
+R17539:17553 Clef.RFC0004.Elaboration <> loop_frame_incl thm
+R17587:17592 Clef.RFC0004.Elaboration <> proves def
+R17587:17592 Clef.RFC0004.Elaboration <> proves def
+R17683:17691 Stdlib.Lists.List <> in_or_app thm
+R17683:17691 Stdlib.Lists.List <> in_or_app thm
+R17683:17691 Stdlib.Lists.List <> in_or_app thm
+R17753:17758 Clef.RFC0004.Elaboration <> proves def
+R17830:17838 Stdlib.Lists.List <> in_or_app thm
+R17753:17758 Clef.RFC0004.Elaboration <> proves def
+R17830:17838 Stdlib.Lists.List <> in_or_app thm
+R17830:17838 Stdlib.Lists.List <> in_or_app thm
+R17830:17838 Stdlib.Lists.List <> in_or_app thm
+R17830:17838 Stdlib.Lists.List <> in_or_app thm
+R17993:17997 Clef.RFC0004.Elaboration <> guard def
+R18009:18011 Clef.RFC0004.Language <> pre proj
+R18021:18025 Clef.RFC0004.Language <> SCall constr
+R17993:17997 Clef.RFC0004.Elaboration <> guard def
+R18009:18011 Clef.RFC0004.Language <> pre proj
+R18021:18025 Clef.RFC0004.Language <> SCall constr
+R18112:18120 Stdlib.Lists.List <> in_or_app thm
+R18112:18120 Stdlib.Lists.List <> in_or_app thm
+R18112:18120 Stdlib.Lists.List <> in_or_app thm
+R18170:18182 Clef.RFC0004.Elaboration <> kill_all_incl thm
+R18170:18182 Clef.RFC0004.Elaboration <> kill_all_incl thm
+prf 18316:18342 <> origins_read_only_contracts
+R18352:18358 Clef.RFC0004.Language <> program def
+binder 18345:18345 <> P:92
+binder 18347:18348 <> P':93
+R18366:18369 Clef.RFC0004.Language <> stmt ind
+binder 18362:18362 <> c:94
+R18397:18400 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R18376:18389 Clef.RFC0004.Incremental <> same_contracts def
+R18391:18391 Clef.RFC0004.Incremental <> P:92 var
+R18393:18394 Clef.RFC0004.Incremental <> P':93 var
+R18396:18396 Clef.RFC0004.Incremental <> c:94 var
+R18413:18415 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R18401:18407 Clef.RFC0004.Incremental <> origins def
+R18409:18410 Clef.RFC0004.Incremental <> P':93 var
+R18412:18412 Clef.RFC0004.Incremental <> c:94 var
+R18416:18422 Clef.RFC0004.Incremental <> origins def
+R18424:18424 Clef.RFC0004.Incremental <> P:92 var
+R18426:18426 Clef.RFC0004.Incremental <> c:94 var
+R18549:18555 Clef.RFC0004.Incremental <> origins def
+R18594:18613 Clef.RFC0004.Incremental <> same_contracts_app_l thm
+R18637:18656 Clef.RFC0004.Incremental <> same_contracts_app_r thm
+R18594:18613 Clef.RFC0004.Incremental <> same_contracts_app_l thm
+R18594:18613 Clef.RFC0004.Incremental <> same_contracts_app_l thm
+R18637:18656 Clef.RFC0004.Incremental <> same_contracts_app_r thm
+R18637:18656 Clef.RFC0004.Incremental <> same_contracts_app_r thm
+R18709:18728 Clef.RFC0004.Incremental <> same_contracts_app_l thm
+R18752:18771 Clef.RFC0004.Incremental <> same_contracts_app_r thm
+R18709:18728 Clef.RFC0004.Incremental <> same_contracts_app_l thm
+R18709:18728 Clef.RFC0004.Incremental <> same_contracts_app_l thm
+R18752:18771 Clef.RFC0004.Incremental <> same_contracts_app_r thm
+R18752:18771 Clef.RFC0004.Incremental <> same_contracts_app_r thm
+R18860:18868 Corelib.Init.Logic <> or_introl constr
+R18870:18876 Corelib.Init.Logic <> eq_refl constr
+R18860:18868 Corelib.Init.Logic <> or_introl constr
+R18870:18876 Corelib.Init.Logic <> eq_refl constr
+R18888:18895 Clef.RFC0004.Incremental <> contract def
+prf 18973:18986 <> eq_fact_length
+R18993:18995 Clef.RFC0004.Language <> var def
+binder 18989:18989 <> x:95
+R19003:19006 Clef.RFC0004.Language <> aexp ind
+binder 18999:18999 <> a:96
+R19032:19035 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R19012:19017 Corelib.Init.Datatypes <> length def
+R19020:19026 Clef.RFC0004.Elaboration <> eq_fact def
+R19028:19028 Clef.RFC0004.Incremental <> x:95 var
+R19030:19030 Clef.RFC0004.Incremental <> a:96 var
+R19058:19064 Clef.RFC0004.Elaboration <> eq_fact def
+R19077:19085 Clef.RFC0004.Language <> amentions def
+R19077:19085 Clef.RFC0004.Language <> amentions def
+prf 19331:19350 <> provenance_is_linear
+R19357:19363 Clef.RFC0004.Language <> program def
+binder 19353:19353 <> P:97
+R19371:19374 Clef.RFC0004.Language <> stmt ind
+binder 19367:19367 <> c:98
+R19402:19405 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R19382:19387 Corelib.Init.Datatypes <> length def
+R19390:19396 Clef.RFC0004.Incremental <> origins def
+R19398:19398 Clef.RFC0004.Incremental <> P:97 var
+R19400:19400 Clef.RFC0004.Incremental <> c:98 var
+R19407:19409 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R19410:19413 Clef.RFC0004.Language <> size def
+R19415:19415 Clef.RFC0004.Incremental <> c:98 var
+R19533:19539 Clef.RFC0004.Incremental <> origins def
+R19541:19544 Clef.RFC0004.Language <> size def
+R19546:19551 Corelib.Init.Datatypes <> length def
+R19564:19573 Stdlib.Lists.List <> length_app thm
+R19564:19573 Stdlib.Lists.List <> length_app thm
+R19564:19573 Stdlib.Lists.List <> length_app thm
+R19564:19573 Stdlib.Lists.List <> length_app thm
+R19564:19573 Stdlib.Lists.List <> length_app thm
+R19564:19573 Stdlib.Lists.List <> length_app thm
+R19564:19573 Stdlib.Lists.List <> length_app thm
+R19564:19573 Stdlib.Lists.List <> length_app thm
+R19564:19573 Stdlib.Lists.List <> length_app thm
+R19564:19573 Stdlib.Lists.List <> length_app thm
+R19564:19573 Stdlib.Lists.List <> length_app thm
+R19564:19573 Stdlib.Lists.List <> length_app thm
+R19564:19573 Stdlib.Lists.List <> length_app thm
+R19564:19573 Stdlib.Lists.List <> length_app thm
+R19564:19573 Stdlib.Lists.List <> length_app thm
+R19564:19573 Stdlib.Lists.List <> length_app thm
+R19564:19573 Stdlib.Lists.List <> length_app thm
+R19564:19573 Stdlib.Lists.List <> length_app thm
+R19564:19573 Stdlib.Lists.List <> length_app thm
+R19564:19573 Stdlib.Lists.List <> length_app thm
+R19564:19573 Stdlib.Lists.List <> length_app thm
+R19601:19614 Clef.RFC0004.Incremental <> eq_fact_length thm
+R19601:19614 Clef.RFC0004.Incremental <> eq_fact_length thm
+R19643:19656 Clef.RFC0004.Incremental <> eq_fact_length thm
+R19643:19656 Clef.RFC0004.Incremental <> eq_fact_length thm
+prf 19895:19917 <> body_facts_have_origins
+R19925:19930 Clef.RFC0004.Elaboration <> prover def
+binder 19920:19921 <> pv:99
+R19940:19945 Clef.RFC0004.Elaboration <> policy ind
+binder 19934:19936 <> pol:100
+R19953:19959 Clef.RFC0004.Language <> program def
+binder 19949:19949 <> P:101
+R19967:19969 Corelib.Init.Datatypes <> nat ind
+binder 19963:19963 <> f:102
+R19980:19983 Clef.RFC0004.Language <> stmt ind
+binder 19975:19976 <> c':103
+R19992:19995 Corelib.Init.Datatypes <> list ind
+R19997:20000 Clef.RFC0004.Language <> bexp ind
+binder 19987:19988 <> G':104
+R20061:20066 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R20045:20047 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R20007:20010 Clef.RFC0004.Elaboration <> elab def
+R20012:20013 Clef.RFC0004.Incremental <> pv:99 var
+R20015:20017 Clef.RFC0004.Incremental <> pol:100 var
+R20019:20019 Clef.RFC0004.Incremental <> P:101 var
+R20021:20021 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R20031:20031 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R20022:20024 Clef.RFC0004.Language <> pre proj
+R20027:20027 Clef.RFC0004.Incremental <> P:101 var
+R20029:20029 Clef.RFC0004.Incremental <> f:102 var
+R20034:20037 Clef.RFC0004.Language <> body proj
+R20040:20040 Clef.RFC0004.Incremental <> P:101 var
+R20042:20042 Clef.RFC0004.Incremental <> f:102 var
+R20048:20051 Corelib.Init.Datatypes <> Some constr
+R20053:20053 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R20056:20057 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R20060:20060 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R20054:20055 Clef.RFC0004.Incremental <> c':103 var
+R20058:20059 Clef.RFC0004.Incremental <> G':104 var
+R20067:20070 Stdlib.Lists.List <> incl def
+R20085:20088 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R20076:20078 Clef.RFC0004.Language <> pre proj
+R20081:20081 Clef.RFC0004.Incremental <> P:101 var
+R20083:20083 Clef.RFC0004.Incremental <> f:102 var
+R20089:20095 Clef.RFC0004.Incremental <> origins def
+R20097:20097 Clef.RFC0004.Incremental <> P:101 var
+R20100:20103 Clef.RFC0004.Language <> body proj
+R20106:20106 Clef.RFC0004.Incremental <> P:101 var
+R20108:20108 Clef.RFC0004.Incremental <> f:102 var
+R20072:20073 Clef.RFC0004.Incremental <> G':104 var
+R20139:20156 Clef.RFC0004.Incremental <> facts_have_origins thm
+R20139:20156 Clef.RFC0004.Incremental <> facts_have_origins thm
+def 20611:20617 <> verdict
+R20639:20641 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R20630:20633 Corelib.Init.Datatypes <> list ind
+R20635:20638 Clef.RFC0004.Language <> bexp ind
+R20642:20645 Clef.RFC0004.Language <> bexp ind
+def 20733:20737 <> valid
+R20744:20750 Clef.RFC0004.Incremental <> verdict def
+binder 20740:20740 <> v:105
+binder 20770:20771 <> st:106
+R20790:20793 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R20774:20778 Clef.RFC0004.Language <> holds def
+R20780:20781 Clef.RFC0004.Incremental <> st:106 var
+R20784:20786 Corelib.Init.Datatypes <> fst def
+R20788:20788 Clef.RFC0004.Incremental <> v:105 var
+R20810:20812 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R20794:20798 Clef.RFC0004.Language <> beval def
+R20800:20801 Clef.RFC0004.Incremental <> st:106 var
+R20804:20806 Corelib.Init.Datatypes <> snd def
+R20808:20808 Clef.RFC0004.Incremental <> v:105 var
+R20813:20816 Corelib.Init.Datatypes <> true constr
+prf 20887:20911 <> accepted_verdict_is_valid
+R20919:20924 Clef.RFC0004.Elaboration <> prover def
+binder 20914:20915 <> pv:107
+R20932:20935 Corelib.Init.Datatypes <> list ind
+R20937:20940 Clef.RFC0004.Language <> bexp ind
+binder 20928:20928 <> G:108
+R20948:20951 Clef.RFC0004.Language <> bexp ind
+binder 20944:20944 <> b:109
+R20966:20969 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R20958:20962 Clef.RFC0004.Elaboration <> sound def
+R20964:20965 Clef.RFC0004.Incremental <> pv:107 var
+R20983:20986 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R20976:20978 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R20970:20971 Clef.RFC0004.Incremental <> pv:107 var
+R20973:20973 Clef.RFC0004.Incremental <> G:108 var
+R20975:20975 Clef.RFC0004.Incremental <> b:109 var
+R20979:20982 Corelib.Init.Datatypes <> true constr
+R20987:20991 Clef.RFC0004.Incremental <> valid def
+R20993:20993 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R20995:20996 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R20998:20998 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R20994:20994 Clef.RFC0004.Incremental <> G:108 var
+R20997:20997 Clef.RFC0004.Incremental <> b:109 var
+def 21108:21112 <> reuse
+R21119:21122 Corelib.Init.Datatypes <> list ind
+R21124:21130 Clef.RFC0004.Incremental <> verdict def
+binder 21115:21115 <> C:110
+R21135:21140 Clef.RFC0004.Elaboration <> prover def
+binder 21151:21151 <> G:111
+binder 21153:21153 <> b:112
+R21158:21164 Stdlib.Lists.List <> existsb def
+R21225:21225 Clef.RFC0004.Incremental <> C:110 var
+binder 21171:21171 <> v:113
+R21194:21197 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R21176:21183 Clef.RFC0004.Language <> bexp_eqb def
+R21186:21188 Corelib.Init.Datatypes <> snd def
+R21190:21190 Clef.RFC0004.Incremental <> v:113 var
+R21193:21193 Clef.RFC0004.Incremental <> b:112 var
+R21198:21204 Stdlib.Lists.List <> forallb def
+R21217:21219 Corelib.Init.Datatypes <> fst def
+R21221:21221 Clef.RFC0004.Incremental <> v:113 var
+R21207:21211 Clef.RFC0004.Elaboration <> known def
+R21213:21213 Clef.RFC0004.Incremental <> G:111 var
+prf 21702:21726 <> reused_verdicts_are_sound
+R21733:21736 Corelib.Init.Datatypes <> list ind
+R21738:21744 Clef.RFC0004.Incremental <> verdict def
+binder 21729:21729 <> C:114
+R21763:21766 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R21749:21754 Corelib.Lists.ListDef <> Forall ind
+R21762:21762 Clef.RFC0004.Incremental <> C:114 var
+R21756:21760 Clef.RFC0004.Incremental <> valid def
+R21767:21771 Clef.RFC0004.Elaboration <> sound def
+R21774:21778 Clef.RFC0004.Incremental <> reuse def
+R21780:21780 Clef.RFC0004.Incremental <> C:114 var
+R21823:21827 Clef.RFC0004.Incremental <> reuse def
+R21841:21854 Stdlib.Lists.List <> existsb_exists thm
+R21841:21854 Stdlib.Lists.List <> existsb_exists thm
+R21885:21897 Stdlib.Bool.Bool <> andb_true_iff thm
+R21885:21897 Stdlib.Bool.Bool <> andb_true_iff thm
+R21923:21935 Clef.RFC0004.Language <> bexp_eqb_true thm
+R21923:21935 Clef.RFC0004.Language <> bexp_eqb_true thm
+R21963:21975 Stdlib.Lists.List <> Forall_forall thm
+R21963:21975 Stdlib.Lists.List <> Forall_forall thm
+R21963:21975 Stdlib.Lists.List <> Forall_forall thm
+R22035:22042 Clef.RFC0004.Elaboration <> known_in thm
+R22035:22042 Clef.RFC0004.Elaboration <> known_in thm
+R22053:22066 Stdlib.Lists.List <> forallb_forall thm
+R22053:22066 Stdlib.Lists.List <> forallb_forall thm
+R22053:22066 Stdlib.Lists.List <> forallb_forall thm
+def 22189:22199 <> incremental
+R22206:22209 Corelib.Init.Datatypes <> list ind
+R22211:22217 Clef.RFC0004.Incremental <> verdict def
+binder 22202:22202 <> C:115
+R22226:22231 Clef.RFC0004.Elaboration <> prover def
+binder 22221:22222 <> pv:116
+R22236:22241 Clef.RFC0004.Elaboration <> prover def
+binder 22252:22252 <> G:117
+binder 22254:22254 <> b:118
+R22270:22273 Corelib.Init.Datatypes <> ::bool_scope:x_'||'_x not
+R22259:22263 Clef.RFC0004.Incremental <> reuse def
+R22265:22265 Clef.RFC0004.Incremental <> C:115 var
+R22267:22267 Clef.RFC0004.Incremental <> G:117 var
+R22269:22269 Clef.RFC0004.Incremental <> b:118 var
+R22274:22275 Clef.RFC0004.Incremental <> pv:116 var
+R22277:22277 Clef.RFC0004.Incremental <> G:117 var
+R22279:22279 Clef.RFC0004.Incremental <> b:118 var
+prf 22289:22305 <> incremental_sound
+R22312:22315 Corelib.Init.Datatypes <> list ind
+R22317:22323 Clef.RFC0004.Incremental <> verdict def
+binder 22308:22308 <> C:119
+R22332:22337 Clef.RFC0004.Elaboration <> prover def
+binder 22327:22328 <> pv:120
+R22358:22361 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R22344:22349 Corelib.Lists.ListDef <> Forall ind
+R22357:22357 Clef.RFC0004.Incremental <> C:119 var
+R22351:22355 Clef.RFC0004.Incremental <> valid def
+R22370:22373 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R22362:22366 Clef.RFC0004.Elaboration <> sound def
+R22368:22369 Clef.RFC0004.Incremental <> pv:120 var
+R22374:22378 Clef.RFC0004.Elaboration <> sound def
+R22381:22391 Clef.RFC0004.Incremental <> incremental def
+R22393:22393 Clef.RFC0004.Incremental <> C:119 var
+R22395:22396 Clef.RFC0004.Incremental <> pv:120 var
+R22442:22452 Clef.RFC0004.Incremental <> incremental def
+R22466:22477 Stdlib.Bool.Bool <> orb_true_iff thm
+R22466:22477 Stdlib.Bool.Bool <> orb_true_iff thm
+R22507:22531 Clef.RFC0004.Incremental <> reused_verdicts_are_sound thm
+R22507:22531 Clef.RFC0004.Incremental <> reused_verdicts_are_sound thm
+prf 22592:22611 <> incremental_stronger
+R22618:22621 Corelib.Init.Datatypes <> list ind
+R22623:22629 Clef.RFC0004.Incremental <> verdict def
+binder 22614:22614 <> C:121
+R22638:22643 Clef.RFC0004.Elaboration <> prover def
+binder 22633:22634 <> pv:122
+R22648:22655 Clef.RFC0004.Elaboration <> stronger def
+R22658:22668 Clef.RFC0004.Incremental <> incremental def
+R22670:22670 Clef.RFC0004.Incremental <> C:121 var
+R22672:22673 Clef.RFC0004.Incremental <> pv:122 var
+R22676:22677 Clef.RFC0004.Incremental <> pv:122 var
+R22708:22718 Clef.RFC0004.Incremental <> incremental def
+R22738:22747 Stdlib.Bool.Bool <> orb_true_r thm
+R22738:22747 Stdlib.Bool.Bool <> orb_true_r thm
+prf 23019:23050 <> reused_evidence_never_goes_wrong
+R23057:23060 Corelib.Init.Datatypes <> list ind
+R23062:23068 Clef.RFC0004.Incremental <> verdict def
+binder 23053:23053 <> C:123
+R23077:23082 Clef.RFC0004.Elaboration <> prover def
+binder 23072:23073 <> pv:124
+R23092:23097 Clef.RFC0004.Elaboration <> policy ind
+binder 23086:23088 <> pol:125
+R23107:23113 Clef.RFC0004.Language <> program def
+binder 23103:23103 <> P:126
+R23124:23127 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R23121:23123 Corelib.Init.Datatypes <> nat ind
+R23128:23131 Clef.RFC0004.Language <> stmt ind
+binder 23117:23117 <> B:127
+R23152:23155 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R23138:23143 Corelib.Lists.ListDef <> Forall ind
+R23151:23151 Clef.RFC0004.Incremental <> C:123 var
+R23145:23149 Clef.RFC0004.Incremental <> valid def
+R23164:23167 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R23156:23160 Clef.RFC0004.Elaboration <> sound def
+R23162:23163 Clef.RFC0004.Incremental <> pv:124 var
+R23203:23208 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R23168:23175 Clef.RFC0004.Elaboration <> verified def
+R23178:23188 Clef.RFC0004.Incremental <> incremental def
+R23190:23190 Clef.RFC0004.Incremental <> C:123 var
+R23192:23193 Clef.RFC0004.Incremental <> pv:124 var
+R23196:23198 Clef.RFC0004.Incremental <> pol:125 var
+R23200:23200 Clef.RFC0004.Incremental <> P:126 var
+R23202:23202 Clef.RFC0004.Incremental <> B:127 var
+binder 23216:23216 <> c:128
+binder 23218:23219 <> c':129
+binder 23221:23221 <> G:130
+binder 23223:23224 <> G':131
+R23276:23281 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R23260:23262 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R23227:23230 Clef.RFC0004.Elaboration <> elab def
+R23233:23243 Clef.RFC0004.Incremental <> incremental def
+R23245:23245 Clef.RFC0004.Incremental <> C:123 var
+R23247:23248 Clef.RFC0004.Incremental <> pv:124 var
+R23251:23253 Clef.RFC0004.Incremental <> pol:125 var
+R23255:23255 Clef.RFC0004.Incremental <> P:126 var
+R23257:23257 Clef.RFC0004.Incremental <> G:130 var
+R23259:23259 Clef.RFC0004.Incremental <> c:128 var
+R23263:23266 Corelib.Init.Datatypes <> Some constr
+R23268:23268 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R23271:23272 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R23275:23275 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R23269:23270 Clef.RFC0004.Incremental <> c':129 var
+R23273:23274 Clef.RFC0004.Incremental <> G':131 var
+binder 23289:23290 <> st:132
+binder 23292:23292 <> o:133
+binder 23294:23294 <> n:134
+R23307:23310 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R23297:23301 Clef.RFC0004.Language <> holds def
+R23303:23304 Clef.RFC0004.Incremental <> st:132 var
+R23306:23306 Clef.RFC0004.Incremental <> G:130 var
+R23338:23341 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R23311:23314 Clef.RFC0004.Language <> exec ind
+R23317:23322 Clef.RFC0004.Elaboration <> target def
+R23324:23324 Clef.RFC0004.Incremental <> P:126 var
+R23326:23326 Clef.RFC0004.Incremental <> B:127 var
+R23329:23330 Clef.RFC0004.Incremental <> c':129 var
+R23332:23333 Clef.RFC0004.Incremental <> st:132 var
+R23335:23335 Clef.RFC0004.Incremental <> o:133 var
+R23337:23337 Clef.RFC0004.Incremental <> n:134 var
+R23343:23346 Corelib.Init.Logic <> ::type_scope:x_'<>'_x not
+R23342:23342 Clef.RFC0004.Incremental <> o:133 var
+R23347:23351 Clef.RFC0004.Language <> Wrong constr
+R23414:23448 Clef.RFC0004.Elaboration <> elaborated_program_never_goes_wrong thm
+R23451:23461 Clef.RFC0004.Incremental <> incremental def
+R23489:23505 Clef.RFC0004.Incremental <> incremental_sound thm
+R23414:23448 Clef.RFC0004.Elaboration <> elaborated_program_never_goes_wrong thm
+R23451:23461 Clef.RFC0004.Incremental <> incremental def
+R23489:23505 Clef.RFC0004.Incremental <> incremental_sound thm
+prf 23757:23780 <> reuse_never_adds_a_check
+R23787:23790 Corelib.Init.Datatypes <> list ind
+R23792:23798 Clef.RFC0004.Incremental <> verdict def
+binder 23783:23783 <> C:135
+R23807:23812 Clef.RFC0004.Elaboration <> prover def
+binder 23802:23803 <> pv:136
+R23822:23827 Clef.RFC0004.Elaboration <> policy ind
+binder 23816:23818 <> pol:137
+R23835:23841 Clef.RFC0004.Language <> program def
+binder 23831:23831 <> P:138
+binder 23855:23855 <> c:139
+binder 23857:23857 <> G:140
+binder 23859:23860 <> c1:141
+binder 23862:23863 <> G':142
+R23899:23904 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R23883:23885 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R23866:23869 Clef.RFC0004.Elaboration <> elab def
+R23871:23872 Clef.RFC0004.Incremental <> pv:136 var
+R23874:23876 Clef.RFC0004.Incremental <> pol:137 var
+R23878:23878 Clef.RFC0004.Incremental <> P:138 var
+R23880:23880 Clef.RFC0004.Incremental <> G:140 var
+R23882:23882 Clef.RFC0004.Incremental <> c:139 var
+R23886:23889 Corelib.Init.Datatypes <> Some constr
+R23891:23891 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R23894:23895 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R23898:23898 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R23892:23893 Clef.RFC0004.Incremental <> c1:141 var
+R23896:23897 Clef.RFC0004.Incremental <> G':142 var
+R23905:23911 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R23914:23915 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 23912:23913 <> c2:143
+R23965:23968 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R23949:23951 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R23916:23919 Clef.RFC0004.Elaboration <> elab def
+R23922:23932 Clef.RFC0004.Incremental <> incremental def
+R23934:23934 Clef.RFC0004.Incremental <> C:135 var
+R23936:23937 Clef.RFC0004.Incremental <> pv:136 var
+R23940:23942 Clef.RFC0004.Incremental <> pol:137 var
+R23944:23944 Clef.RFC0004.Incremental <> P:138 var
+R23946:23946 Clef.RFC0004.Incremental <> G:140 var
+R23948:23948 Clef.RFC0004.Incremental <> c:139 var
+R23952:23955 Corelib.Init.Datatypes <> Some constr
+R23957:23957 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R23960:23961 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R23964:23964 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R23958:23959 Clef.RFC0004.Incremental <> c2:143 var
+R23962:23963 Clef.RFC0004.Incremental <> G':142 var
+R23979:23982 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R23970:23975 Clef.RFC0004.Language <> checks def
+R23977:23978 Clef.RFC0004.Incremental <> c2:143 var
+R23983:23988 Clef.RFC0004.Language <> checks def
+R23990:23991 Clef.RFC0004.Incremental <> c1:141 var
+R24012:24045 Clef.RFC0004.Elaboration <> stronger_prover_emits_fewer_checks thm
+R24012:24045 Clef.RFC0004.Elaboration <> stronger_prover_emits_fewer_checks thm
+R24054:24073 Clef.RFC0004.Incremental <> incremental_stronger thm
+R24054:24073 Clef.RFC0004.Incremental <> incremental_stronger thm
+def 24636:24643 <> valid_at
+R24650:24652 Clef.RFC0004.Width <> rep rec
+binder 24646:24646 <> k:144
+R24660:24666 Clef.RFC0004.Incremental <> verdict def
+binder 24656:24656 <> v:145
+binder 24688:24689 <> st:146
+R24692:24692 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R24741:24745 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+binder 24700:24700 <> g:147
+R24715:24718 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R24703:24704 Stdlib.Lists.List <> In def
+R24709:24711 Corelib.Init.Datatypes <> fst def
+R24713:24713 Clef.RFC0004.Incremental <> v:145 var
+R24706:24706 Clef.RFC0004.Incremental <> g:147 var
+R24734:24736 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R24719:24726 Clef.RFC0004.Width <> beval_at def
+R24728:24728 Clef.RFC0004.Incremental <> k:144 var
+R24730:24731 Clef.RFC0004.Incremental <> st:146 var
+R24733:24733 Clef.RFC0004.Incremental <> g:147 var
+R24737:24740 Corelib.Init.Datatypes <> true constr
+R24767:24769 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R24746:24753 Clef.RFC0004.Width <> beval_at def
+R24755:24755 Clef.RFC0004.Incremental <> k:144 var
+R24757:24758 Clef.RFC0004.Incremental <> st:146 var
+R24761:24763 Corelib.Init.Datatypes <> snd def
+R24765:24765 Clef.RFC0004.Incremental <> v:145 var
+R24770:24773 Corelib.Init.Datatypes <> true constr
+def 24840:24853 <> offset_verdict
+R24857:24863 Clef.RFC0004.Incremental <> verdict def
+R24870:24870 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R24888:24889 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R24932:24932 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R24871:24871 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R24887:24887 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R24872:24877 Clef.RFC0004.Width <> bounds def
+R24879:24880 Clef.RFC0004.Width <> xv def
+R24890:24892 Clef.RFC0004.Language <> BLe constr
+R24895:24898 Clef.RFC0004.Language <> ANum constr
+R24906:24909 Clef.RFC0004.Language <> AAdd constr
+R24912:24915 Clef.RFC0004.Language <> AVar constr
+R24917:24918 Clef.RFC0004.Width <> xv def
+R24922:24925 Clef.RFC0004.Language <> ANum constr
+prf 25073:25098 <> wrapped_verdict_goes_stale
+R25124:25127 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R25104:25108 Clef.RFC0004.Incremental <> valid def
+R25110:25123 Clef.RFC0004.Incremental <> offset_verdict def
+R25166:25169 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R25128:25135 Clef.RFC0004.Incremental <> valid_at def
+R25138:25140 Clef.RFC0004.Width <> Rep constr
+R25142:25146 Corelib.Init.Datatypes <> false constr
+R25152:25165 Clef.RFC0004.Incremental <> offset_verdict def
+R25170:25171 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R25172:25179 Clef.RFC0004.Incremental <> valid_at def
+R25181:25184 Clef.RFC0004.Width <> byte def
+R25186:25199 Clef.RFC0004.Incremental <> offset_verdict def
+R25263:25271 Corelib.Init.Logic <> or_introl constr
+R25273:25279 Corelib.Init.Logic <> eq_refl constr
+R25263:25271 Corelib.Init.Logic <> or_introl constr
+R25273:25279 Corelib.Init.Logic <> eq_refl constr
+R25309:25321 Stdlib.Bool.Bool <> andb_true_iff thm
+R25309:25321 Stdlib.Bool.Bool <> andb_true_iff thm
+R25346:25353 Stdlib.ZArith.BinInt Z leb_le thm
+R25346:25353 Stdlib.ZArith.BinInt Z leb_le thm
+R25346:25353 Stdlib.ZArith.BinInt Z leb_le thm
+R25372:25379 Stdlib.ZArith.BinInt Z leb_le thm
+R25372:25379 Stdlib.ZArith.BinInt Z leb_le thm
+R25421:25429 Corelib.Init.Logic <> or_introl constr
+R25431:25437 Corelib.Init.Logic <> eq_refl constr
+R25421:25429 Corelib.Init.Logic <> or_introl constr
+R25431:25437 Corelib.Init.Logic <> eq_refl constr
+R25467:25479 Stdlib.Bool.Bool <> andb_true_iff thm
+R25467:25479 Stdlib.Bool.Bool <> andb_true_iff thm
+R25504:25511 Stdlib.ZArith.BinInt Z leb_le thm
+R25504:25511 Stdlib.ZArith.BinInt Z leb_le thm
+R25504:25511 Stdlib.ZArith.BinInt Z leb_le thm
+R25530:25537 Stdlib.ZArith.BinInt Z leb_le thm
+R25530:25537 Stdlib.ZArith.BinInt Z leb_le thm
+R25572:25572 Stdlib.ZArith.BinInt <> ::Z_scope:x_'mod'_x not
+R25581:25586 Stdlib.ZArith.BinInt <> ::Z_scope:x_'mod'_x not
+R25575:25577 Stdlib.ZArith.BinInt <> ::Z_scope:x_'+'_x not
+R25572:25572 Stdlib.ZArith.BinInt <> ::Z_scope:x_'mod'_x not
+R25581:25586 Stdlib.ZArith.BinInt <> ::Z_scope:x_'mod'_x not
+R25575:25577 Stdlib.ZArith.BinInt <> ::Z_scope:x_'+'_x not
+R25603:25613 Stdlib.ZArith.BinInt Z mod_small thm
+R25617:25619 Stdlib.ZArith.BinInt <> ::Z_scope:x_'+'_x not
+R25603:25613 Stdlib.ZArith.BinInt Z mod_small thm
+R25617:25619 Stdlib.ZArith.BinInt <> ::Z_scope:x_'+'_x not
+R25603:25613 Stdlib.ZArith.BinInt Z mod_small thm
+R25617:25619 Stdlib.ZArith.BinInt <> ::Z_scope:x_'+'_x not
+binder 25687:25687 <> g:148
+R25715:25718 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R25690:25691 Stdlib.Lists.List <> In def
+R25696:25698 Corelib.Init.Datatypes <> fst def
+R25700:25713 Clef.RFC0004.Incremental <> offset_verdict def
+R25693:25693 Clef.RFC0004.Incremental <> g:148 var
+R25749:25751 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R25719:25726 Clef.RFC0004.Width <> beval_at def
+R25728:25731 Clef.RFC0004.Width <> byte def
+R25748:25748 Clef.RFC0004.Incremental <> g:148 var
+R25752:25755 Corelib.Init.Datatypes <> true constr
+binder 25687:25687 <> g:149
+R25715:25718 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R25690:25691 Stdlib.Lists.List <> In def
+R25696:25698 Corelib.Init.Datatypes <> fst def
+R25700:25713 Clef.RFC0004.Incremental <> offset_verdict def
+R25693:25693 Clef.RFC0004.Incremental <> g:149 var
+R25749:25751 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R25719:25726 Clef.RFC0004.Width <> beval_at def
+R25728:25731 Clef.RFC0004.Width <> byte def
+R25748:25748 Clef.RFC0004.Incremental <> g:149 var
+R25752:25755 Corelib.Init.Datatypes <> true constr
+prf 26331:26361 <> exact_verdict_survives_resizing
+R26368:26374 Clef.RFC0004.Incremental <> verdict def
+binder 26364:26364 <> v:150
+R26382:26384 Clef.RFC0004.Width <> rep rec
+binder 26378:26378 <> k:151
+R26392:26395 Clef.RFC0004.Width <> renv def
+binder 26388:26388 <> R:152
+R26404:26408 Clef.RFC0004.Language <> state def
+binder 26399:26400 <> st:153
+R26422:26425 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R26415:26419 Clef.RFC0004.Incremental <> valid def
+R26421:26421 Clef.RFC0004.Incremental <> v:150 var
+R26432:26435 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R26426:26429 Clef.RFC0004.Width <> sane def
+R26431:26431 Clef.RFC0004.Incremental <> k:151 var
+R26447:26452 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R26436:26441 Clef.RFC0004.Width <> in_env def
+R26443:26443 Clef.RFC0004.Incremental <> R:152 var
+R26445:26446 Clef.RFC0004.Incremental <> st:153 var
+R26453:26453 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R26505:26509 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+binder 26461:26461 <> g:154
+R26476:26479 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R26464:26465 Stdlib.Lists.List <> In def
+R26470:26472 Corelib.Init.Datatypes <> fst def
+R26474:26474 Clef.RFC0004.Incremental <> v:150 var
+R26467:26467 Clef.RFC0004.Incremental <> g:154 var
+R26498:26500 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R26480:26484 Clef.RFC0004.Width <> bfits def
+R26487:26490 Clef.RFC0004.Width <> held def
+R26492:26492 Clef.RFC0004.Incremental <> k:151 var
+R26495:26495 Clef.RFC0004.Incremental <> R:152 var
+R26497:26497 Clef.RFC0004.Incremental <> g:154 var
+R26501:26504 Corelib.Init.Datatypes <> true constr
+R26541:26546 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R26534:26536 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R26510:26514 Clef.RFC0004.Width <> bfits def
+R26517:26520 Clef.RFC0004.Width <> held def
+R26522:26522 Clef.RFC0004.Incremental <> k:151 var
+R26525:26525 Clef.RFC0004.Incremental <> R:152 var
+R26528:26530 Corelib.Init.Datatypes <> snd def
+R26532:26532 Clef.RFC0004.Incremental <> v:150 var
+R26537:26540 Corelib.Init.Datatypes <> true constr
+R26547:26547 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R26596:26600 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+binder 26555:26555 <> g:155
+R26570:26573 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R26558:26559 Stdlib.Lists.List <> In def
+R26564:26566 Corelib.Init.Datatypes <> fst def
+R26568:26568 Clef.RFC0004.Incremental <> v:150 var
+R26561:26561 Clef.RFC0004.Incremental <> g:155 var
+R26589:26591 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R26574:26581 Clef.RFC0004.Width <> beval_at def
+R26583:26583 Clef.RFC0004.Incremental <> k:151 var
+R26585:26586 Clef.RFC0004.Incremental <> st:153 var
+R26588:26588 Clef.RFC0004.Incremental <> g:155 var
+R26592:26595 Corelib.Init.Datatypes <> true constr
+R26622:26624 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R26601:26608 Clef.RFC0004.Width <> beval_at def
+R26610:26610 Clef.RFC0004.Incremental <> k:151 var
+R26612:26613 Clef.RFC0004.Incremental <> st:153 var
+R26616:26618 Corelib.Init.Datatypes <> snd def
+R26620:26620 Clef.RFC0004.Incremental <> v:150 var
+R26625:26628 Corelib.Init.Datatypes <> true constr
+R26674:26693 Clef.RFC0004.Width <> realization_is_exact thm
+R26674:26693 Clef.RFC0004.Width <> realization_is_exact thm
+R26674:26693 Clef.RFC0004.Width <> realization_is_exact thm
+R26755:26774 Clef.RFC0004.Width <> realization_is_exact thm
+R26755:26774 Clef.RFC0004.Width <> realization_is_exact thm
+R26755:26774 Clef.RFC0004.Width <> realization_is_exact thm
+def 27362:27372 <> caller_body
+R27376:27379 Clef.RFC0004.Language <> stmt ind
+R27384:27387 Clef.RFC0004.Language <> SSeq constr
+R27390:27396 Clef.RFC0004.Language <> SAssign constr
+R27398:27399 Clef.RFC0004.Width <> xv def
+R27402:27405 Clef.RFC0004.Language <> ANum constr
+R27413:27417 Clef.RFC0004.Language <> SCall constr
+def 27435:27440 <> caller
+R27444:27448 Clef.RFC0004.Language <> fdecl rec
+R27453:27457 Clef.RFC0004.Language <> Fdecl constr
+R27459:27469 Clef.RFC0004.Incremental <> caller_body def
+R27471:27475 Clef.RFC0004.Language <> BTrue constr
+R27477:27481 Clef.RFC0004.Language <> BTrue constr
+R27483:27483 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R27486:27487 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R27492:27492 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R27484:27485 Clef.RFC0004.Width <> xv def
+R27488:27491 Clef.RFC0004.Width <> outv def
+def 27544:27552 <> idle_decl
+R27556:27560 Clef.RFC0004.Language <> fdecl rec
+R27565:27569 Clef.RFC0004.Language <> Fdecl constr
+R27571:27575 Clef.RFC0004.Language <> SSkip constr
+R27577:27581 Clef.RFC0004.Language <> BTrue constr
+R27583:27587 Clef.RFC0004.Language <> BTrue constr
+R27589:27590 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+def 27605:27607 <> app
+R27614:27618 Clef.RFC0004.Language <> fdecl rec
+binder 27610:27610 <> d:156
+R27623:27629 Clef.RFC0004.Language <> program def
+binder 27640:27640 <> f:157
+R27651:27651 Clef.RFC0004.Incremental <> f:157 var
+R27667:27672 Clef.RFC0004.Incremental <> caller def
+R27685:27685 Clef.RFC0004.Incremental <> d:156 var
+R27694:27702 Clef.RFC0004.Incremental <> idle_decl def
+def 27721:27730 <> app_bodies
+R27737:27740 Clef.RFC0004.Language <> stmt ind
+binder 27733:27733 <> b:159
+R27748:27751 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R27745:27747 Corelib.Init.Datatypes <> nat ind
+R27752:27755 Clef.RFC0004.Language <> stmt ind
+binder 27766:27766 <> f:160
+R27777:27777 Clef.RFC0004.Incremental <> f:160 var
+R27793:27803 Clef.RFC0004.Incremental <> caller_body def
+R27816:27816 Clef.RFC0004.Incremental <> b:159 var
+R27825:27829 Clef.RFC0004.Language <> SSkip constr
+def 27894:27905 <> double_body'
+R27909:27912 Clef.RFC0004.Language <> stmt ind
+R27917:27930 Clef.RFC0004.Width <> boundary_write def
+R27932:27935 Clef.RFC0004.Width <> outv def
+R27937:27940 Clef.RFC0004.Width <> byte def
+R27943:27946 Clef.RFC0004.Language <> AMul constr
+R27949:27952 Clef.RFC0004.Language <> ANum constr
+R27958:27961 Clef.RFC0004.Language <> AVar constr
+R27963:27964 Clef.RFC0004.Width <> xv def
+def 28022:28028 <> double'
+R28032:28036 Clef.RFC0004.Language <> fdecl rec
+R28041:28045 Clef.RFC0004.Language <> Fdecl constr
+R28047:28058 Clef.RFC0004.Incremental <> double_body' def
+R28060:28069 Clef.RFC0004.Width <> double_pre def
+R28071:28075 Clef.RFC0004.Language <> BTrue constr
+R28077:28077 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R28082:28082 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R28078:28081 Clef.RFC0004.Width <> outv def
+def 28141:28152 <> double_loose
+R28156:28160 Clef.RFC0004.Language <> fdecl rec
+R28165:28169 Clef.RFC0004.Language <> Fdecl constr
+R28171:28181 Clef.RFC0004.Width <> double_body def
+R28184:28189 Clef.RFC0004.Width <> bounds def
+R28191:28192 Clef.RFC0004.Width <> xv def
+R28201:28205 Clef.RFC0004.Language <> BTrue constr
+R28207:28207 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R28212:28212 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R28208:28211 Clef.RFC0004.Width <> outv def
+prf 28222:28233 <> app_verified
+R28237:28244 Clef.RFC0004.Elaboration <> verified def
+R28246:28257 Clef.RFC0004.Width <> bound_prover def
+R28259:28264 Clef.RFC0004.Elaboration <> Reject constr
+R28267:28269 Clef.RFC0004.Incremental <> app def
+R28271:28276 Clef.RFC0004.Width <> double def
+R28280:28289 Clef.RFC0004.Incremental <> app_bodies def
+R28291:28301 Clef.RFC0004.Width <> double_body def
+prf 28367:28376 <> app_differ
+R28386:28390 Clef.RFC0004.Language <> fdecl rec
+binder 28379:28379 <> d:162
+binder 28381:28382 <> d':163
+R28395:28408 Clef.RFC0004.Incremental <> differ_only_at def
+R28413:28415 Clef.RFC0004.Incremental <> app def
+R28417:28417 Clef.RFC0004.Incremental <> d:162 var
+R28421:28423 Clef.RFC0004.Incremental <> app def
+R28425:28426 Clef.RFC0004.Incremental <> d':163 var
+prf 28716:28748 <> body_edit_recompiles_one_function
+R28818:28823 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R28798:28800 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R28754:28761 Clef.RFC0004.Elaboration <> elab_fun def
+R28763:28774 Clef.RFC0004.Width <> bound_prover def
+R28776:28781 Clef.RFC0004.Elaboration <> Reject constr
+R28784:28786 Clef.RFC0004.Incremental <> app def
+R28788:28794 Clef.RFC0004.Incremental <> double' def
+R28801:28804 Corelib.Init.Datatypes <> Some constr
+R28806:28817 Clef.RFC0004.Incremental <> double_body' def
+R28824:28831 Clef.RFC0004.Elaboration <> verified def
+R28833:28844 Clef.RFC0004.Width <> bound_prover def
+R28846:28851 Clef.RFC0004.Elaboration <> Reject constr
+R28854:28856 Clef.RFC0004.Incremental <> app def
+R28858:28864 Clef.RFC0004.Incremental <> double' def
+binder 28876:28876 <> f:164
+R28884:28890 Stdlib.Arith.PeanoNat Nat eqb def
+R28892:28892 Clef.RFC0004.Incremental <> f:164 var
+R28919:28928 Clef.RFC0004.Incremental <> app_bodies def
+R28930:28940 Clef.RFC0004.Width <> double_body def
+R28942:28942 Clef.RFC0004.Incremental <> f:164 var
+R28901:28912 Clef.RFC0004.Incremental <> double_body' def
+R29011:29013 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R28967:28974 Clef.RFC0004.Elaboration <> elab_fun def
+R28976:28987 Clef.RFC0004.Width <> bound_prover def
+R28989:28994 Clef.RFC0004.Elaboration <> Reject constr
+R28997:28999 Clef.RFC0004.Incremental <> app def
+R29001:29007 Clef.RFC0004.Incremental <> double' def
+R29014:29017 Corelib.Init.Datatypes <> Some constr
+R29019:29030 Clef.RFC0004.Incremental <> double_body' def
+R29011:29013 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R28967:28974 Clef.RFC0004.Elaboration <> elab_fun def
+R28976:28987 Clef.RFC0004.Width <> bound_prover def
+R28989:28994 Clef.RFC0004.Elaboration <> Reject constr
+R28997:28999 Clef.RFC0004.Incremental <> app def
+R29001:29007 Clef.RFC0004.Incremental <> double' def
+R29014:29017 Corelib.Init.Datatypes <> Some constr
+R29019:29030 Clef.RFC0004.Incremental <> double_body' def
+R29098:29126 Clef.RFC0004.Incremental <> recompiling_one_body_suffices thm
+R29128:29139 Clef.RFC0004.Width <> bound_prover def
+R29141:29146 Clef.RFC0004.Elaboration <> Reject constr
+R29149:29151 Clef.RFC0004.Incremental <> app def
+R29153:29158 Clef.RFC0004.Width <> double def
+R29162:29164 Clef.RFC0004.Incremental <> app def
+R29166:29172 Clef.RFC0004.Incremental <> double' def
+R29187:29196 Clef.RFC0004.Incremental <> app_bodies def
+R29198:29208 Clef.RFC0004.Width <> double_body def
+R29213:29224 Clef.RFC0004.Incremental <> double_body' def
+R29226:29237 Clef.RFC0004.Incremental <> app_verified thm
+R29240:29249 Clef.RFC0004.Incremental <> app_differ thm
+R29256:29262 Corelib.Init.Logic <> eq_refl constr
+R29098:29126 Clef.RFC0004.Incremental <> recompiling_one_body_suffices thm
+R29128:29139 Clef.RFC0004.Width <> bound_prover def
+R29141:29146 Clef.RFC0004.Elaboration <> Reject constr
+R29149:29151 Clef.RFC0004.Incremental <> app def
+R29153:29158 Clef.RFC0004.Width <> double def
+R29162:29164 Clef.RFC0004.Incremental <> app def
+R29166:29172 Clef.RFC0004.Incremental <> double' def
+R29187:29196 Clef.RFC0004.Incremental <> app_bodies def
+R29198:29208 Clef.RFC0004.Width <> double_body def
+R29213:29224 Clef.RFC0004.Incremental <> double_body' def
+R29226:29237 Clef.RFC0004.Incremental <> app_verified thm
+R29240:29249 Clef.RFC0004.Incremental <> app_differ thm
+R29256:29262 Corelib.Init.Logic <> eq_refl constr
+prf 29548:29583 <> contract_edit_recompiles_its_callers
+R29614:29619 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R29589:29596 Clef.RFC0004.Incremental <> affected def
+R29599:29601 Clef.RFC0004.Incremental <> app def
+R29603:29608 Clef.RFC0004.Width <> double def
+R29620:29627 Clef.RFC0004.Elaboration <> verified def
+R29629:29640 Clef.RFC0004.Width <> bound_prover def
+R29642:29647 Clef.RFC0004.Elaboration <> Reject constr
+R29650:29652 Clef.RFC0004.Incremental <> app def
+R29654:29665 Clef.RFC0004.Incremental <> double_loose def
+R29669:29678 Clef.RFC0004.Incremental <> app_bodies def
+R29680:29690 Clef.RFC0004.Width <> double_body def
+R29749:29791 Clef.RFC0004.Incremental <> recompiling_the_affected_functions_suffices thm
+R29793:29804 Clef.RFC0004.Width <> bound_prover def
+R29806:29811 Clef.RFC0004.Elaboration <> Reject constr
+R29814:29816 Clef.RFC0004.Incremental <> app def
+R29818:29823 Clef.RFC0004.Width <> double def
+R29838:29840 Clef.RFC0004.Incremental <> app def
+R29842:29853 Clef.RFC0004.Incremental <> double_loose def
+R29857:29866 Clef.RFC0004.Incremental <> app_bodies def
+R29868:29878 Clef.RFC0004.Width <> double_body def
+R29882:29891 Clef.RFC0004.Incremental <> app_bodies def
+R29893:29903 Clef.RFC0004.Width <> double_body def
+R29919:29930 Clef.RFC0004.Incremental <> app_verified thm
+R29933:29942 Clef.RFC0004.Incremental <> app_differ thm
+R29749:29791 Clef.RFC0004.Incremental <> recompiling_the_affected_functions_suffices thm
+R29793:29804 Clef.RFC0004.Width <> bound_prover def
+R29806:29811 Clef.RFC0004.Elaboration <> Reject constr
+R29814:29816 Clef.RFC0004.Incremental <> app def
+R29818:29823 Clef.RFC0004.Width <> double def
+R29838:29840 Clef.RFC0004.Incremental <> app def
+R29842:29853 Clef.RFC0004.Incremental <> double_loose def
+R29857:29866 Clef.RFC0004.Incremental <> app_bodies def
+R29868:29878 Clef.RFC0004.Width <> double_body def
+R29882:29891 Clef.RFC0004.Incremental <> app_bodies def
+R29893:29903 Clef.RFC0004.Width <> double_body def
+R29919:29930 Clef.RFC0004.Incremental <> app_verified thm
+R29933:29942 Clef.RFC0004.Incremental <> app_differ thm

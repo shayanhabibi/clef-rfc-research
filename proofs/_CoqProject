@@ -30,4 +30,6 @@ theories/RFC0004/Collections.v
 theories/RFC0004/Induction.v
 theories/RFC0004/Purity.v
 theories/RFC0004/Definedness.v
+theories/RFC0004/Width.v
+theories/RFC0004/Incremental.v
 theories/RFC0004/Discussion.v

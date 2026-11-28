@@ -60,6 +60,9 @@ and nowhere else.
 
 The same conversation went on to branches, collections, loops and recursion, and asked whether
 contracts must be restricted. Each of those is a decision with a cost, and each has a module here.
+Two later questions have modules of their own: what integers a contract is about when the program's
+values have fixed widths, and what declared contracts do for incremental compilation and for the
+provenance of facts.
 
 ## The decisions and their verdicts
 
@@ -84,6 +87,10 @@ saves and what it costs, against the alternative the
 | What a contract may contain | Pure, and defined in every state, each part guarded by the ones before it | Erasure is sound, and the elaborator's total arithmetic is sound for what the program means | One pass over each contract where it is written, with no solver. Some defined contracts are refused, or need a prover | [Purity](Clef.RFC0004.Purity.html), [Definedness](Clef.RFC0004.Definedness.html) |
 | A function used as a lemma | Total: `decreases` | A contract that cannot prove false | One stored measure, and its obligation | [Induction](Clef.RFC0004.Induction.html) |
 | What a call may write | `modifies`, declared or inferred | The checks that forgotten facts would need | One list of variables per function, and a footprint test per fact | [Elaboration](Clef.RFC0004.Elaboration.html) |
+| The integers of a contract | Exact, as in the platform-predicate fragment. A width belongs to a realization, not to a contract | An erased contract is never realized and costs no bits. Proofs stay in linear integer arithmetic, and stored verdicts survive a change of width | A check is computed in its capacity, the width of the hull of its intermediates, which can exceed the width of the value it guards | [Width](Clef.RFC0004.Width.html), [Incremental](Clef.RFC0004.Incremental.html) |
+| A write to a declared representation | A requirement of coverage, settled by interval analysis over range facts | The check, wherever a `require` or a guard bounds the value. No solver | One pass over the value's expression. A refusal where no fact bounds it | [Width](Clef.RFC0004.Width.html) |
+| The range of a parameter | Its `require`, where it has one, rather than the join of its call sites | The body's widths and stored evidence survive every change to its callers | A declaration, and one obligation at each call site | [Incremental](Clef.RFC0004.Incremental.html) |
+| What a compiler keeps between compilations | Each function's elaboration, keyed by its declaration and its callees' contracts, and verdicts with their premises | An edit re-elaborates the edited function and at most its direct callers. A stored verdict is never wrong, only unused | One stored verdict per settled obligation, and a test of its premises at each use | [Incremental](Clef.RFC0004.Incremental.html) |
 
 ## What the proofs establish
 
@@ -101,6 +108,12 @@ saves and what it costs, against the alternative the
 | Only pure, defined contracts may be erased | [Purity](Clef.RFC0004.Purity.html) |
 | The elaborator, reasoning in total arithmetic, is sound for contracts that divide when every expression is defined, and is not sound without that rule | [Definedness](Clef.RFC0004.Definedness.html) |
 | A partially correct contract used as a lemma can prove false | [Induction](Clef.RFC0004.Induction.html) |
+| The width of a range is the least that holds it, and interval analysis is sound | [Width](Clef.RFC0004.Width.html) |
+| A check computed in its capacity is exact; computed in its operands' width it can pass where its contract fails | [Width](Clef.RFC0004.Width.html) |
+| A write to a declared representation is a requirement, settled with no check where a `require` bounds the value | [Width](Clef.RFC0004.Width.html) |
+| Elaborating a function reads only its declaration and its callees' contracts, so an edit re-elaborates the function and at most its direct callers | [Incremental](Clef.RFC0004.Incremental.html) |
+| Every fact traces to a node of the body or to a callee's `ensure`, at most three per node | [Incremental](Clef.RFC0004.Incremental.html) |
+| Stored verdicts are sound in every later compilation, and survive a change of width because contract arithmetic is exact | [Incremental](Clef.RFC0004.Incremental.html) |
 
 ## How to read this RFC
 
@@ -115,6 +128,8 @@ saves and what it costs, against the alternative the
 | [Induction](Clef.RFC0004.Induction.html) | Loop invariants, unrolling, recursion and termination |
 | [Purity](Clef.RFC0004.Purity.html) | What may appear inside a contract |
 | [Definedness](Clef.RFC0004.Definedness.html) | Contracts that divide: the partial reading, the rule that makes the elaborator sound for it, and how the rule is decided |
+| [Width](Clef.RFC0004.Width.html) | Fixed-width integers: widths from ranges, the capacity of a check, and writes to declared representations as requirements |
+| [Incremental](Clef.RFC0004.Incremental.html) | What an edit invalidates, where each fact comes from, and verdicts reused between compilations |
 | [Discussion](Clef.RFC0004.Discussion.html) | What the proofs do not cover, how the design meets the specification, drawbacks, alternatives and open questions |
 
 The research note
