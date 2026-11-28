@@ -15,6 +15,7 @@ This is research. It is not part of the Clef specification, and nothing here is 
 | `proofs/theories/RFC0001` | RFC 0001: Closed-set type constraints |
 | `proofs/theories/RFC0002` | RFC 0002: Type-case over several constrained variables |
 | `proofs/theories/RFC0003` | RFC 0003: Convertible units of measure (exploratory) |
+| `proofs/theories/RFC0004` | RFC 0004: Erasable contracts and what they cost the compiler |
 | `research` | Research notes behind the RFCs, with their sources. Each is published as a page under Research on the site |
 | `proofs/template` | The modules a new RFC starts from |
 | `proofs/facts.json` | Types and assumptions captured from Rocq, for the site's hover cards and badges |

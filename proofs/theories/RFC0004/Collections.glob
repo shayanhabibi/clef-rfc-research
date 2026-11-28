@@ -1,0 +1,708 @@
+DIGEST f6e71de43108404c792c717ac68dfc03
+FClef.RFC0004.Collections
+R27:32 Stdlib.ZArith.ZArith <> <> lib
+R34:37 Stdlib.Lists.List <> <> lib
+R39:42 Stdlib.Bool.Bool <> <> lib
+R44:46 Stdlib.micromega.Lia <> <> lib
+R56:68 Stdlib.Lists.List ListNotations <> mod
+R96:111 Clef.RFC0004.Language <> <> lib
+rec 1413:1414 <> fn
+proj 1433:1435 <> req
+proj 1452:1454 <> run
+R1440:1443 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R1439:1439 Corelib.Numbers.BinNums <> Z ind
+R1444:1447 Corelib.Init.Datatypes <> bool ind
+R1459:1462 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R1458:1458 Corelib.Numbers.BinNums <> Z ind
+R1463:1463 Corelib.Numbers.BinNums <> Z ind
+def 1657:1669 <> map_unchecked
+R1676:1677 Clef.RFC0004.Collections <> fn rec
+binder 1672:1672 <> F:4
+R1686:1689 Corelib.Init.Datatypes <> list ind
+R1691:1691 Corelib.Numbers.BinNums <> Z ind
+binder 1681:1682 <> xs:5
+R1696:1701 Corelib.Init.Datatypes <> option ind
+R1704:1707 Corelib.Init.Datatypes <> list ind
+R1709:1709 Corelib.Numbers.BinNums <> Z ind
+R1723:1724 Clef.RFC0004.Collections <> xs:5 var
+R1735:1736 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R1741:1744 Corelib.Init.Datatypes <> Some constr
+R1746:1747 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R1754:1757 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R1773:1775 Clef.RFC0004.Collections <> req proj
+R1777:1777 Clef.RFC0004.Collections <> F:4 var
+R1912:1915 Corelib.Init.Datatypes <> None constr
+R1800:1812 Clef.RFC0004.Collections <> map_unchecked:6 def
+R1816:1817 Clef.RFC0004.Collections <> xs:5 var
+R1814:1814 Clef.RFC0004.Collections <> F:4 var
+R1834:1837 Corelib.Init.Datatypes <> Some constr
+R1845:1848 Corelib.Init.Datatypes <> Some constr
+R1858:1861 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R1851:1853 Clef.RFC0004.Collections <> run proj
+R1855:1855 Clef.RFC0004.Collections <> F:4 var
+R1876:1879 Corelib.Init.Datatypes <> None constr
+R1884:1887 Corelib.Init.Datatypes <> None constr
+def 2149:2159 <> map_checked
+R2166:2167 Clef.RFC0004.Collections <> fn rec
+binder 2162:2162 <> F:8
+R2176:2179 Corelib.Init.Datatypes <> list ind
+R2181:2181 Corelib.Numbers.BinNums <> Z ind
+binder 2171:2172 <> xs:9
+R2201:2203 Corelib.Init.Datatypes <> ::type_scope:x_'*'_x not
+R2186:2191 Corelib.Init.Datatypes <> option ind
+R2194:2197 Corelib.Init.Datatypes <> list ind
+R2199:2199 Corelib.Numbers.BinNums <> Z ind
+R2204:2206 Corelib.Init.Datatypes <> nat ind
+R2219:2220 Clef.RFC0004.Collections <> xs:9 var
+R2231:2232 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R2237:2237 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R2245:2246 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R2252:2252 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R2238:2241 Corelib.Init.Datatypes <> Some constr
+R2243:2244 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R2259:2262 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R2278:2280 Clef.RFC0004.Collections <> req proj
+R2282:2282 Clef.RFC0004.Collections <> F:8 var
+R2381:2381 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R2386:2387 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R2393:2393 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R2382:2385 Corelib.Init.Datatypes <> None constr
+R2313:2323 Clef.RFC0004.Collections <> map_checked:10 def
+R2327:2328 Clef.RFC0004.Collections <> xs:9 var
+R2325:2325 Clef.RFC0004.Collections <> F:8 var
+binder 2304:2304 <> r:12
+binder 2307:2307 <> n:13
+R2333:2333 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R2363:2364 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R2368:2368 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R2334:2343 Corelib.Init.Datatypes <> option_map def
+R2362:2362 Clef.RFC0004.Collections <> r:12 var
+R2346:2349 Corelib.Init.Datatypes <> cons constr
+R2352:2354 Clef.RFC0004.Collections <> run proj
+R2356:2356 Clef.RFC0004.Collections <> F:8 var
+R2365:2365 Corelib.Init.Datatypes <> S constr
+R2367:2367 Clef.RFC0004.Collections <> n:13 var
+prf 2788:2804 <> map_unchecked_all
+R2811:2812 Clef.RFC0004.Collections <> fn rec
+binder 2807:2807 <> F:14
+R2821:2824 Corelib.Init.Datatypes <> list ind
+R2826:2826 Corelib.Numbers.BinNums <> Z ind
+binder 2816:2817 <> xs:15
+R2858:2861 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R2851:2853 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R2833:2839 Stdlib.Lists.List <> forallb def
+R2849:2850 Clef.RFC0004.Collections <> xs:15 var
+R2842:2844 Clef.RFC0004.Collections <> req proj
+R2846:2846 Clef.RFC0004.Collections <> F:14 var
+R2854:2857 Corelib.Init.Datatypes <> true constr
+R2880:2882 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R2862:2874 Clef.RFC0004.Collections <> map_unchecked def
+R2876:2876 Clef.RFC0004.Collections <> F:14 var
+R2878:2879 Clef.RFC0004.Collections <> xs:15 var
+R2883:2886 Corelib.Init.Datatypes <> Some constr
+R2889:2891 Corelib.Lists.ListDef <> map def
+R2901:2902 Clef.RFC0004.Collections <> xs:15 var
+R2894:2896 Clef.RFC0004.Collections <> run proj
+R2898:2898 Clef.RFC0004.Collections <> F:14 var
+R2986:2998 Stdlib.Bool.Bool <> andb_true_iff thm
+R2986:2998 Stdlib.Bool.Bool <> andb_true_iff thm
+prf 3148:3171 <> map_unchecked_some_fails
+R3178:3179 Clef.RFC0004.Collections <> fn rec
+binder 3174:3174 <> F:16
+R3188:3191 Corelib.Init.Datatypes <> list ind
+R3193:3193 Corelib.Numbers.BinNums <> Z ind
+binder 3183:3184 <> xs:17
+R3226:3229 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R3218:3220 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3200:3206 Stdlib.Lists.List <> forallb def
+R3216:3217 Clef.RFC0004.Collections <> xs:17 var
+R3209:3211 Clef.RFC0004.Collections <> req proj
+R3213:3213 Clef.RFC0004.Collections <> F:16 var
+R3221:3225 Corelib.Init.Datatypes <> false constr
+R3248:3250 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3230:3242 Clef.RFC0004.Collections <> map_unchecked def
+R3244:3244 Clef.RFC0004.Collections <> F:16 var
+R3246:3247 Clef.RFC0004.Collections <> xs:17 var
+R3251:3254 Corelib.Init.Datatypes <> None constr
+R3342:3344 Clef.RFC0004.Collections <> req proj
+R3342:3344 Clef.RFC0004.Collections <> req proj
+prf 3508:3522 <> map_checked_all
+R3529:3530 Clef.RFC0004.Collections <> fn rec
+binder 3525:3525 <> F:18
+R3539:3542 Corelib.Init.Datatypes <> list ind
+R3544:3544 Corelib.Numbers.BinNums <> Z ind
+binder 3534:3535 <> xs:19
+R3576:3579 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R3569:3571 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3551:3557 Stdlib.Lists.List <> forallb def
+R3567:3568 Clef.RFC0004.Collections <> xs:19 var
+R3560:3562 Clef.RFC0004.Collections <> req proj
+R3564:3564 Clef.RFC0004.Collections <> F:18 var
+R3572:3575 Corelib.Init.Datatypes <> true constr
+R3596:3598 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3580:3590 Clef.RFC0004.Collections <> map_checked def
+R3592:3592 Clef.RFC0004.Collections <> F:18 var
+R3594:3595 Clef.RFC0004.Collections <> xs:19 var
+R3599:3599 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R3621:3622 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R3632:3632 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R3600:3603 Corelib.Init.Datatypes <> Some constr
+R3606:3608 Corelib.Lists.ListDef <> map def
+R3618:3619 Clef.RFC0004.Collections <> xs:19 var
+R3611:3613 Clef.RFC0004.Collections <> run proj
+R3615:3615 Clef.RFC0004.Collections <> F:18 var
+R3623:3628 Corelib.Init.Datatypes <> length def
+R3630:3631 Clef.RFC0004.Collections <> xs:19 var
+R3715:3727 Stdlib.Bool.Bool <> andb_true_iff thm
+R3715:3727 Stdlib.Bool.Bool <> andb_true_iff thm
+prf 3866:3887 <> map_checked_some_fails
+R3894:3895 Clef.RFC0004.Collections <> fn rec
+binder 3890:3890 <> F:20
+R3904:3907 Corelib.Init.Datatypes <> list ind
+R3909:3909 Corelib.Numbers.BinNums <> Z ind
+binder 3899:3900 <> xs:21
+R3942:3945 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R3934:3936 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3916:3922 Stdlib.Lists.List <> forallb def
+R3932:3933 Clef.RFC0004.Collections <> xs:21 var
+R3925:3927 Clef.RFC0004.Collections <> req proj
+R3929:3929 Clef.RFC0004.Collections <> F:20 var
+R3937:3941 Corelib.Init.Datatypes <> false constr
+R3968:3970 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3946:3948 Corelib.Init.Datatypes <> fst def
+R3951:3961 Clef.RFC0004.Collections <> map_checked def
+R3963:3963 Clef.RFC0004.Collections <> F:20 var
+R3965:3966 Clef.RFC0004.Collections <> xs:21 var
+R3971:3974 Corelib.Init.Datatypes <> None constr
+R4062:4064 Clef.RFC0004.Collections <> req proj
+R4062:4064 Clef.RFC0004.Collections <> req proj
+R4132:4142 Clef.RFC0004.Collections <> map_checked def
+R4132:4142 Clef.RFC0004.Collections <> map_checked def
+prf 4885:4910 <> map_contract_is_parametric
+R4917:4918 Clef.RFC0004.Collections <> fn rec
+binder 4913:4913 <> F:22
+R4927:4930 Corelib.Init.Datatypes <> list ind
+R4932:4932 Corelib.Numbers.BinNums <> Z ind
+binder 4922:4923 <> xs:23
+R4939:4939 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R4996:5003 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R5091:5091 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R4966:4970 Corelib.Init.Logic <> ::type_scope:x_'<->'_x not
+R4958:4961 Corelib.Init.Logic <> ::type_scope:x_'<>'_x not
+R4940:4952 Clef.RFC0004.Collections <> map_unchecked def
+R4954:4954 Clef.RFC0004.Collections <> F:22 var
+R4956:4957 Clef.RFC0004.Collections <> xs:23 var
+R4962:4965 Corelib.Init.Datatypes <> None constr
+R4989:4991 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4971:4977 Stdlib.Lists.List <> forallb def
+R4987:4988 Clef.RFC0004.Collections <> xs:23 var
+R4980:4982 Clef.RFC0004.Collections <> req proj
+R4984:4984 Clef.RFC0004.Collections <> F:22 var
+R4992:4995 Corelib.Init.Datatypes <> true constr
+binder 5011:5012 <> ys:24
+R5043:5046 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R5033:5035 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5015:5027 Clef.RFC0004.Collections <> map_unchecked def
+R5029:5029 Clef.RFC0004.Collections <> F:22 var
+R5031:5032 Clef.RFC0004.Collections <> xs:23 var
+R5036:5039 Corelib.Init.Datatypes <> Some constr
+R5041:5042 Clef.RFC0004.Collections <> ys:24 var
+R5066:5069 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R5049:5051 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5047:5048 Clef.RFC0004.Collections <> ys:24 var
+R5052:5054 Corelib.Lists.ListDef <> map def
+R5064:5065 Clef.RFC0004.Collections <> xs:23 var
+R5057:5059 Clef.RFC0004.Collections <> run proj
+R5061:5061 Clef.RFC0004.Collections <> F:22 var
+R5079:5081 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5070:5075 Corelib.Init.Datatypes <> length def
+R5077:5078 Clef.RFC0004.Collections <> ys:24 var
+R5082:5087 Corelib.Init.Datatypes <> length def
+R5089:5090 Clef.RFC0004.Collections <> xs:23 var
+R5147:5153 Stdlib.Lists.List <> forallb def
+R5156:5158 Clef.RFC0004.Collections <> req proj
+R5147:5153 Stdlib.Lists.List <> forallb def
+R5156:5158 Clef.RFC0004.Collections <> req proj
+R5221:5244 Clef.RFC0004.Collections <> map_unchecked_some_fails thm
+R5221:5244 Clef.RFC0004.Collections <> map_unchecked_some_fails thm
+R5281:5297 Clef.RFC0004.Collections <> map_unchecked_all thm
+R5281:5297 Clef.RFC0004.Collections <> map_unchecked_all thm
+R5281:5297 Clef.RFC0004.Collections <> map_unchecked_all thm
+R5349:5355 Stdlib.Lists.List <> forallb def
+R5358:5360 Clef.RFC0004.Collections <> req proj
+R5349:5355 Stdlib.Lists.List <> forallb def
+R5358:5360 Clef.RFC0004.Collections <> req proj
+R5391:5407 Clef.RFC0004.Collections <> map_unchecked_all thm
+R5391:5407 Clef.RFC0004.Collections <> map_unchecked_all thm
+R5391:5407 Clef.RFC0004.Collections <> map_unchecked_all thm
+R5476:5485 Stdlib.Lists.List <> length_map thm
+R5476:5485 Stdlib.Lists.List <> length_map thm
+R5504:5527 Clef.RFC0004.Collections <> map_unchecked_some_fails thm
+R5504:5527 Clef.RFC0004.Collections <> map_unchecked_some_fails thm
+R5504:5527 Clef.RFC0004.Collections <> map_unchecked_some_fails thm
+prf 6040:6057 <> checked_map_agrees
+R6064:6065 Clef.RFC0004.Collections <> fn rec
+binder 6060:6060 <> F:25
+R6074:6077 Corelib.Init.Datatypes <> list ind
+R6079:6079 Corelib.Numbers.BinNums <> Z ind
+binder 6069:6070 <> xs:26
+R6086:6086 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R6169:6176 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R6235:6235 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+binder 6094:6095 <> ys:27
+R6126:6129 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R6116:6118 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6098:6110 Clef.RFC0004.Collections <> map_unchecked def
+R6112:6112 Clef.RFC0004.Collections <> F:25 var
+R6114:6115 Clef.RFC0004.Collections <> xs:26 var
+R6119:6122 Corelib.Init.Datatypes <> Some constr
+R6124:6125 Clef.RFC0004.Collections <> ys:27 var
+R6146:6148 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6130:6140 Clef.RFC0004.Collections <> map_checked def
+R6142:6142 Clef.RFC0004.Collections <> F:25 var
+R6144:6145 Clef.RFC0004.Collections <> xs:26 var
+R6149:6149 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R6157:6158 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R6168:6168 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R6150:6153 Corelib.Init.Datatypes <> Some constr
+R6155:6156 Clef.RFC0004.Collections <> ys:27 var
+R6159:6164 Corelib.Init.Datatypes <> length def
+R6166:6167 Clef.RFC0004.Collections <> xs:26 var
+R6202:6205 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R6195:6197 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6177:6189 Clef.RFC0004.Collections <> map_unchecked def
+R6191:6191 Clef.RFC0004.Collections <> F:25 var
+R6193:6194 Clef.RFC0004.Collections <> xs:26 var
+R6198:6201 Corelib.Init.Datatypes <> None constr
+R6228:6230 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6206:6208 Corelib.Init.Datatypes <> fst def
+R6211:6221 Clef.RFC0004.Collections <> map_checked def
+R6223:6223 Clef.RFC0004.Collections <> F:25 var
+R6225:6226 Clef.RFC0004.Collections <> xs:26 var
+R6231:6234 Corelib.Init.Datatypes <> None constr
+R6281:6287 Stdlib.Lists.List <> forallb def
+R6290:6292 Clef.RFC0004.Collections <> req proj
+R6281:6287 Stdlib.Lists.List <> forallb def
+R6290:6292 Clef.RFC0004.Collections <> req proj
+R6323:6339 Clef.RFC0004.Collections <> map_unchecked_all thm
+R6323:6339 Clef.RFC0004.Collections <> map_unchecked_all thm
+R6323:6339 Clef.RFC0004.Collections <> map_unchecked_all thm
+R6386:6400 Clef.RFC0004.Collections <> map_checked_all thm
+R6386:6400 Clef.RFC0004.Collections <> map_checked_all thm
+R6427:6450 Clef.RFC0004.Collections <> map_unchecked_some_fails thm
+R6427:6450 Clef.RFC0004.Collections <> map_unchecked_some_fails thm
+R6427:6450 Clef.RFC0004.Collections <> map_unchecked_some_fails thm
+R6504:6510 Stdlib.Lists.List <> forallb def
+R6513:6515 Clef.RFC0004.Collections <> req proj
+R6504:6510 Stdlib.Lists.List <> forallb def
+R6513:6515 Clef.RFC0004.Collections <> req proj
+R6546:6562 Clef.RFC0004.Collections <> map_unchecked_all thm
+R6546:6562 Clef.RFC0004.Collections <> map_unchecked_all thm
+R6546:6562 Clef.RFC0004.Collections <> map_unchecked_all thm
+R6604:6625 Clef.RFC0004.Collections <> map_checked_some_fails thm
+R6604:6625 Clef.RFC0004.Collections <> map_checked_some_fails thm
+prf 7286:7310 <> filter_establishes_forall
+R7318:7321 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R7317:7317 Corelib.Numbers.BinNums <> Z ind
+R7322:7325 Corelib.Init.Datatypes <> bool ind
+binder 7313:7313 <> p:28
+R7334:7337 Corelib.Init.Datatypes <> list ind
+R7339:7339 Corelib.Numbers.BinNums <> Z ind
+binder 7329:7330 <> xs:29
+R7369:7371 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7346:7352 Stdlib.Lists.List <> forallb def
+R7357:7362 Stdlib.Lists.List <> filter def
+R7366:7367 Clef.RFC0004.Collections <> xs:29 var
+R7364:7364 Clef.RFC0004.Collections <> p:28 var
+R7354:7354 Clef.RFC0004.Collections <> p:28 var
+R7372:7375 Corelib.Init.Datatypes <> true constr
+prf 8210:8241 <> map_after_filter_needs_no_checks
+R8248:8249 Clef.RFC0004.Collections <> fn rec
+binder 8244:8244 <> F:30
+R8258:8261 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R8257:8257 Corelib.Numbers.BinNums <> Z ind
+R8262:8265 Corelib.Init.Datatypes <> bool ind
+binder 8253:8253 <> p:31
+R8274:8277 Corelib.Init.Datatypes <> list ind
+R8279:8279 Corelib.Numbers.BinNums <> Z ind
+binder 8269:8270 <> xs:32
+R8286:8286 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R8325:8331 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+binder 8294:8294 <> x:33
+R8307:8310 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R8300:8302 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8297:8297 Clef.RFC0004.Collections <> p:31 var
+R8299:8299 Clef.RFC0004.Collections <> x:33 var
+R8303:8306 Corelib.Init.Datatypes <> true constr
+R8318:8320 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8311:8313 Clef.RFC0004.Collections <> req proj
+R8315:8315 Clef.RFC0004.Collections <> F:30 var
+R8317:8317 Clef.RFC0004.Collections <> x:33 var
+R8321:8324 Corelib.Init.Datatypes <> true constr
+R8396:8401 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R8361:8363 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8332:8344 Clef.RFC0004.Collections <> map_unchecked def
+R8346:8346 Clef.RFC0004.Collections <> F:30 var
+R8349:8354 Stdlib.Lists.List <> filter def
+R8358:8359 Clef.RFC0004.Collections <> xs:32 var
+R8356:8356 Clef.RFC0004.Collections <> p:31 var
+R8364:8367 Corelib.Init.Datatypes <> Some constr
+R8370:8372 Corelib.Lists.ListDef <> map def
+R8383:8388 Stdlib.Lists.List <> filter def
+R8392:8393 Clef.RFC0004.Collections <> xs:32 var
+R8390:8390 Clef.RFC0004.Collections <> p:31 var
+R8375:8377 Clef.RFC0004.Collections <> run proj
+R8379:8379 Clef.RFC0004.Collections <> F:30 var
+R8429:8431 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8402:8412 Clef.RFC0004.Collections <> map_checked def
+R8414:8414 Clef.RFC0004.Collections <> F:30 var
+R8417:8422 Stdlib.Lists.List <> filter def
+R8426:8427 Clef.RFC0004.Collections <> xs:32 var
+R8424:8424 Clef.RFC0004.Collections <> p:31 var
+R8432:8432 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R8465:8466 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R8487:8487 Corelib.Init.Datatypes <> ::core_scope:'('_x_','_x_','_'..'_','_x_')' not
+R8433:8436 Corelib.Init.Datatypes <> Some constr
+R8439:8441 Corelib.Lists.ListDef <> map def
+R8452:8457 Stdlib.Lists.List <> filter def
+R8461:8462 Clef.RFC0004.Collections <> xs:32 var
+R8459:8459 Clef.RFC0004.Collections <> p:31 var
+R8444:8446 Clef.RFC0004.Collections <> run proj
+R8448:8448 Clef.RFC0004.Collections <> F:30 var
+R8467:8472 Corelib.Init.Datatypes <> length def
+R8475:8480 Stdlib.Lists.List <> filter def
+R8484:8485 Clef.RFC0004.Collections <> xs:32 var
+R8482:8482 Clef.RFC0004.Collections <> p:31 var
+R8553:8555 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8524:8530 Stdlib.Lists.List <> forallb def
+R8541:8546 Stdlib.Lists.List <> filter def
+R8533:8535 Clef.RFC0004.Collections <> req proj
+R8556:8559 Corelib.Init.Datatypes <> true constr
+R8553:8555 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8524:8530 Stdlib.Lists.List <> forallb def
+R8541:8546 Stdlib.Lists.List <> filter def
+R8533:8535 Clef.RFC0004.Collections <> req proj
+R8556:8559 Corelib.Init.Datatypes <> true constr
+R8573:8586 Stdlib.Lists.List <> forallb_forall thm
+R8573:8586 Stdlib.Lists.List <> forallb_forall thm
+R8623:8627 Corelib.Init.Logic <> proj1 thm
+R8663:8687 Clef.RFC0004.Collections <> filter_establishes_forall thm
+R8630:8643 Stdlib.Lists.List <> forallb_forall thm
+R8648:8653 Stdlib.Lists.List <> filter def
+R8623:8627 Corelib.Init.Logic <> proj1 thm
+R8663:8687 Clef.RFC0004.Collections <> filter_establishes_forall thm
+R8630:8643 Stdlib.Lists.List <> forallb_forall thm
+R8648:8653 Stdlib.Lists.List <> filter def
+R8720:8736 Clef.RFC0004.Collections <> map_unchecked_all thm
+R8746:8760 Clef.RFC0004.Collections <> map_checked_all thm
+R8720:8736 Clef.RFC0004.Collections <> map_unchecked_all thm
+R8746:8760 Clef.RFC0004.Collections <> map_checked_all thm
+def 8933:8939 <> nonzero
+R8946:8946 Corelib.Numbers.BinNums <> Z ind
+binder 8942:8942 <> x:34
+R8951:8954 Corelib.Init.Datatypes <> bool ind
+R8959:8962 Corelib.Init.Datatypes <> negb def
+R8966:8969 Stdlib.ZArith.BinInt <> ::Z_scope:x_'=?'_x not
+R8965:8965 Clef.RFC0004.Collections <> x:34 var
+def 9068:9073 <> divide
+R9080:9080 Corelib.Numbers.BinNums <> Z ind
+binder 9076:9076 <> k:35
+R9085:9086 Clef.RFC0004.Collections <> fn rec
+R9091:9092 Clef.RFC0004.Collections <> Fn constr
+R9094:9100 Clef.RFC0004.Collections <> nonzero def
+binder 9107:9107 <> x:36
+R9113:9115 Stdlib.ZArith.BinInt <> ::Z_scope:x_'/'_x not
+R9112:9112 Clef.RFC0004.Collections <> k:35 var
+R9116:9116 Clef.RFC0004.Collections <> x:36 var
+def 9183:9188 <> square
+R9192:9193 Clef.RFC0004.Collections <> fn rec
+R9198:9199 Clef.RFC0004.Collections <> Fn constr
+R9211:9214 Corelib.Init.Datatypes <> true constr
+binder 9222:9222 <> x:37
+R9228:9230 Stdlib.ZArith.BinInt <> ::Z_scope:x_'*'_x not
+R9227:9227 Clef.RFC0004.Collections <> x:37 var
+R9231:9231 Clef.RFC0004.Collections <> x:37 var
+prf 9779:9797 <> divide_needs_filter
+R9804:9804 Corelib.Numbers.BinNums <> Z ind
+binder 9800:9800 <> k:38
+R9813:9816 Corelib.Init.Datatypes <> list ind
+R9818:9818 Corelib.Numbers.BinNums <> Z ind
+binder 9808:9809 <> xs:39
+R9825:9825 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R9871:9877 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R9833:9836 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R9826:9827 Stdlib.Lists.List <> In def
+R9831:9832 Clef.RFC0004.Collections <> xs:39 var
+R9864:9866 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9837:9849 Clef.RFC0004.Collections <> map_unchecked def
+R9852:9857 Clef.RFC0004.Collections <> divide def
+R9859:9859 Clef.RFC0004.Collections <> k:38 var
+R9862:9863 Clef.RFC0004.Collections <> xs:39 var
+R9867:9870 Corelib.Init.Datatypes <> None constr
+R9922:9924 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9878:9890 Clef.RFC0004.Collections <> map_unchecked def
+R9893:9898 Clef.RFC0004.Collections <> divide def
+R9900:9900 Clef.RFC0004.Collections <> k:38 var
+R9904:9909 Stdlib.Lists.List <> filter def
+R9919:9920 Clef.RFC0004.Collections <> xs:39 var
+R9911:9917 Clef.RFC0004.Collections <> nonzero def
+R9925:9928 Corelib.Init.Datatypes <> Some constr
+R9931:9933 Corelib.Lists.ListDef <> map def
+R9953:9958 Stdlib.Lists.List <> filter def
+R9968:9969 Clef.RFC0004.Collections <> xs:39 var
+R9960:9966 Clef.RFC0004.Collections <> nonzero def
+binder 9940:9940 <> x:40
+R9946:9948 Stdlib.ZArith.BinInt <> ::Z_scope:x_'/'_x not
+R9945:9945 Clef.RFC0004.Collections <> k:38 var
+R9949:9949 Clef.RFC0004.Collections <> x:40 var
+R10011:10034 Clef.RFC0004.Collections <> map_unchecked_some_fails thm
+R10011:10034 Clef.RFC0004.Collections <> map_unchecked_some_fails thm
+R10051:10057 Stdlib.Lists.List <> forallb def
+R10060:10062 Clef.RFC0004.Collections <> req proj
+R10065:10070 Clef.RFC0004.Collections <> divide def
+R10051:10057 Stdlib.Lists.List <> forallb def
+R10060:10062 Clef.RFC0004.Collections <> req proj
+R10065:10070 Clef.RFC0004.Collections <> divide def
+R10120:10124 Corelib.Init.Logic <> proj1 thm
+R10127:10140 Stdlib.Lists.List <> forallb_forall thm
+R10120:10124 Corelib.Init.Logic <> proj1 thm
+R10127:10140 Stdlib.Lists.List <> forallb_forall thm
+R10189:10220 Clef.RFC0004.Collections <> map_after_filter_needs_no_checks thm
+R10223:10228 Clef.RFC0004.Collections <> divide def
+R10233:10239 Clef.RFC0004.Collections <> nonzero def
+R10189:10220 Clef.RFC0004.Collections <> map_after_filter_needs_no_checks thm
+R10223:10228 Clef.RFC0004.Collections <> divide def
+R10233:10239 Clef.RFC0004.Collections <> nonzero def
+prf 10353:10372 <> square_needs_nothing
+R10380:10383 Corelib.Init.Datatypes <> list ind
+R10385:10385 Corelib.Numbers.BinNums <> Z ind
+binder 10375:10376 <> xs:41
+R10415:10417 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R10392:10404 Clef.RFC0004.Collections <> map_unchecked def
+R10406:10411 Clef.RFC0004.Collections <> square def
+R10413:10414 Clef.RFC0004.Collections <> xs:41 var
+R10418:10421 Corelib.Init.Datatypes <> Some constr
+R10424:10426 Corelib.Lists.ListDef <> map def
+R10445:10446 Clef.RFC0004.Collections <> xs:41 var
+binder 10433:10433 <> x:42
+R10439:10441 Stdlib.ZArith.BinInt <> ::Z_scope:x_'*'_x not
+R10438:10438 Clef.RFC0004.Collections <> x:42 var
+R10442:10442 Clef.RFC0004.Collections <> x:42 var
+R10465:10481 Clef.RFC0004.Collections <> map_unchecked_all thm
+R10465:10481 Clef.RFC0004.Collections <> map_unchecked_all thm
+def 11093:11104 <> element_fact
+R11112:11115 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R11111:11111 Corelib.Numbers.BinNums <> Z ind
+R11116:11119 Corelib.Init.Datatypes <> bool ind
+binder 11107:11107 <> p:43
+R11128:11131 Corelib.Init.Datatypes <> list ind
+R11133:11133 Corelib.Numbers.BinNums <> Z ind
+binder 11123:11124 <> xs:44
+R11141:11143 Corelib.Init.Datatypes <> nat ind
+binder 11137:11137 <> i:45
+binder 11165:11165 <> x:46
+R11191:11194 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R11182:11184 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11168:11176 Stdlib.Lists.List <> nth_error def
+R11181:11181 Clef.RFC0004.Collections <> i:45 var
+R11178:11179 Clef.RFC0004.Collections <> xs:44 var
+R11185:11188 Corelib.Init.Datatypes <> Some constr
+R11190:11190 Clef.RFC0004.Collections <> x:46 var
+R11198:11200 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11195:11195 Clef.RFC0004.Collections <> p:43 var
+R11197:11197 Clef.RFC0004.Collections <> x:46 var
+R11201:11204 Corelib.Init.Datatypes <> true constr
+def 11424:11434 <> establishes
+R11442:11445 Corelib.Init.Datatypes <> list ind
+R11447:11449 Corelib.Init.Datatypes <> nat ind
+binder 11437:11438 <> ps:47
+R11459:11461 Corelib.Init.Datatypes <> nat ind
+binder 11453:11455 <> len:48
+R11489:11492 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R11488:11488 Corelib.Numbers.BinNums <> Z ind
+R11493:11496 Corelib.Init.Datatypes <> bool ind
+binder 11484:11484 <> p:49
+R11505:11508 Corelib.Init.Datatypes <> list ind
+R11510:11510 Corelib.Numbers.BinNums <> Z ind
+binder 11500:11501 <> xs:50
+R11533:11536 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R11527:11529 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11518:11523 Corelib.Init.Datatypes <> length def
+R11525:11526 Clef.RFC0004.Collections <> xs:50 var
+R11530:11532 Clef.RFC0004.Collections <> len:48 var
+R11537:11537 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R11578:11582 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+binder 11545:11545 <> i:51
+R11555:11558 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R11548:11549 Stdlib.Lists.List <> In def
+R11553:11554 Clef.RFC0004.Collections <> ps:47 var
+R11551:11551 Clef.RFC0004.Collections <> i:51 var
+R11559:11570 Clef.RFC0004.Collections <> element_fact def
+R11572:11572 Clef.RFC0004.Collections <> p:49 var
+R11574:11575 Clef.RFC0004.Collections <> xs:50 var
+R11577:11577 Clef.RFC0004.Collections <> i:51 var
+R11595:11597 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11583:11589 Stdlib.Lists.List <> forallb def
+R11593:11594 Clef.RFC0004.Collections <> xs:50 var
+R11591:11591 Clef.RFC0004.Collections <> p:49 var
+R11598:11601 Corelib.Init.Datatypes <> true constr
+prf 11611:11629 <> nth_error_seq_value
+R11638:11640 Corelib.Init.Datatypes <> nat ind
+binder 11632:11634 <> len:52
+R11661:11663 Corelib.Init.Datatypes <> nat ind
+binder 11655:11655 <> s:53
+binder 11657:11657 <> j:54
+R11671:11673 Corelib.Init.Datatypes <> nat ind
+binder 11667:11667 <> y:55
+R11709:11712 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R11700:11702 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11677:11685 Stdlib.Lists.List <> nth_error def
+R11699:11699 Clef.RFC0004.Collections <> j:54 var
+R11688:11690 Corelib.Lists.ListDef <> seq def
+R11694:11696 Clef.RFC0004.Collections <> len:52 var
+R11692:11692 Clef.RFC0004.Collections <> s:53 var
+R11703:11706 Corelib.Init.Datatypes <> Some constr
+R11708:11708 Clef.RFC0004.Collections <> y:55 var
+R11714:11716 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11713:11713 Clef.RFC0004.Collections <> y:55 var
+R11719:11721 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R11718:11718 Clef.RFC0004.Collections <> s:53 var
+R11722:11722 Clef.RFC0004.Collections <> j:54 var
+prf 12001:12023 <> all_positions_establish
+R12032:12034 Corelib.Init.Datatypes <> nat ind
+binder 12026:12028 <> len:56
+R12039:12049 Clef.RFC0004.Collections <> establishes def
+R12052:12054 Corelib.Lists.ListDef <> seq def
+R12058:12060 Clef.RFC0004.Collections <> len:56 var
+R12063:12065 Clef.RFC0004.Collections <> len:56 var
+R12104:12117 Stdlib.Lists.List <> forallb_forall thm
+R12104:12117 Stdlib.Lists.List <> forallb_forall thm
+R12141:12152 Stdlib.Lists.List <> In_nth_error thm
+R12141:12152 Stdlib.Lists.List <> In_nth_error thm
+R12189:12191 Corelib.Init.Peano <> ::nat_scope:x_'<'_x not
+R12189:12191 Corelib.Init.Peano <> ::nat_scope:x_'<'_x not
+R12230:12243 Stdlib.Lists.List <> nth_error_Some thm
+R12230:12243 Stdlib.Lists.List <> nth_error_Some thm
+R12297:12302 Stdlib.Lists.List <> in_seq thm
+R12297:12302 Stdlib.Lists.List <> in_seq thm
+prf 12421:12446 <> establishes_every_position
+R12454:12457 Corelib.Init.Datatypes <> list ind
+R12459:12461 Corelib.Init.Datatypes <> nat ind
+binder 12449:12450 <> ps:57
+R12471:12473 Corelib.Init.Datatypes <> nat ind
+binder 12465:12467 <> len:58
+R12498:12501 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R12480:12490 Clef.RFC0004.Collections <> establishes def
+R12492:12493 Clef.RFC0004.Collections <> ps:57 var
+R12495:12497 Clef.RFC0004.Collections <> len:58 var
+binder 12509:12509 <> i:59
+R12525:12528 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R12514:12516 Corelib.Init.Peano <> ::nat_scope:x_'<'_x not
+R12513:12513 Clef.RFC0004.Collections <> i:59 var
+R12517:12519 Clef.RFC0004.Collections <> len:58 var
+R12529:12530 Stdlib.Lists.List <> In def
+R12534:12535 Clef.RFC0004.Collections <> ps:57 var
+R12532:12532 Clef.RFC0004.Collections <> i:59 var
+R12573:12578 Stdlib.Lists.List <> in_dec thm
+R12580:12589 Stdlib.Arith.PeanoNat Nat eq_dec thm
+R12573:12578 Stdlib.Lists.List <> in_dec thm
+R12580:12589 Stdlib.Arith.PeanoNat Nat eq_dec thm
+R12643:12645 Corelib.Lists.ListDef <> map def
+R12657:12659 Corelib.Lists.ListDef <> seq def
+R12647:12654 Stdlib.ZArith.BinInt Z of_nat def
+R12643:12645 Corelib.Lists.ListDef <> map def
+R12657:12659 Corelib.Lists.ListDef <> seq def
+R12647:12654 Stdlib.ZArith.BinInt Z of_nat def
+binder 12686:12686 <> x:60
+R12691:12694 Corelib.Init.Datatypes <> negb def
+R12698:12701 Stdlib.ZArith.BinInt <> ::Z_scope:x_'=?'_x not
+R12697:12697 Clef.RFC0004.Collections <> x:60 var
+R12702:12709 Stdlib.ZArith.BinInt Z of_nat def
+binder 12686:12686 <> x:61
+R12691:12694 Corelib.Init.Datatypes <> negb def
+R12698:12701 Stdlib.ZArith.BinInt <> ::Z_scope:x_'=?'_x not
+R12697:12697 Clef.RFC0004.Collections <> x:61 var
+R12702:12709 Stdlib.ZArith.BinInt Z of_nat def
+R12745:12747 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R12733:12739 Stdlib.Lists.List <> forallb def
+R12748:12751 Corelib.Init.Datatypes <> true constr
+R12745:12747 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R12733:12739 Stdlib.Lists.List <> forallb def
+R12748:12751 Corelib.Init.Datatypes <> true constr
+R12794:12803 Stdlib.Lists.List <> length_map thm
+R12794:12803 Stdlib.Lists.List <> length_map thm
+R12794:12803 Stdlib.Lists.List <> length_map thm
+R12812:12821 Stdlib.Lists.List <> length_seq thm
+R12812:12821 Stdlib.Lists.List <> length_seq thm
+R12873:12885 Stdlib.Lists.List <> nth_error_map thm
+R12873:12885 Stdlib.Lists.List <> nth_error_map thm
+R12873:12885 Stdlib.Lists.List <> nth_error_map thm
+R12910:12918 Stdlib.Lists.List <> nth_error def
+R12921:12923 Corelib.Lists.ListDef <> seq def
+R12910:12918 Stdlib.Lists.List <> nth_error def
+R12921:12923 Corelib.Lists.ListDef <> seq def
+R13014:13032 Clef.RFC0004.Collections <> nth_error_seq_value thm
+R13014:13032 Clef.RFC0004.Collections <> nth_error_seq_value thm
+R13083:13095 Stdlib.Bool.Bool <> negb_true_iff thm
+R13083:13095 Stdlib.Bool.Bool <> negb_true_iff thm
+R13104:13112 Stdlib.ZArith.BinInt Z eqb_neq thm
+R13104:13112 Stdlib.ZArith.BinInt Z eqb_neq thm
+R13138:13146 Stdlib.ZArith.Znat Nat2Z inj thm
+R13138:13146 Stdlib.ZArith.Znat Nat2Z inj thm
+R13197:13198 Stdlib.Lists.List <> In def
+R13201:13208 Stdlib.ZArith.BinInt Z of_nat def
+R13197:13198 Stdlib.Lists.List <> In def
+R13201:13208 Stdlib.ZArith.BinInt Z of_nat def
+R13239:13244 Stdlib.Lists.List <> in_map thm
+R13239:13244 Stdlib.Lists.List <> in_map thm
+R13253:13258 Stdlib.Lists.List <> in_seq thm
+R13253:13258 Stdlib.Lists.List <> in_seq thm
+R13282:13286 Corelib.Init.Logic <> proj1 thm
+R13289:13302 Stdlib.Lists.List <> forallb_forall thm
+R13282:13286 Corelib.Init.Logic <> proj1 thm
+R13289:13302 Stdlib.Lists.List <> forallb_forall thm
+R13355:13364 Stdlib.ZArith.BinInt Z eqb_refl thm
+R13355:13364 Stdlib.ZArith.BinInt Z eqb_refl thm
+R13355:13364 Stdlib.ZArith.BinInt Z eqb_refl thm
+prf 14100:14129 <> element_facts_grow_with_length
+R14137:14140 Corelib.Init.Datatypes <> list ind
+R14142:14144 Corelib.Init.Datatypes <> nat ind
+binder 14132:14133 <> ps:62
+R14154:14156 Corelib.Init.Datatypes <> nat ind
+binder 14148:14150 <> len:63
+R14181:14184 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R14163:14173 Clef.RFC0004.Collections <> establishes def
+R14175:14176 Clef.RFC0004.Collections <> ps:62 var
+R14178:14180 Clef.RFC0004.Collections <> len:63 var
+R14189:14192 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R14186:14188 Clef.RFC0004.Collections <> len:63 var
+R14193:14198 Corelib.Init.Datatypes <> length def
+R14200:14201 Clef.RFC0004.Collections <> ps:62 var
+R14241:14250 Stdlib.Lists.List <> length_seq thm
+R14241:14250 Stdlib.Lists.List <> length_seq thm
+R14241:14250 Stdlib.Lists.List <> length_seq thm
+R14268:14284 Stdlib.Lists.List <> NoDup_incl_length thm
+R14294:14302 Stdlib.Lists.List <> seq_NoDup thm
+R14268:14284 Stdlib.Lists.List <> NoDup_incl_length thm
+R14294:14302 Stdlib.Lists.List <> seq_NoDup thm
+R14329:14334 Stdlib.Lists.List <> in_seq thm
+R14329:14334 Stdlib.Lists.List <> in_seq thm
+R14350:14375 Clef.RFC0004.Collections <> establishes_every_position thm
+R14350:14375 Clef.RFC0004.Collections <> establishes_every_position thm
+prf 14760:14790 <> element_facts_suffice_falsified
+R14796:14797 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R14798:14804 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R14818:14819 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R14810:14813 Corelib.Init.Datatypes <> list ind
+R14815:14817 Corelib.Init.Datatypes <> nat ind
+binder 14805:14806 <> ps:64
+binder 14827:14829 <> len:65
+R14832:14842 Clef.RFC0004.Collections <> establishes def
+R14844:14845 Clef.RFC0004.Collections <> ps:64 var
+R14847:14849 Clef.RFC0004.Collections <> len:65 var
+R14889:14918 Clef.RFC0004.Collections <> element_facts_grow_with_length thm
+R14924:14924 Corelib.Init.Datatypes <> S constr
+R14927:14932 Corelib.Init.Datatypes <> length def
+R14889:14918 Clef.RFC0004.Collections <> element_facts_grow_with_length thm
+R14924:14924 Corelib.Init.Datatypes <> S constr
+R14927:14932 Corelib.Init.Datatypes <> length def

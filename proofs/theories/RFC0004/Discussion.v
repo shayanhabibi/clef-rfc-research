@@ -1,0 +1,177 @@
+(**md # Discussion
+
+## What the proofs cover
+
+The model of [Language](Clef.RFC0004.Language.html) has integer variables, pure and total
+expressions, primitive operations with requirements, sequencing, branches, loops with invariants,
+`prove`, an executable check, and calls to functions that carry `require`, `ensure` and
+`modifies`. Calls may be recursive. Arguments pass through shared variables. Its semantics counts
+the checks a run executes. [Collections](Clef.RFC0004.Collections.html) and
+[Purity](Clef.RFC0004.Purity.html) add two smaller models of their own: lists with function values
+that carry contracts, and a contract-expression language with division and output.
+
+The costs are counted in the model's units. Emitted instructions are executed checks, emitted
+storage is checks and statement nodes, compiler storage is facts, expression nodes and
+environments, and compiler work is obligations and stage costs. None of these is a machine
+instruction, a byte or a second. Every theorem below is about these units.
+
+| Claim | Status |
+|---|---|
+| The emitted program never runs an operation outside its requirement, through loops, calls and recursive calls | Proved: `elaborated_program_never_goes_wrong` |
+| Inserting and removing checks changes no run, except to trap where the source would go wrong | Proved: `elaboration_only_turns_wrong_into_trap` |
+| A stronger prover never emits more checks, and never makes a run execute more | Proved: `stronger_prover_emits_fewer_checks`, `stronger_prover_never_executes_more_checks` |
+| Refusing unsettled obligations adds no check; checking them adds at most one per site; where both accept, they emit the same program | Proved: `reject_adds_no_checks`, `check_policy_cost_bound`, `check_agrees_with_reject` |
+| A declared requirement costs no check at a constant call; a validation function costs one on every call | Proved for `getAt`: `declared_requirement_costs_nothing_at_a_constant_call`, `validation_function_checks_every_call` |
+| A constant outside the requirement is refused, or trapped under the check policy | Proved for `getAt`: `out_of_range_constant_is_refused` |
+| A guard settles a requirement; one check settles later uses; a `modifies` clause saves a check | Proved for one caller each: `guard_settles_the_requirement`, `one_check_serves_later_uses`, `modifies_clause_saves_a_check` |
+| Constant folding is a sound prover | Proved: `fold_prover_sound` |
+| The cascade of discharge stages is sound | Proved: `cascade_sound`, `const_stage_sound`, `fact_stage_sound` |
+| A constant obligation is decided by its first stage and never reaches a solver | Proved: `closed_obligations_never_reach_a_solver`, `constant_call_sites_are_decided` |
+| A refuted requirement goes wrong wherever it is reached | Proved: `refuted_requirement_goes_wrong` |
+| Stage order changes cost and not strength | Proved: `stage_order_changes_cost_not_strength` |
+| A cheap stage first pays exactly when its cost per obligation is covered by what it saves | Proved, with the exact cost equations: `cheap_stage_first_pays` |
+| An unsettled obligation is a false one | Refuted: `unknown_is_not_refuted_falsified` |
+| The inferred requirement is sound and the weakest | Proved for loop-free, call-free bodies: `inferred_requirement_sound`, `inferred_requirement_weakest` |
+| A declared requirement that verifies implies the inferred one, and can reject callers the body would serve | Proved: `declared_requirement_is_stronger`, `declared_requirement_rejects_callers` |
+| An inferred requirement stored as a tree doubles with each branch; stored as a graph it grows by a constant | Proved for a chain of branches: `inferred_tree_exponential`, `inferred_graph_linear` |
+| A requirement inside a branch is exported as an implication | Proved: `branch_requirement_is_implication` |
+| A stored contract pays from the second call site, and costs more with one | Proved in a cost model: `stored_contract_pays_from_two_sites`, `stored_contract_single_site_costs_more` |
+| A path-exact analysis keeps `2^k` distinct environments after `k` branches | Proved: `path_environments_double` |
+| The interval hull is sound and least, and proves bounds both paths share | Proved: `hull_is_sound`, `hull_is_least`, `hull_proves_the_shared_bound` |
+| The hull keeps every fact both paths share | Refuted: `hull_is_exact_falsified` |
+| A disjunctive join is exact, and grows with the number of paths | Proved: `disjunctive_join_exact`, `disjunctive_join_grows` |
+| The contract of `map` is its argument's contract at every element | Proved: `map_contract_is_parametric`, `checked_map_agrees` |
+| `filter` establishes a quantified fact that removes every check of a following `map` | Proved: `filter_establishes_forall`, `map_after_filter_needs_no_checks`, `divide_needs_filter` |
+| Element facts cost one per element, and no finite set of them serves every length | Proved: `element_facts_grow_with_length`. Refuted: `element_facts_suffice_falsified` |
+| An invariant settles a loop with three obligations, for any iteration count | Proved: `invariant_rule_sound`, `invariant_rule_safe`, `counting_loop_by_invariant` |
+| Unrolling grows linearly with its depth, and settles no unbounded loop | Proved: `unrolling_grows`. Refuted: `bounded_unrolling_falsified` |
+| A decreasing measure makes a recursive contract total | Proved: `measure_gives_termination` |
+| A partially correct contract can serve as a lemma | Refuted: `partial_contract_as_fact_falsified`, with `no_run_of_loop` |
+| A predicate may be defined as its own negation | Refuted: `self_negating_predicate_falsified` |
+| A requirement that holds may be erased whatever it does | Refuted: `effectful_requirement_erasure_falsified`. Proved for requirements without output: `silent_requirement_erasable` |
+| Requirements checked in order, each guarded by those before it, are defined | Proved: `ordered_requirements_defined`, `guarded_requirement_defined`. Refuted without the guard: `undefined_requirement_falsified` |
+| A proof obligation over the core language has no run-time form | Proved: `pure_total_requirements_erasable`, `core_contracts_are_language_expressions` |
+| A requirement reading a random source is a contract | Refuted: `random_requirement_falsified` |
+| The cost units of the model match instructions and bytes of the Clef compiler | Not proved. A check is counted as one unit, and solver time is a cost the model is given, not one it measures |
+| Heap, aliasing, closures and effects in the core language | Not modelled. Frames are over variables only |
+| Loop invariants preserved across `i := i + 1` by the elaborator | Not modelled. The forward facts of [Elaboration](Clef.RFC0004.Elaboration.html) forget every fact about `i` at that write; a range analysis or a backward check keeps them |
+| Inferred postconditions, inferred loop invariants and inferred `modifies` clauses | Not modelled. Inference covers loop-free, call-free bodies, and `modifies` is declared |
+| `old E` and two-state postconditions | Not modelled |
+| Evidence stored across compilations, and its invalidation when a contract changes | Not modelled |
+| Total correctness of elaborated programs | Not proved inside the elaborator. Partial correctness is proved there, and [Induction](Clef.RFC0004.Induction.html) proves what a measure adds separately |
+
+No theorem here depends on an axiom or on a `Spec` module.
+
+## How the design meets the specification
+
+The research note
+[Erasable contracts against the Clef sources](https://shayanhabibi.github.io/clef-rfc-research/research/contracts-and-proof-cost/)
+reads the specification and the design documents against each idea. The chapters cited here are
+the same at commit `0ad783d`, which RFCs 0001 to 0003 cite. The points that shape this RFC are
+these.
+
+- **Inference is already required, and declaration is already allowed.**
+  [Conformance §6.1](https://clef-lang.com/spec/draft/conformance/#61-verification-evidence-and-composition)
+  requires obligations from operations and admitted library contracts to be derived without
+  annotation, and allows a domain requirement to be declared, provided the declaration only states
+  the obligation and does not establish it. `require`, `ensure`, `prove` and `invariant` are all of
+  this kind: each states an obligation, and the elaborator discharges or refuses it. None is taken
+  as true on its word.
+- **A run-time check may not stand in silently.**
+  [Numeric Selection §10.5.2](https://clef-lang.com/spec/draft/numeric-selection/#1052-automatic-analysis-and-commitment)
+  allows a check to establish a fact only where a contract permits the check and defines its
+  failure, and [Platform Predicates §3](https://clef-lang.com/spec/draft/platform-predicates/#3-expression-fragment)
+  forbids a run-time guard outright for its predicates. So `Reject` is the default policy, and
+  `Check` applies only where the source asks for it: a written `check P`, or a contract that
+  permits a check. `check_agrees_with_reject` shows the restriction costs nothing in a program the
+  prover settles.
+- **`assert` cannot be the bridge.** In Clef, `assert` runs only under `DEBUG` and is otherwise
+  elided ([Assertion Expressions](https://clef-lang.com/spec/draft/expressions/#assertion-expressions)).
+  A fact kept after an elided assertion would be assumed in a release build where nothing tested
+  it. The always-active check this RFC needs is therefore a separate form, written `check` here.
+- **Unsettled is not false.**
+  [Program Hypergraph §3](https://clef-lang.com/spec/draft/program-hypergraph/#3-saturation)
+  item 4 keeps a timed-out or unresolved obligation pending and lets it block what depends on it,
+  and diagnoses a known contradiction. That is the three verdicts of
+  [Discharge](Clef.RFC0004.Discharge.html), and `unknown_is_not_refuted_falsified` is why they must
+  stay three.
+- **Facts at joins must keep relations.**
+  [Width Inference §2.1](https://clef-lang.com/spec/draft/width-inference/#21-relational-guards-and-immutable-values)
+  requires a guard such as `count <= length - offset` to be kept as a relation, not as separate
+  bounds, and item 5 of the saturation rules forbids weaker pairwise projections. The interval hull
+  of [Paths](Clef.RFC0004.Paths.html) is the cheapest sound join and `hull_is_exact_falsified` shows
+  what it loses, so the specification already rules it out as a replacement for a carried relation.
+  It remains useful beside one.
+- **Writes invalidate facts.** The same section invalidates a fact when a write, including one
+  through an alias or a call, can change what it depends on. That is `kill` and `modifies` in the
+  model. The specification has no `modifies` form, and the implementation infers may-write
+  summaries, as the research note records.
+- **Contract expressions have precedents.** Quotations are compile-time only and emit no code
+  ([Quoted Expressions](https://clef-lang.com/spec/draft/expressions/#quoted-expressions)), quoted
+  range laws are a total, terminating sub-language
+  ([Numeric Selection §4](https://clef-lang.com/spec/draft/numeric-selection/#4-quoted-range-laws)),
+  and the platform-predicate fragment excludes general calls and mutable bindings. These are the
+  restrictions [Purity](Clef.RFC0004.Purity.html) argues for.
+- **Reuse carries premises.** Reused evidence must have its premises established at each use or
+  kept as hypotheses (conformance §6.1, items 1 and 2). A stored contract is exactly that: the
+  callee's `require` is the premise, discharged at every call.
+- **Cost is informative.** [Conformance §8](https://clef-lang.com/spec/draft/conformance/#8-limits-of-conformance)
+  requires no performance unless a requirement is stated as a cost bound. The ledgers of this RFC
+  are design guidance, not conformance requirements.
+
+## Drawbacks
+
+1. **Annotations return.** The design documents moved away from `[<SMT Requires>]` attributes
+   because of their burden. This RFC keeps inference for every rule the compiler knows, and asks
+   for declarations only for intent, but intent still has to be written and maintained.
+2. **A declared requirement can be wrong in either direction.** `declared_requirement_rejects_callers`
+   shows one can refuse callers the body would serve, and fail to cover the body's own needs, which
+   the body's own obligations then catch.
+3. **Contracts become interface.** A caller's proof depends on the callee's `require` and `ensure`.
+   Strengthening a `require` or weakening an `ensure` breaks callers, and stored evidence that used
+   the old contract must be invalidated.
+4. **Acceptance depends on the prover.** Under `Reject`, whether a program compiles depends on
+   what the prover settles. `stronger_prover_emits_fewer_checks` also shows a stronger prover
+   accepts everything a weaker one does, so a better compiler never refuses a program an older one
+   accepted, but two implementations of different strength can disagree.
+5. **Partial contracts are not lemmas.** A function used inside a contract needs `decreases`, or a
+   contract could rest on a call that never returns (`partial_contract_as_fact_falsified`).
+
+## Alternatives
+
+| Alternative | Its cost against this RFC |
+|---|---|
+| Validation functions, left to the optimiser | A check per call inside a shared body (`validation_function_checks_every_call`), or a copy of the body per call site to remove it. Removal is an optimisation, not a guarantee |
+| Inference only, no declarations | Intent such as `index < 5` cannot be inferred. An inferred requirement stored as a tree is exponential in branches |
+| `[<SMT Requires("...")>]` attributes | The same semantics with the predicate in a string: no program-graph structure, so no sharing and no checked definedness. Quotations or keywords keep the structure |
+| Run-time checks for every unsettled obligation | Conflicts with numeric selection §10.5.2. Costs a check per site where `Reject` costs none |
+| Path-exact facts at every join | `2^k` environments after `k` branches |
+| Unrolling loops to a fixed depth | Code linear in the depth, and no unbounded loop settled |
+| Refinement or dependent types | The same obligations, moved into types. Heavier to write, and a separate RFC |
+
+## Impact and migration
+
+A program with no contracts is unchanged: the elaborator then settles only the obligations Clef
+already derives. `assert` keeps its meaning. The new forms need reserved or contextual words, or a
+spelling through quotations such as `require <@ index < 5 @>`, which needs no new keyword.
+
+## Unresolved questions
+
+1. **Spelling.** Keywords, contextual keywords, or quotations passed to intrinsics.
+2. **Opting into a check.** Whether a contract can permit a check for its own `require`, such as
+   `require P else trap`, and where its failure behaviour is defined, as §10.5.2 requires.
+3. **The name of the always-active check**, given that `assert` is debug-only.
+4. **`modifies`: declared or inferred.** Inferring it costs compiler work and storage per function.
+   Declaring it costs the programmer and can be checked.
+5. **Tiers.** Which discharge stages are Tier 1, which Tier 2, and what budget an obligation gets
+   before it is reported as unresolved.
+6. **Stored evidence.** How contracts and their discharges are kept between compilations, and what
+   a change to one invalidates.
+7. **`old E`** and postconditions over two states.
+8. **Higher-order contracts in signatures.** How `map` states that it requires its argument's
+   requirement at every element.
+9. **Quantifiers and collection laws.** The syntax of `forall x in xs`, and which laws the standard
+   library proves once and exports.
+10. **Inferred postconditions.** Whether the compiler should infer `ensure` as well as `require`,
+    and whether the storage that costs is worth it.
+*)

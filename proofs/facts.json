@@ -18,6 +18,16 @@
     "theories/RFC0003/Integers.v": "51de7d8dd1b45cba7568d872baf2e675",
     "theories/RFC0003/Measures.v": "33a01f5692c9c90089eba518dc4d3f7d",
     "theories/RFC0003/Overview.v": "d14ec21533d52dad86a82fde9086709a",
+    "theories/RFC0004/Collections.v": "f6e71de43108404c792c717ac68dfc03",
+    "theories/RFC0004/Discharge.v": "b08398c77e516d9ca1c784edc021cc5f",
+    "theories/RFC0004/Discussion.v": "a214e11b2f477c7b07ad458615910774",
+    "theories/RFC0004/Elaboration.v": "56e961b56f6a8ab1bb0e5403de3ff04b",
+    "theories/RFC0004/Induction.v": "edd86b8da5325971c6f559cc7c25c8e7",
+    "theories/RFC0004/Inference.v": "c168b476f0613d7d00e477ae211b4175",
+    "theories/RFC0004/Language.v": "53ad5a8551bd25ed7d4ba8dc0ece47fe",
+    "theories/RFC0004/Overview.v": "4c532cc9101b76febef737c3819b092b",
+    "theories/RFC0004/Paths.v": "ef7c40dd5764681708e2978d5c32f57a",
+    "theories/RFC0004/Purity.v": "47eb3a8a3973648893f6a0f7b3900e5a",
     "theories/Spec/Runtime.v": "08995eb04b8716d1cc3c9c69ef08783b",
     "theories/Spec/Types.v": "505927e23c38f2d5e19cb91f17f8f865",
     "theories/Spec/Witnesses.v": "ba3453af70cda2fd69ffaa0a14a96fbe"
@@ -4549,7 +4559,7 @@
       "binders": {}
     },
     "Clef.RFC0003.Elaboration.elab_fuses": {
-      "type": "forall (D : Conversion.decls) (e : Elaboration.sterm)\n  (b c : Measures.measure) (t1 t2 : Elaboration.tterm)\n  (m1 m2 : Measures.measure),\nElaboration.elab D (Elaboration.SAs c (Elaboration.SAs b e)) =\nSome (t1, m1) ->\nElaboration.elab D (Elaboration.SAs c e) = Some (t2, m2) ->\nQArith_base.Qeq (Elaboration.run t1) (Elaboration.run t2)",
+      "type": "forall (D : Conversion.decls) (e : Elaboration.sterm)\n  (b c : Measures.measure) (t1 t2 : Elaboration.tterm)\n  (m1 m2 : Measures.measure),\nRFC0003.Elaboration.elab D (Elaboration.SAs c (Elaboration.SAs b e)) =\nSome (t1, m1) ->\nRFC0003.Elaboration.elab D (Elaboration.SAs c e) = Some (t2, m2) ->\nQArith_base.Qeq (Elaboration.run t1) (Elaboration.run t2)",
       "binders": {
         "D": "Conversion.decls",
         "b": "Measures.measure",
@@ -4563,7 +4573,7 @@
       "assumptions": "closed"
     },
     "Clef.RFC0003.Elaboration.elab_keeps_dimension": {
-      "type": "forall (D : Conversion.decls) (e : Elaboration.sterm)\n  (t : Elaboration.tterm) (m : Measures.measure),\nElaboration.elab D e = Some (t, m) ->\nMeasures.meq (Conversion.dim D m) (Elaboration.sdim D e)",
+      "type": "forall (D : Conversion.decls) (e : Elaboration.sterm)\n  (t : Elaboration.tterm) (m : Measures.measure),\nRFC0003.Elaboration.elab D e = Some (t, m) ->\nMeasures.meq (Conversion.dim D m) (Elaboration.sdim D e)",
       "binders": {
         "D": "Conversion.decls",
         "e": "Elaboration.sterm",
@@ -4573,7 +4583,7 @@
       "assumptions": "closed"
     },
     "Clef.RFC0003.Elaboration.elab_path_independent": {
-      "type": "forall (D : Conversion.decls) (e1 e2 : Elaboration.sterm)\n  (t1 t2 : Elaboration.tterm) (m1 m2 : Measures.measure),\nElaboration.elab D e1 = Some (t1, m1) ->\nElaboration.elab D e2 = Some (t2, m2) ->\nMeasures.meq m1 m2 ->\nQArith_base.Qeq (Elaboration.mean D e1) (Elaboration.mean D e2) ->\nQArith_base.Qeq (Elaboration.run t1) (Elaboration.run t2)",
+      "type": "forall (D : Conversion.decls) (e1 e2 : Elaboration.sterm)\n  (t1 t2 : Elaboration.tterm) (m1 m2 : Measures.measure),\nRFC0003.Elaboration.elab D e1 = Some (t1, m1) ->\nRFC0003.Elaboration.elab D e2 = Some (t2, m2) ->\nMeasures.meq m1 m2 ->\nQArith_base.Qeq (Elaboration.mean D e1) (Elaboration.mean D e2) ->\nQArith_base.Qeq (Elaboration.run t1) (Elaboration.run t2)",
       "binders": {
         "D": "Conversion.decls",
         "e1": "Elaboration.sterm",
@@ -4586,7 +4596,7 @@
       "assumptions": "closed"
     },
     "Clef.RFC0003.Elaboration.elab_preserves_meaning": {
-      "type": "forall (D : Conversion.decls) (e : Elaboration.sterm)\n  (t : Elaboration.tterm) (m : Measures.measure),\nElaboration.elab D e = Some (t, m) ->\nQArith_base.Qeq\n  (QArith_base.Qmult (Elaboration.run t) (Conversion.scale D m))\n  (Elaboration.mean D e)",
+      "type": "forall (D : Conversion.decls) (e : Elaboration.sterm)\n  (t : Elaboration.tterm) (m : Measures.measure),\nRFC0003.Elaboration.elab D e = Some (t, m) ->\nQArith_base.Qeq\n  (QArith_base.Qmult (Elaboration.run t) (Conversion.scale D m))\n  (Elaboration.mean D e)",
       "binders": {
         "D": "Conversion.decls",
         "e": "Elaboration.sterm",
@@ -4596,7 +4606,7 @@
       "assumptions": "closed"
     },
     "Clef.RFC0003.Elaboration.ex_length_as_time": {
-      "type": "Elaboration.elab Conversion.ex\n  (Elaboration.SAs\n     ((String.String\n         (Ascii.Ascii true true false false true true true false)\n         String.EmptyString,\n       BinNums.Zpos BinNums.xH)\n      :: nil)%list\n     (Elaboration.SLit\n        {|\n          QArith_base.Qnum := BinNums.Zpos BinNums.xH;\n          QArith_base.Qden := BinNums.xH\n        |}\n        ((String.String\n            (Ascii.Ascii true true false true false true true false)\n            (String.String\n               (Ascii.Ascii true false true true false true true false)\n               String.EmptyString),\n          BinNums.Zpos BinNums.xH)\n         :: nil)%list)) =\nNone",
+      "type": "RFC0003.Elaboration.elab Conversion.ex\n  (Elaboration.SAs\n     ((String.String\n         (Ascii.Ascii true true false false true true true false)\n         String.EmptyString,\n       BinNums.Zpos BinNums.xH)\n      :: nil)%list\n     (Elaboration.SLit\n        {|\n          QArith_base.Qnum := BinNums.Zpos BinNums.xH;\n          QArith_base.Qden := BinNums.xH\n        |}\n        ((String.String\n            (Ascii.Ascii true true false true false true true false)\n            (String.String\n               (Ascii.Ascii true false true true false true true false)\n               String.EmptyString),\n          BinNums.Zpos BinNums.xH)\n         :: nil)%list)) =\nNone",
       "binders": {},
       "assumptions": "closed"
     },
@@ -4605,7 +4615,7 @@
       "binders": {}
     },
     "Clef.RFC0003.Elaboration.ex_speed_runs": {
-      "type": "exists t : Elaboration.tterm,\n  Elaboration.elab Conversion.ex Elaboration.ex_speed =\n  Some (t, Conversion.ms) /\\\n  Qreduction.Qred (Elaboration.run t) =\n  {|\n    QArith_base.Qnum :=\n      BinNums.Zpos\n        (BinNums.xO (BinNums.xO (BinNums.xI (BinNums.xO BinNums.xH))));\n    QArith_base.Qden := BinNums.xI BinNums.xH\n  |}",
+      "type": "exists t : Elaboration.tterm,\n  RFC0003.Elaboration.elab Conversion.ex Elaboration.ex_speed =\n  Some (t, Conversion.ms) /\\\n  Qreduction.Qred (Elaboration.run t) =\n  {|\n    QArith_base.Qnum :=\n      BinNums.Zpos\n        (BinNums.xO (BinNums.xO (BinNums.xI (BinNums.xO BinNums.xH))));\n    QArith_base.Qden := BinNums.xI BinNums.xH\n  |}",
       "binders": {},
       "assumptions": "closed"
     },
@@ -5198,6 +5208,2743 @@
     },
     "Clef.RFC0003.Measures.units": {
       "type": "Measures.measure -> list Measures.uname",
+      "binders": {}
+    },
+    "Clef.RFC0004.Collections.all_positions_establish": {
+      "type": "forall len : nat, Collections.establishes (ListDef.seq 0 len) len",
+      "binders": {
+        "len": "nat"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Collections.checked_map_agrees": {
+      "type": "forall (F : Collections.fn) (xs : list BinNums.Z),\n(forall ys : list BinNums.Z,\n Collections.map_unchecked F xs = Some ys ->\n Collections.map_checked F xs = (Some ys, length xs)) /\\\n(Collections.map_unchecked F xs = None ->\n fst (Collections.map_checked F xs) = None)",
+      "binders": {
+        "F": "Collections.fn",
+        "xs": "list BinNums.Z"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Collections.divide": {
+      "type": "BinNums.Z -> Collections.fn",
+      "binders": {}
+    },
+    "Clef.RFC0004.Collections.divide_needs_filter": {
+      "type": "forall (k : BinNums.Z) (xs : list BinNums.Z),\n(List.In BinNums.Z0 xs ->\n Collections.map_unchecked (Collections.divide k) xs = None) /\\\nCollections.map_unchecked (Collections.divide k)\n  (List.filter Collections.nonzero xs) =\nSome\n  (ListDef.map (fun x : BinNums.Z => BinInt.Z.div k x)\n     (List.filter Collections.nonzero xs))",
+      "binders": {
+        "k": "BinNums.Z",
+        "xs": "list BinNums.Z"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Collections.element_fact": {
+      "type": "(BinNums.Z -> bool) -> list BinNums.Z -> nat -> Prop",
+      "binders": {}
+    },
+    "Clef.RFC0004.Collections.element_facts_grow_with_length": {
+      "type": "forall (ps : list nat) (len : nat),\nCollections.establishes ps len -> len <= length ps",
+      "binders": {
+        "len": "nat",
+        "ps": "list nat"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Collections.element_facts_suffice_falsified": {
+      "type": "~\n(exists ps : list nat,\n   forall len : nat, Collections.establishes ps len)",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Collections.establishes": {
+      "type": "list nat -> nat -> Prop",
+      "binders": {}
+    },
+    "Clef.RFC0004.Collections.establishes_every_position": {
+      "type": "forall (ps : list nat) (len : nat),\nCollections.establishes ps len ->\nforall i : nat, i < len -> List.In i ps",
+      "binders": {
+        "len": "nat",
+        "ps": "list nat"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Collections.filter_establishes_forall": {
+      "type": "forall (p : BinNums.Z -> bool) (xs : list BinNums.Z),\nList.forallb p (List.filter p xs) = true",
+      "binders": {
+        "p": "BinNums.Z -> bool",
+        "xs": "list BinNums.Z"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Collections.fn": {
+      "type": "Set",
+      "binders": {}
+    },
+    "Clef.RFC0004.Collections.map_after_filter_needs_no_checks": {
+      "type": "forall (F : Collections.fn) (p : BinNums.Z -> bool)\n  (xs : list BinNums.Z),\n(forall x : BinNums.Z, p x = true -> Collections.req F x = true) ->\nCollections.map_unchecked F (List.filter p xs) =\nSome (ListDef.map (Collections.run F) (List.filter p xs)) /\\\nCollections.map_checked F (List.filter p xs) =\n(Some (ListDef.map (Collections.run F) (List.filter p xs)),\n length (List.filter p xs))",
+      "binders": {
+        "F": "Collections.fn",
+        "p": "BinNums.Z -> bool",
+        "xs": "list BinNums.Z"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Collections.map_checked": {
+      "type": "Collections.fn -> list BinNums.Z -> option (list BinNums.Z) * nat",
+      "binders": {}
+    },
+    "Clef.RFC0004.Collections.map_checked_all": {
+      "type": "forall (F : Collections.fn) (xs : list BinNums.Z),\nList.forallb (Collections.req F) xs = true ->\nCollections.map_checked F xs =\n(Some (ListDef.map (Collections.run F) xs), length xs)",
+      "binders": {
+        "F": "Collections.fn",
+        "xs": "list BinNums.Z"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Collections.map_checked_some_fails": {
+      "type": "forall (F : Collections.fn) (xs : list BinNums.Z),\nList.forallb (Collections.req F) xs = false ->\nfst (Collections.map_checked F xs) = None",
+      "binders": {
+        "F": "Collections.fn",
+        "xs": "list BinNums.Z"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Collections.map_contract_is_parametric": {
+      "type": "forall (F : Collections.fn) (xs : list BinNums.Z),\n(Collections.map_unchecked F xs <> None <->\n List.forallb (Collections.req F) xs = true) /\\\n(forall ys : list BinNums.Z,\n Collections.map_unchecked F xs = Some ys ->\n ys = ListDef.map (Collections.run F) xs /\\ length ys = length xs)",
+      "binders": {
+        "F": "Collections.fn",
+        "xs": "list BinNums.Z"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Collections.map_unchecked": {
+      "type": "Collections.fn -> list BinNums.Z -> option (list BinNums.Z)",
+      "binders": {}
+    },
+    "Clef.RFC0004.Collections.map_unchecked_all": {
+      "type": "forall (F : Collections.fn) (xs : list BinNums.Z),\nList.forallb (Collections.req F) xs = true ->\nCollections.map_unchecked F xs =\nSome (ListDef.map (Collections.run F) xs)",
+      "binders": {
+        "F": "Collections.fn",
+        "xs": "list BinNums.Z"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Collections.map_unchecked_some_fails": {
+      "type": "forall (F : Collections.fn) (xs : list BinNums.Z),\nList.forallb (Collections.req F) xs = false ->\nCollections.map_unchecked F xs = None",
+      "binders": {
+        "F": "Collections.fn",
+        "xs": "list BinNums.Z"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Collections.nonzero": {
+      "type": "BinNums.Z -> bool",
+      "binders": {}
+    },
+    "Clef.RFC0004.Collections.nth_error_seq_value": {
+      "type": "forall len s j y : nat,\nList.nth_error (ListDef.seq s len) j = Some y -> y = s + j",
+      "binders": {
+        "j": "nat",
+        "len": "nat",
+        "s": "nat",
+        "y": "nat"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Collections.req": {
+      "type": "Collections.fn -> BinNums.Z -> bool",
+      "binders": {}
+    },
+    "Clef.RFC0004.Collections.run": {
+      "type": "Collections.fn -> BinNums.Z -> BinNums.Z",
+      "binders": {}
+    },
+    "Clef.RFC0004.Collections.square": {
+      "type": "Collections.fn",
+      "binders": {}
+    },
+    "Clef.RFC0004.Collections.square_needs_nothing": {
+      "type": "forall xs : list BinNums.Z,\nCollections.map_unchecked Collections.square xs =\nSome (ListDef.map (fun x : BinNums.Z => BinInt.Z.mul x x) xs)",
+      "binders": {
+        "xs": "list BinNums.Z"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Discharge.Proved": {
+      "type": "Discharge.verdict",
+      "binders": {}
+    },
+    "Clef.RFC0004.Discharge.Refuted": {
+      "type": "Discharge.verdict",
+      "binders": {}
+    },
+    "Clef.RFC0004.Discharge.Unknown": {
+      "type": "Discharge.verdict",
+      "binders": {}
+    },
+    "Clef.RFC0004.Discharge.below_five": {
+      "type": "Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Discharge.cascade": {
+      "type": "Type",
+      "binders": {}
+    },
+    "Clef.RFC0004.Discharge.cascade_sound": {
+      "type": "forall C : Discharge.cascade,\n(forall p : Discharge.stage * nat,\n List.In p C -> Discharge.sound_stage (fst p)) ->\nDischarge.sound_stage (Discharge.decide C)",
+      "binders": {
+        "C": "Discharge.cascade"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Discharge.cheap_stage_first_pays": {
+      "type": "forall (A B : Discharge.stage) (ca cb : nat)\n  (W : list (list Language.bexp * Language.bexp)),\n(forall o : list Language.bexp * Language.bexp,\n List.In o W ->\n Discharge.resolves A o = true -> Discharge.resolves B o = true) ->\n(forall o : list Language.bexp * Language.bexp,\n List.In o W ->\n fst (Discharge.run ((A, ca) :: (B, cb) :: nil)%list (fst o) (snd o)) =\n Discharge.Unknown <->\n fst (Discharge.run ((B, cb) :: nil)%list (fst o) (snd o)) =\n Discharge.Unknown) /\\\nDischarge.total_cost ((A, ca) :: (B, cb) :: nil)%list W =\nca * length W + cb * Discharge.undecided A W /\\\nDischarge.total_cost ((B, cb) :: nil)%list W = cb * length W /\\\n(Discharge.total_cost ((A, ca) :: (B, cb) :: nil)%list W <=\n Discharge.total_cost ((B, cb) :: nil)%list W <->\n ca * length W <= cb * Discharge.decided A W)",
+      "binders": {
+        "A": "Discharge.stage",
+        "B": "Discharge.stage",
+        "W": "list (list Language.bexp * Language.bexp)",
+        "ca": "nat",
+        "cb": "nat"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Discharge.closed_obligations_never_reach_a_solver": {
+      "type": "forall (C : Discharge.cascade) (k : nat) (G : list Language.bexp)\n  (b : Language.bexp),\nLanguage.closed b = true ->\nfst (Discharge.run ((Discharge.const_stage, k) :: C)%list G b) <>\nDischarge.Unknown /\\\nsnd (Discharge.run ((Discharge.const_stage, k) :: C)%list G b) = k",
+      "binders": {
+        "C": "Discharge.cascade",
+        "G": "list Language.bexp",
+        "b": "Language.bexp",
+        "k": "nat"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Discharge.const_stage": {
+      "type": "Discharge.stage",
+      "binders": {}
+    },
+    "Clef.RFC0004.Discharge.const_stage_sound": {
+      "type": "Discharge.sound_stage Discharge.const_stage",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Discharge.constant_call_sites_are_decided": {
+      "type": "forall (C : Discharge.cascade) (k : nat) (G : list Language.bexp),\nDischarge.run ((Discharge.const_stage, k) :: C)%list G\n  (Language.bsubst 0\n     (Language.ANum (BinNums.Zpos (BinNums.xI BinNums.xH)))\n     Discharge.below_five) =\n(Discharge.Proved, k) /\\\nDischarge.run ((Discharge.const_stage, k) :: C)%list G\n  (Language.bsubst 0\n     (Language.ANum\n        (BinNums.Zpos (BinNums.xI (BinNums.xI BinNums.xH))))\n     Discharge.below_five) =\n(Discharge.Refuted, k)",
+      "binders": {
+        "C": "Discharge.cascade",
+        "G": "list Language.bexp",
+        "k": "nat"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Discharge.decide": {
+      "type": "Discharge.cascade -> Discharge.stage",
+      "binders": {}
+    },
+    "Clef.RFC0004.Discharge.decided": {
+      "type": "Discharge.stage -> list (list Language.bexp * Language.bexp) -> nat",
+      "binders": {}
+    },
+    "Clef.RFC0004.Discharge.decided_undecided": {
+      "type": "forall (s : Discharge.stage)\n  (W : list (list Language.bexp * Language.bexp)),\nlength W = Discharge.decided s W + Discharge.undecided s W",
+      "binders": {
+        "W": "list (list Language.bexp * Language.bexp)",
+        "s": "Discharge.stage"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Discharge.fact_stage": {
+      "type": "Discharge.stage",
+      "binders": {}
+    },
+    "Clef.RFC0004.Discharge.fact_stage_sound": {
+      "type": "Discharge.sound_stage Discharge.fact_stage",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Discharge.refuted_requirement_goes_wrong": {
+      "type": "forall (P : Language.program) (s : Discharge.stage)\n  (G : list Language.bexp) (st : Language.state) \n  (x : Language.var) (r : Language.bexp) (a : Language.aexp),\nDischarge.sound_stage s ->\ns G r = Discharge.Refuted ->\nLanguage.holds st G ->\nLanguage.exec P (Language.SPrim x r a) st Language.Wrong 0",
+      "binders": {
+        "G": "list Language.bexp",
+        "P": "Language.program",
+        "a": "Language.aexp",
+        "r": "Language.bexp",
+        "s": "Discharge.stage",
+        "st": "Language.state",
+        "x": "Language.var"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Discharge.resolves": {
+      "type": "Discharge.stage -> list Language.bexp * Language.bexp -> bool",
+      "binders": {}
+    },
+    "Clef.RFC0004.Discharge.run": {
+      "type": "Discharge.cascade ->\nlist Language.bexp -> Language.bexp -> Discharge.verdict * nat",
+      "binders": {}
+    },
+    "Clef.RFC0004.Discharge.run_unknown_iff": {
+      "type": "forall (C : Discharge.cascade) (G : list Language.bexp)\n  (b : Language.bexp),\nfst (Discharge.run C G b) = Discharge.Unknown <->\n(forall p : Discharge.stage * nat,\n List.In p C -> fst p G b = Discharge.Unknown)",
+      "binders": {
+        "C": "Discharge.cascade",
+        "G": "list Language.bexp",
+        "b": "Language.bexp"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Discharge.sound_stage": {
+      "type": "Discharge.stage -> Prop",
+      "binders": {}
+    },
+    "Clef.RFC0004.Discharge.sound_stages_agree": {
+      "type": "forall (s1 s2 : Discharge.stage) (G : list Language.bexp)\n  (b : Language.bexp) (st : Language.state),\nDischarge.sound_stage s1 ->\nDischarge.sound_stage s2 ->\nLanguage.holds st G ->\ns1 G b <> Discharge.Unknown ->\ns2 G b <> Discharge.Unknown -> s1 G b = s2 G b",
+      "binders": {
+        "G": "list Language.bexp",
+        "b": "Language.bexp",
+        "s1": "Discharge.stage",
+        "s2": "Discharge.stage",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Discharge.stage": {
+      "type": "Type",
+      "binders": {}
+    },
+    "Clef.RFC0004.Discharge.stage_order_changes_cost": {
+      "type": "exists\n  (C C' : list (Discharge.stage * nat)) (G : list Language.bexp) \n(b : Language.bexp),\n  Permutation.Permutation C C' /\\\n  fst (Discharge.run C G b) = fst (Discharge.run C' G b) /\\\n  snd (Discharge.run C G b) <> snd (Discharge.run C' G b)",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Discharge.stage_order_changes_cost_not_strength": {
+      "type": "forall (C C' : Discharge.cascade) (G : list Language.bexp)\n  (b : Language.bexp),\nPermutation.Permutation C C' ->\n(fst (Discharge.run C G b) = Discharge.Unknown <->\n fst (Discharge.run C' G b) = Discharge.Unknown) /\\\n((forall p : Discharge.stage * nat,\n  List.In p C -> Discharge.sound_stage (fst p)) ->\n (exists st : Language.state, Language.holds st G) ->\n fst (Discharge.run C G b) <> Discharge.Unknown ->\n fst (Discharge.run C G b) = fst (Discharge.run C' G b))",
+      "binders": {
+        "C": "Discharge.cascade",
+        "C'": "Discharge.cascade",
+        "G": "list Language.bexp",
+        "b": "Language.bexp"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Discharge.total_cost": {
+      "type": "Discharge.cascade -> list (list Language.bexp * Language.bexp) -> nat",
+      "binders": {}
+    },
+    "Clef.RFC0004.Discharge.total_cost_one": {
+      "type": "forall (B : Discharge.stage) (cb : nat)\n  (W : list (list Language.bexp * Language.bexp)),\nDischarge.total_cost ((B, cb) :: nil)%list W = cb * length W",
+      "binders": {
+        "B": "Discharge.stage",
+        "W": "list (list Language.bexp * Language.bexp)",
+        "cb": "nat"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Discharge.total_cost_two": {
+      "type": "forall (A B : Discharge.stage) (ca cb : nat)\n  (W : list (list Language.bexp * Language.bexp)),\nDischarge.total_cost ((A, ca) :: (B, cb) :: nil)%list W =\nca * length W + cb * Discharge.undecided A W",
+      "binders": {
+        "A": "Discharge.stage",
+        "B": "Discharge.stage",
+        "W": "list (list Language.bexp * Language.bexp)",
+        "ca": "nat",
+        "cb": "nat"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Discharge.undecided": {
+      "type": "Discharge.stage -> list (list Language.bexp * Language.bexp) -> nat",
+      "binders": {}
+    },
+    "Clef.RFC0004.Discharge.unknown_is_not_refuted_falsified": {
+      "type": "~\n(forall (C : Discharge.cascade) (G : list Language.bexp)\n   (b : Language.bexp),\n (forall p : Discharge.stage * nat,\n  List.In p C -> Discharge.sound_stage (fst p)) ->\n fst (Discharge.run C G b) = Discharge.Unknown ->\n forall st : Language.state,\n Language.holds st G -> Language.beval st b = false)",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Discharge.verdict": {
+      "type": "Set",
+      "binders": {}
+    },
+    "Clef.RFC0004.Discharge.verdict_ind": {
+      "type": "forall P : Discharge.verdict -> Prop,\nP Discharge.Proved ->\nP Discharge.Refuted ->\nP Discharge.Unknown -> forall v : Discharge.verdict, P v",
+      "binders": {
+        "P": "Discharge.verdict -> Prop"
+      }
+    },
+    "Clef.RFC0004.Discharge.verdict_rec": {
+      "type": "forall P : Discharge.verdict -> Set,\nP Discharge.Proved ->\nP Discharge.Refuted ->\nP Discharge.Unknown -> forall v : Discharge.verdict, P v",
+      "binders": {
+        "P": "Discharge.verdict -> Set"
+      }
+    },
+    "Clef.RFC0004.Discharge.verdict_rect": {
+      "type": "forall P : Discharge.verdict -> Type,\nP Discharge.Proved ->\nP Discharge.Refuted ->\nP Discharge.Unknown -> forall v : Discharge.verdict, P v",
+      "binders": {
+        "P": "Discharge.verdict -> Type"
+      }
+    },
+    "Clef.RFC0004.Discharge.verdict_sind": {
+      "type": "forall P : Discharge.verdict -> SProp,\nP Discharge.Proved ->\nP Discharge.Refuted ->\nP Discharge.Unknown -> forall v : Discharge.verdict, P v",
+      "binders": {
+        "P": "Discharge.verdict -> SProp"
+      }
+    },
+    "Clef.RFC0004.Elaboration.Check": {
+      "type": "Elaboration.policy",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.Inversion.G": {
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.Inversion.G'": {
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.Inversion.P": {
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.Inversion.c": {
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.Inversion.pol": {
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.Inversion.pv": {
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.Reject": {
+      "type": "Elaboration.policy",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.assign_count": {
+      "type": "forall (P : Language.program) (x : Language.var) \n  (a : Language.aexp) (st : Language.state) \n  (o : Language.outcome) (n : nat),\nLanguage.exec P (Language.SAssign x a) st o n ->\nn = 0 /\\ (exists st' : Language.state, o = Language.Done st')",
+      "binders": {
+        "P": "Language.program",
+        "a": "Language.aexp",
+        "n": "nat",
+        "o": "Language.outcome",
+        "st": "Language.state",
+        "x": "Language.var"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.assigned_target_call": {
+      "type": "forall (P : Language.program) (B : nat -> Language.stmt) (f : nat),\nLanguage.assigned (Elaboration.target P B) (Language.SCall f) =\nLanguage.modifies (P f)",
+      "binders": {
+        "B": "nat -> Language.stmt",
+        "P": "Language.program",
+        "f": "nat"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.call_target": {
+      "type": "forall (P : Language.program) (B : nat -> Language.stmt) \n  (f : nat) (st : Language.state) (o : Language.outcome) \n  (n : nat),\nLanguage.exec (Elaboration.target P B) (Language.SCall f) st o n ->\nLanguage.exec (Elaboration.target P B) (B f) st o n",
+      "binders": {
+        "B": "nat -> Language.stmt",
+        "P": "Language.program",
+        "f": "nat",
+        "n": "nat",
+        "o": "Language.outcome",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.call_with": {
+      "type": "BinNums.Z -> Language.stmt",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.check_agrees_with_reject": {
+      "type": "forall (pv : Elaboration.prover) (P : Language.program)\n  (c : Language.stmt) (G : list Language.bexp) \n  (c' : Language.stmt) (G' : list Language.bexp),\nElaboration.elab pv Elaboration.Reject P G c = Some (c', G') ->\nElaboration.elab pv Elaboration.Check P G c = Some (c', G')",
+      "binders": {
+        "G": "list Language.bexp",
+        "G'": "list Language.bexp",
+        "P": "Language.program",
+        "c": "Language.stmt",
+        "c'": "Language.stmt",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.check_policy_cost_bound": {
+      "type": "forall (pv : Elaboration.prover) (P : Language.program)\n  (c : Language.stmt) (G : list Language.bexp),\nElaboration.static_only c = false ->\nexists (c' : Language.stmt) (G' : list Language.bexp),\n  Elaboration.elab pv Elaboration.Check P G c = Some (c', G') /\\\n  Language.checks c' <= Language.checks c + Elaboration.sites c",
+      "binders": {
+        "G": "list Language.bexp",
+        "P": "Language.program",
+        "c": "Language.stmt",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.checked_read_count": {
+      "type": "forall (P : Language.program) (st : Language.state)\n  (o : Language.outcome) (n : nat),\nLanguage.exec P\n  (Language.SSeq (Language.SAssert Elaboration.in_bounds)\n     Elaboration.read)\n  st o n ->\nn = 1",
+      "binders": {
+        "P": "Language.program",
+        "n": "nat",
+        "o": "Language.outcome",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.const_of": {
+      "type": "Language.bexp -> option (Language.var * BinNums.Z)",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.const_of_sound": {
+      "type": "forall (g : Language.bexp) (x : Language.var) \n  (n : BinNums.Z) (st : Language.state),\nElaboration.const_of g = Some (x, n) ->\nLanguage.beval st g = true -> st x = n",
+      "binders": {
+        "g": "Language.bexp",
+        "n": "BinNums.Z",
+        "st": "Language.state",
+        "x": "Language.var"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.consts": {
+      "type": "list Language.bexp -> list (Language.var * BinNums.Z)",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.consts_hold": {
+      "type": "forall (st : Language.state) (G : list Language.bexp),\nLanguage.holds st G ->\nforall (x : Language.var) (n : BinNums.Z),\nList.In (x, n) (Elaboration.consts G) -> st x = n",
+      "binders": {
+        "G": "list Language.bexp",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.declared_requirement_costs_nothing_at_a_constant_call": {
+      "type": "Elaboration.elab Elaboration.fold_prover Elaboration.Check\n  Elaboration.with_require nil\n  (Elaboration.call_with (BinNums.Zpos (BinNums.xI BinNums.xH))) =\nSome\n  (Elaboration.call_with (BinNums.Zpos (BinNums.xI BinNums.xH)),\n   (Language.BTrue\n    :: Language.BEq (Language.AVar Elaboration.idx)\n         (Language.ANum (BinNums.Zpos (BinNums.xI BinNums.xH)))\n       :: nil)%list) /\\\n(forall (st : Language.state) (o : Language.outcome) (n : nat),\n Language.exec\n   (Elaboration.target Elaboration.with_require\n      (fun _ : nat => Elaboration.read))\n   (Elaboration.call_with (BinNums.Zpos (BinNums.xI BinNums.xH))) st o\n   n ->\n n = 0 /\\ o <> Language.Wrong)",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.elab": {
+      "type": "Elaboration.prover ->\nElaboration.policy ->\nLanguage.program ->\nlist Language.bexp ->\nLanguage.stmt -> option (Language.stmt * list Language.bexp)",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.elab_assigned": {
+      "type": "forall (pv : Elaboration.prover) (pol : Elaboration.policy)\n  (P : Language.program) (B : nat -> Language.stmt)\n  (c : Language.stmt) (G : list Language.bexp) \n  (c' : Language.stmt) (G' : list Language.bexp),\nElaboration.elab pv pol P G c = Some (c', G') ->\nLanguage.assigned (Elaboration.target P B) c' = Language.assigned P c",
+      "binders": {
+        "B": "nat -> Language.stmt",
+        "G": "list Language.bexp",
+        "G'": "list Language.bexp",
+        "P": "Language.program",
+        "c": "Language.stmt",
+        "c'": "Language.stmt",
+        "pol": "Elaboration.policy",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.elab_fun": {
+      "type": "Elaboration.prover ->\nElaboration.policy -> Language.program -> nat -> option Language.stmt",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.elab_monotone": {
+      "type": "forall (pv1 pv2 : Elaboration.prover) (pol : Elaboration.policy)\n  (P : Language.program),\nElaboration.stronger pv2 pv1 ->\nforall (c : Language.stmt) (G : list Language.bexp)\n  (c1 : Language.stmt) (G' : list Language.bexp),\nElaboration.elab pv1 pol P G c = Some (c1, G') ->\nexists c2 : Language.stmt,\n  Elaboration.elab pv2 pol P G c = Some (c2, G') /\\\n  Language.checks c2 <= Language.checks c1",
+      "binders": {
+        "P": "Language.program",
+        "pol": "Elaboration.policy",
+        "pv1": "Elaboration.prover",
+        "pv2": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.elab_while_reentry": {
+      "type": "forall (pv : Elaboration.prover) (pol : Elaboration.policy)\n  (P : Language.program) (G G' : list Language.bexp)\n  (b inv : Language.bexp) (c0 c0' : Language.stmt),\nElaboration.elab pv pol P G (Language.SWhile b inv c0) =\nSome (Language.SWhile b inv c0', G') ->\nElaboration.elab pv pol P (inv :: Elaboration.loop_frame P inv c0 G)\n  (Language.SWhile b inv c0) =\nSome (Language.SWhile b inv c0', G')",
+      "binders": {
+        "G": "list Language.bexp",
+        "G'": "list Language.bexp",
+        "P": "Language.program",
+        "b": "Language.bexp",
+        "c0": "Language.stmt",
+        "c0'": "Language.stmt",
+        "inv": "Language.bexp",
+        "pol": "Elaboration.policy",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.elaborated_program_never_goes_wrong": {
+      "type": "forall (pv : Elaboration.prover) (pol : Elaboration.policy)\n  (P : Language.program) (B : nat -> Language.stmt),\nElaboration.sound pv ->\nElaboration.verified pv pol P B ->\nforall (c c' : Language.stmt) (G G' : list Language.bexp),\nElaboration.elab pv pol P G c = Some (c', G') ->\nforall (st : Language.state) (o : Language.outcome) (n : nat),\nLanguage.holds st G ->\nLanguage.exec (Elaboration.target P B) c' st o n ->\no <> Language.Wrong /\\\n(forall st' : Language.state,\n o = Language.Done st' -> Language.holds st' G')",
+      "binders": {
+        "B": "nat -> Language.stmt",
+        "P": "Language.program",
+        "pol": "Elaboration.policy",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.elaboration_only_turns_wrong_into_trap": {
+      "type": "forall (pv : Elaboration.prover) (pol : Elaboration.policy)\n  (P : Language.program) (B : nat -> Language.stmt),\nElaboration.sound pv ->\nElaboration.verified pv pol P B ->\nforall (c c' : Language.stmt) (G G' : list Language.bexp),\nElaboration.elab pv pol P G c = Some (c', G') ->\nforall (st : Language.state) (o : Language.outcome) (n : nat),\nLanguage.holds st G ->\nLanguage.exec P c st o n ->\nexists n' : nat,\n  Language.exec (Elaboration.target P B) c' st \n    (Elaboration.trapped o) n'",
+      "binders": {
+        "B": "nat -> Language.stmt",
+        "P": "Language.program",
+        "pol": "Elaboration.policy",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.eq_fact": {
+      "type": "Language.var -> Language.aexp -> list Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.fewer_checks_run": {
+      "type": "forall (pv1 pv2 : Elaboration.prover) (pol : Elaboration.policy)\n  (P : Language.program) (B1 B2 : nat -> Language.stmt),\nElaboration.sound pv1 ->\nElaboration.sound pv2 ->\nElaboration.stronger pv2 pv1 ->\nElaboration.verified pv1 pol P B1 ->\nElaboration.verified pv2 pol P B2 ->\nforall (c1 : Language.stmt) (st : Language.state)\n  (o : Language.outcome) (n1 : nat),\nLanguage.exec (Elaboration.target P B1) c1 st o n1 ->\n(forall f : nat,\n c1 = Language.SCall f ->\n Language.beval st (Language.pre (P f)) = true ->\n exists n2 : nat,\n   n2 <= n1 /\\\n   Language.exec (Elaboration.target P B2) (Language.SCall f) st o n2) /\\\n(forall (c : Language.stmt) (G : list Language.bexp)\n   (c2 : Language.stmt) (G' : list Language.bexp),\n Elaboration.elab pv1 pol P G c = Some (c1, G') ->\n Elaboration.elab pv2 pol P G c = Some (c2, G') ->\n Language.holds st G ->\n exists n2 : nat,\n   n2 <= n1 /\\ Language.exec (Elaboration.target P B2) c2 st o n2)",
+      "binders": {
+        "B1": "nat -> Language.stmt",
+        "B2": "nat -> Language.stmt",
+        "P": "Language.program",
+        "pol": "Elaboration.policy",
+        "pv1": "Elaboration.prover",
+        "pv2": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.filter_twice": {
+      "type": "forall (A : Type) (p q : A -> bool) (l : list A),\nList.filter q (List.filter p (List.filter q (List.filter p l))) =\nList.filter q (List.filter p l)",
+      "binders": {
+        "A": "Type",
+        "l": "list A",
+        "p": "A -> bool",
+        "q": "A -> bool"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.fold_prover": {
+      "type": "Elaboration.prover",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.fold_prover_sound": {
+      "type": "Elaboration.sound Elaboration.fold_prover",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.forget": {
+      "type": "Language.bexp -> list Language.bexp -> list Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.forget_incl": {
+      "type": "forall (b : Language.bexp) (G : list Language.bexp),\nList.incl (Elaboration.forget b G) G",
+      "binders": {
+        "G": "list Language.bexp",
+        "b": "Language.bexp"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.framed_program": {
+      "type": "Language.program",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.getAt": {
+      "type": "Language.fdecl",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.getAtChecked": {
+      "type": "Language.fdecl",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.guard": {
+      "type": "Elaboration.prover ->\nElaboration.policy ->\nlist Language.bexp ->\nLanguage.bexp -> Language.stmt -> option Language.stmt",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.guard_settles_the_requirement": {
+      "type": "Elaboration.elab Elaboration.fold_prover Elaboration.Check\n  Elaboration.with_require nil\n  (Language.SIf Elaboration.in_bounds (Language.SCall 0)\n     Language.SSkip) =\nSome\n  (Language.SIf Elaboration.in_bounds (Language.SCall 0)\n     Language.SSkip,\n   nil) /\\\nLanguage.checks\n  (Language.SIf Elaboration.in_bounds (Language.SCall 0)\n     Language.SSkip) =\n0",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.holds_after_body": {
+      "type": "forall (pv : Elaboration.prover) (pol : Elaboration.policy)\n  (P : Language.program) (B : nat -> Language.stmt)\n  (inv : Language.bexp) (c0 c0' : Language.stmt)\n  (G G0 G1 : list Language.bexp) (st st' : Language.state) \n  (n : nat),\nLanguage.framed (Elaboration.target P B) ->\nElaboration.elab pv pol P G0 c0 = Some (c0', G1) ->\nLanguage.exec (Elaboration.target P B) c0' st (Language.Done st') n ->\nLanguage.holds st (Elaboration.loop_frame P inv c0 G) ->\nLanguage.holds st' (Elaboration.loop_frame P inv c0 G)",
+      "binders": {
+        "B": "nat -> Language.stmt",
+        "G": "list Language.bexp",
+        "G0": "list Language.bexp",
+        "G1": "list Language.bexp",
+        "P": "Language.program",
+        "c0": "Language.stmt",
+        "c0'": "Language.stmt",
+        "inv": "Language.bexp",
+        "n": "nat",
+        "pol": "Elaboration.policy",
+        "pv": "Elaboration.prover",
+        "st": "Language.state",
+        "st'": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.holds_after_call": {
+      "type": "forall (P : Language.program) (B : nat -> Language.stmt) \n  (f : nat) (st st' : Language.state) (n : nat)\n  (G : list Language.bexp),\nLanguage.framed (Elaboration.target P B) ->\nLanguage.exec (Elaboration.target P B) (Language.SCall f) st\n  (Language.Done st') n ->\nLanguage.holds st G ->\nLanguage.holds st' (Elaboration.kill_all (Language.modifies (P f)) G)",
+      "binders": {
+        "B": "nat -> Language.stmt",
+        "G": "list Language.bexp",
+        "P": "Language.program",
+        "f": "nat",
+        "n": "nat",
+        "st": "Language.state",
+        "st'": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.holds_eq_fact": {
+      "type": "forall (st : Language.state) (x : Language.var) (a : Language.aexp),\nLanguage.holds (Language.update st x (Language.aeval st a))\n  (Elaboration.eq_fact x a)",
+      "binders": {
+        "a": "Language.aexp",
+        "st": "Language.state",
+        "x": "Language.var"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.holds_incl": {
+      "type": "forall (st : Language.state) (G G' : list Language.bexp),\nList.incl G' G -> Language.holds st G -> Language.holds st G'",
+      "binders": {
+        "G": "list Language.bexp",
+        "G'": "list Language.bexp",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.holds_kill": {
+      "type": "forall (st : Language.state) (x : Language.var) \n  (v : BinNums.Z) (G : list Language.bexp),\nLanguage.holds st G ->\nLanguage.holds (Language.update st x v) (Elaboration.kill x G)",
+      "binders": {
+        "G": "list Language.bexp",
+        "st": "Language.state",
+        "v": "BinNums.Z",
+        "x": "Language.var"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.idx": {
+      "type": "Language.var",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.in_bounds": {
+      "type": "Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.in_known": {
+      "type": "forall (G : list Language.bexp) (b : Language.bexp),\nList.In b G -> Elaboration.known G b = true",
+      "binders": {
+        "G": "list Language.bexp",
+        "b": "Language.bexp"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.inv_assert": {
+      "type": "forall (pv : Elaboration.prover) (pol : Elaboration.policy)\n  (P : Language.program) (G : list Language.bexp) \n  (c : Language.stmt) (G' : list Language.bexp) \n  (b : Language.bexp),\nElaboration.elab pv pol P G c = Some (Language.SAssert b, G') ->\nc = Language.SAssert b /\\\nElaboration.proves pv G b = false /\\ G' = (b :: G)%list",
+      "binders": {
+        "G": "list Language.bexp",
+        "G'": "list Language.bexp",
+        "P": "Language.program",
+        "b": "Language.bexp",
+        "c": "Language.stmt",
+        "pol": "Elaboration.policy",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.inv_assign": {
+      "type": "forall (pv : Elaboration.prover) (pol : Elaboration.policy)\n  (P : Language.program) (G : list Language.bexp) \n  (c : Language.stmt) (G' : list Language.bexp) \n  (x : Language.var) (a : Language.aexp),\nElaboration.elab pv pol P G c = Some (Language.SAssign x a, G') ->\nc = Language.SAssign x a /\\\nG' = (Elaboration.eq_fact x a ++ Elaboration.kill x G)%list",
+      "binders": {
+        "G": "list Language.bexp",
+        "G'": "list Language.bexp",
+        "P": "Language.program",
+        "a": "Language.aexp",
+        "c": "Language.stmt",
+        "pol": "Elaboration.policy",
+        "pv": "Elaboration.prover",
+        "x": "Language.var"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.inv_call": {
+      "type": "forall (pv : Elaboration.prover) (pol : Elaboration.policy)\n  (P : Language.program) (G : list Language.bexp) \n  (c : Language.stmt) (G' : list Language.bexp) \n  (f : nat),\nElaboration.elab pv pol P G c = Some (Language.SCall f, G') ->\nc = Language.SCall f /\\\nElaboration.proves pv G (Language.pre (P f)) = true /\\\nG' =\n(Language.post (P f)\n :: Elaboration.kill_all (Language.modifies (P f)) G)%list",
+      "binders": {
+        "G": "list Language.bexp",
+        "G'": "list Language.bexp",
+        "P": "Language.program",
+        "c": "Language.stmt",
+        "f": "nat",
+        "pol": "Elaboration.policy",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.inv_if": {
+      "type": "forall (pv : Elaboration.prover) (pol : Elaboration.policy)\n  (P : Language.program) (G : list Language.bexp) \n  (c : Language.stmt) (G' : list Language.bexp) \n  (b : Language.bexp) (c1' c2' : Language.stmt),\nElaboration.elab pv pol P G c = Some (Language.SIf b c1' c2', G') ->\nexists (c1 c2 : Language.stmt) (G1 G2 : list Language.bexp),\n  c = Language.SIf b c1 c2 /\\\n  Elaboration.elab pv pol P (b :: G) c1 = Some (c1', G1) /\\\n  Elaboration.elab pv pol P (Language.BNot b :: G) c2 = Some (c2', G2) /\\\n  G' = Elaboration.join G1 G2",
+      "binders": {
+        "G": "list Language.bexp",
+        "G'": "list Language.bexp",
+        "P": "Language.program",
+        "b": "Language.bexp",
+        "c": "Language.stmt",
+        "c1'": "Language.stmt",
+        "c2'": "Language.stmt",
+        "pol": "Elaboration.policy",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.inv_prim": {
+      "type": "forall (pv : Elaboration.prover) (pol : Elaboration.policy)\n  (P : Language.program) (G : list Language.bexp) \n  (c : Language.stmt) (G' : list Language.bexp) \n  (x : Language.var) (r : Language.bexp) (a : Language.aexp),\nElaboration.elab pv pol P G c = Some (Language.SPrim x r a, G') ->\nc = Language.SPrim x r a /\\\nElaboration.proves pv G r = true /\\\nG' = (Elaboration.eq_fact x a ++ Elaboration.kill x (r :: G))%list",
+      "binders": {
+        "G": "list Language.bexp",
+        "G'": "list Language.bexp",
+        "P": "Language.program",
+        "a": "Language.aexp",
+        "c": "Language.stmt",
+        "pol": "Elaboration.policy",
+        "pv": "Elaboration.prover",
+        "r": "Language.bexp",
+        "x": "Language.var"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.inv_prove": {
+      "type": "forall (pv : Elaboration.prover) (pol : Elaboration.policy)\n  (P : Language.program) (G : list Language.bexp) \n  (c : Language.stmt) (G' : list Language.bexp) \n  (b : Language.bexp),\nElaboration.elab pv pol P G c = Some (Language.SProve b, G') -> False",
+      "binders": {
+        "G": "list Language.bexp",
+        "G'": "list Language.bexp",
+        "P": "Language.program",
+        "b": "Language.bexp",
+        "c": "Language.stmt",
+        "pol": "Elaboration.policy",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.inv_seq": {
+      "type": "forall (pv : Elaboration.prover) (pol : Elaboration.policy)\n  (P : Language.program) (G : list Language.bexp) \n  (c : Language.stmt) (G' : list Language.bexp)\n  (c1' c2' : Language.stmt),\nElaboration.elab pv pol P G c = Some (Language.SSeq c1' c2', G') ->\n(exists (c1 c2 : Language.stmt) (G1 : list Language.bexp),\n   c = Language.SSeq c1 c2 /\\\n   Elaboration.elab pv pol P G c1 = Some (c1', G1) /\\\n   Elaboration.elab pv pol P G1 c2 = Some (c2', G')) \\/\n(exists (x : Language.var) (r : Language.bexp) \n (a : Language.aexp),\n   c = Language.SPrim x r a /\\\n   pol = Elaboration.Check /\\\n   Elaboration.proves pv G r = false /\\\n   c1' = Language.SAssert r /\\\n   c2' = Language.SPrim x r a /\\\n   G' = (Elaboration.eq_fact x a ++ Elaboration.kill x (r :: G))%list) \\/\n(exists f : nat,\n   c = Language.SCall f /\\\n   pol = Elaboration.Check /\\\n   Elaboration.proves pv G (Language.pre (P f)) = false /\\\n   c1' = Language.SAssert (Language.pre (P f)) /\\\n   c2' = Language.SCall f /\\\n   G' =\n   (Language.post (P f)\n    :: Elaboration.kill_all (Language.modifies (P f)) G)%list)",
+      "binders": {
+        "G": "list Language.bexp",
+        "G'": "list Language.bexp",
+        "P": "Language.program",
+        "c": "Language.stmt",
+        "c1'": "Language.stmt",
+        "c2'": "Language.stmt",
+        "pol": "Elaboration.policy",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.inv_skip": {
+      "type": "forall (pv : Elaboration.prover) (pol : Elaboration.policy)\n  (P : Language.program) (G : list Language.bexp) \n  (c : Language.stmt) (G' : list Language.bexp),\nElaboration.elab pv pol P G c = Some (Language.SSkip, G') ->\nc = Language.SSkip /\\ G' = G \\/\n(exists b : Language.bexp,\n   (c = Language.SProve b \\/ c = Language.SAssert b) /\\\n   Elaboration.proves pv G b = true /\\ G' = (b :: G)%list)",
+      "binders": {
+        "G": "list Language.bexp",
+        "G'": "list Language.bexp",
+        "P": "Language.program",
+        "c": "Language.stmt",
+        "pol": "Elaboration.policy",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.inv_while": {
+      "type": "forall (pv : Elaboration.prover) (pol : Elaboration.policy)\n  (P : Language.program) (G : list Language.bexp) \n  (c : Language.stmt) (G' : list Language.bexp)\n  (b inv : Language.bexp) (c0' : Language.stmt),\nElaboration.elab pv pol P G c = Some (Language.SWhile b inv c0', G') ->\nexists (c0 : Language.stmt) (G1 : list Language.bexp),\n  c = Language.SWhile b inv c0 /\\\n  Elaboration.proves pv G inv = true /\\\n  Elaboration.elab pv pol P\n    (b :: inv :: Elaboration.loop_frame P inv c0 G) c0 =\n  Some (c0', G1) /\\\n  Elaboration.proves pv G1 inv = true /\\\n  G' =\n  (Language.BNot b :: inv :: Elaboration.loop_frame P inv c0 G)%list",
+      "binders": {
+        "G": "list Language.bexp",
+        "G'": "list Language.bexp",
+        "P": "Language.program",
+        "b": "Language.bexp",
+        "c": "Language.stmt",
+        "c0'": "Language.stmt",
+        "inv": "Language.bexp",
+        "pol": "Elaboration.policy",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.join": {
+      "type": "list Language.bexp -> list Language.bexp -> list Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.join_left": {
+      "type": "forall G1 G2 : list Language.bexp,\nList.incl (Elaboration.join G1 G2) G1",
+      "binders": {
+        "G1": "list Language.bexp",
+        "G2": "list Language.bexp"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.join_right": {
+      "type": "forall G1 G2 : list Language.bexp,\nList.incl (Elaboration.join G1 G2) G2",
+      "binders": {
+        "G1": "list Language.bexp",
+        "G2": "list Language.bexp"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.kill": {
+      "type": "Language.var -> list Language.bexp -> list Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.kill_all": {
+      "type": "list Language.var -> list Language.bexp -> list Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.kill_all_incl": {
+      "type": "forall (xs : list Language.var) (G : list Language.bexp),\nList.incl (Elaboration.kill_all xs G) G",
+      "binders": {
+        "G": "list Language.bexp",
+        "xs": "list Language.var"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.kill_all_untouched": {
+      "type": "forall (xs : list Language.var) (G : list Language.bexp)\n  (g : Language.bexp),\nList.In g (Elaboration.kill_all xs G) ->\nforall y : Language.var, List.In y xs -> Language.mentions y g = false",
+      "binders": {
+        "G": "list Language.bexp",
+        "g": "Language.bexp",
+        "xs": "list Language.var"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.known": {
+      "type": "list Language.bexp -> Language.bexp -> bool",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.known_in": {
+      "type": "forall (G : list Language.bexp) (b : Language.bexp),\nElaboration.known G b = true -> List.In b G",
+      "binders": {
+        "G": "list Language.bexp",
+        "b": "Language.bexp"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.loop_frame": {
+      "type": "Language.program ->\nLanguage.bexp ->\nLanguage.stmt -> list Language.bexp -> list Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.loop_frame_incl": {
+      "type": "forall (P : Language.program) (inv : Language.bexp)\n  (c : Language.stmt) (G : list Language.bexp),\nList.incl (Elaboration.loop_frame P inv c G) G",
+      "binders": {
+        "G": "list Language.bexp",
+        "P": "Language.program",
+        "c": "Language.stmt",
+        "inv": "Language.bexp"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.loop_frame_stable": {
+      "type": "forall (P : Language.program) (inv : Language.bexp)\n  (c : Language.stmt) (G : list Language.bexp),\nElaboration.loop_frame P inv c\n  (inv :: Elaboration.loop_frame P inv c G) =\nElaboration.loop_frame P inv c G",
+      "binders": {
+        "G": "list Language.bexp",
+        "P": "Language.program",
+        "c": "Language.stmt",
+        "inv": "Language.bexp"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.modifies_clause_saves_a_check": {
+      "type": "option_map\n  (fun r : Language.stmt * list Language.bexp =>\n   Language.checks (fst r))\n  (Elaboration.elab Elaboration.fold_prover Elaboration.Check\n     Elaboration.framed_program nil\n     (Language.SSeq (Language.SAssert Elaboration.in_bounds)\n        (Language.SSeq (Language.SCall 1) (Language.SCall 0)))) =\nSome 1 /\\\noption_map\n  (fun r : Language.stmt * list Language.bexp =>\n   Language.checks (fst r))\n  (Elaboration.elab Elaboration.fold_prover Elaboration.Check\n     Elaboration.framed_program nil\n     (Language.SSeq (Language.SAssert Elaboration.in_bounds)\n        (Language.SSeq (Language.SCall 2) (Language.SCall 0)))) =\nSome 2",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.one_check_serves_later_uses": {
+      "type": "Elaboration.elab Elaboration.fold_prover Elaboration.Check\n  Elaboration.with_require nil\n  (Language.SSeq (Language.SAssert Elaboration.in_bounds)\n     (Language.SSeq (Language.SCall 0) (Language.SCall 0))) =\nSome\n  (Language.SSeq (Language.SAssert Elaboration.in_bounds)\n     (Language.SSeq (Language.SCall 0) (Language.SCall 0)),\n   (Language.BTrue :: Language.BTrue :: Elaboration.in_bounds :: nil)%list) /\\\n(forall (st : Language.state) (o : Language.outcome) (n : nat),\n Language.exec\n   (Elaboration.target Elaboration.with_validation\n      (fun _ : nat =>\n       Language.SSeq (Language.SAssert Elaboration.in_bounds)\n         Elaboration.read))\n   (Language.SSeq (Language.SCall 0) (Language.SCall 0)) st o n ->\n forall st' : Language.state, o = Language.Done st' -> n = 2)",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.out": {
+      "type": "Language.var",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.out_of_range_constant_is_refused": {
+      "type": "Elaboration.elab Elaboration.fold_prover Elaboration.Reject\n  Elaboration.with_require nil\n  (Elaboration.call_with\n     (BinNums.Zpos (BinNums.xI (BinNums.xI BinNums.xH)))) =\nNone /\\\nElaboration.elab Elaboration.fold_prover Elaboration.Check\n  Elaboration.with_require nil\n  (Elaboration.call_with\n     (BinNums.Zpos (BinNums.xI (BinNums.xI BinNums.xH)))) =\nSome\n  (Language.SSeq\n     (Language.SAssign Elaboration.idx\n        (Language.ANum\n           (BinNums.Zpos (BinNums.xI (BinNums.xI BinNums.xH)))))\n     (Language.SSeq (Language.SAssert Elaboration.in_bounds)\n        (Language.SCall 0)),\n   (Language.BTrue\n    :: Language.BEq (Language.AVar Elaboration.idx)\n         (Language.ANum\n            (BinNums.Zpos (BinNums.xI (BinNums.xI BinNums.xH))))\n       :: nil)%list)",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.policy": {
+      "type": "Set",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.policy_ind": {
+      "type": "forall P : Elaboration.policy -> Prop,\nP Elaboration.Reject ->\nP Elaboration.Check -> forall p : Elaboration.policy, P p",
+      "binders": {
+        "P": "Elaboration.policy -> Prop"
+      }
+    },
+    "Clef.RFC0004.Elaboration.policy_rec": {
+      "type": "forall P : Elaboration.policy -> Set,\nP Elaboration.Reject ->\nP Elaboration.Check -> forall p : Elaboration.policy, P p",
+      "binders": {
+        "P": "Elaboration.policy -> Set"
+      }
+    },
+    "Clef.RFC0004.Elaboration.policy_rect": {
+      "type": "forall P : Elaboration.policy -> Type,\nP Elaboration.Reject ->\nP Elaboration.Check -> forall p : Elaboration.policy, P p",
+      "binders": {
+        "P": "Elaboration.policy -> Type"
+      }
+    },
+    "Clef.RFC0004.Elaboration.policy_sind": {
+      "type": "forall P : Elaboration.policy -> SProp,\nP Elaboration.Reject ->\nP Elaboration.Check -> forall p : Elaboration.policy, P p",
+      "binders": {
+        "P": "Elaboration.policy -> SProp"
+      }
+    },
+    "Clef.RFC0004.Elaboration.prover": {
+      "type": "Type",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.proves": {
+      "type": "Elaboration.prover -> list Language.bexp -> Language.bexp -> bool",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.proves_known": {
+      "type": "forall (pv : Elaboration.prover) (G : list Language.bexp)\n  (b : Language.bexp),\nList.In b G -> Elaboration.proves pv G b = true",
+      "binders": {
+        "G": "list Language.bexp",
+        "b": "Language.bexp",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.proves_sound": {
+      "type": "forall (pv : Elaboration.prover) (G : list Language.bexp)\n  (b : Language.bexp) (st : Language.state),\nElaboration.sound pv ->\nElaboration.proves pv G b = true ->\nLanguage.holds st G -> Language.beval st b = true",
+      "binders": {
+        "G": "list Language.bexp",
+        "b": "Language.bexp",
+        "pv": "Elaboration.prover",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.proves_stronger": {
+      "type": "forall (pv1 pv2 : Elaboration.prover) (G : list Language.bexp)\n  (b : Language.bexp),\nElaboration.stronger pv2 pv1 ->\nElaboration.proves pv1 G b = true -> Elaboration.proves pv2 G b = true",
+      "binders": {
+        "G": "list Language.bexp",
+        "b": "Language.bexp",
+        "pv1": "Elaboration.prover",
+        "pv2": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.read": {
+      "type": "Language.stmt",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.refinement": {
+      "type": "forall (pv : Elaboration.prover) (pol : Elaboration.policy)\n  (P : Language.program) (B : nat -> Language.stmt),\nElaboration.sound pv ->\nElaboration.verified pv pol P B ->\nforall (c : Language.stmt) (st : Language.state)\n  (o : Language.outcome) (n : nat),\nLanguage.exec P c st o n ->\n(forall f : nat,\n c = Language.SCall f ->\n Language.beval st (Language.pre (P f)) = true ->\n exists n' : nat,\n   Language.exec (Elaboration.target P B) (Language.SCall f) st\n     (Elaboration.trapped o) n') /\\\n(forall (G : list Language.bexp) (c' : Language.stmt)\n   (G' : list Language.bexp),\n Elaboration.elab pv pol P G c = Some (c', G') ->\n Language.holds st G ->\n exists n' : nat,\n   Language.exec (Elaboration.target P B) c' st\n     (Elaboration.trapped o) n')",
+      "binders": {
+        "B": "nat -> Language.stmt",
+        "P": "Language.program",
+        "pol": "Elaboration.policy",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.reject_adds_no_checks": {
+      "type": "forall (pv : Elaboration.prover) (P : Language.program)\n  (c : Language.stmt) (G : list Language.bexp) \n  (c' : Language.stmt) (G' : list Language.bexp),\nElaboration.elab pv Elaboration.Reject P G c = Some (c', G') ->\nLanguage.checks c' <= Language.checks c",
+      "binders": {
+        "G": "list Language.bexp",
+        "G'": "list Language.bexp",
+        "P": "Language.program",
+        "c": "Language.stmt",
+        "c'": "Language.stmt",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.safety": {
+      "type": "forall (pv : Elaboration.prover) (pol : Elaboration.policy)\n  (P : Language.program) (B : nat -> Language.stmt),\nElaboration.sound pv ->\nElaboration.verified pv pol P B ->\nforall (c' : Language.stmt) (st : Language.state)\n  (o : Language.outcome) (n : nat),\nLanguage.exec (Elaboration.target P B) c' st o n ->\n(forall f : nat,\n c' = Language.SCall f ->\n Language.beval st (Language.pre (P f)) = true ->\n o <> Language.Wrong /\\\n (forall st' : Language.state,\n  o = Language.Done st' ->\n  Language.beval st' (Language.post (P f)) = true)) /\\\n(forall (c : Language.stmt) (G G' : list Language.bexp),\n Elaboration.elab pv pol P G c = Some (c', G') ->\n Language.holds st G ->\n o <> Language.Wrong /\\\n (forall st' : Language.state,\n  o = Language.Done st' -> Language.holds st' G'))",
+      "binders": {
+        "B": "nat -> Language.stmt",
+        "P": "Language.program",
+        "pol": "Elaboration.policy",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.seq_count": {
+      "type": "forall (P : Language.program) (c1 c2 : Language.stmt)\n  (st : Language.state) (o : Language.outcome) \n  (n k1 k2 : nat),\nLanguage.exec P (Language.SSeq c1 c2) st o n ->\n(forall (st0 : Language.state) (o0 : Language.outcome) (n0 : nat),\n Language.exec P c1 st0 o0 n0 ->\n n0 = k1 /\\ (exists st' : Language.state, o0 = Language.Done st')) ->\n(forall (st0 : Language.state) (o0 : Language.outcome) (n0 : nat),\n Language.exec P c2 st0 o0 n0 -> n0 = k2) ->\nn = k1 + k2",
+      "binders": {
+        "P": "Language.program",
+        "c1": "Language.stmt",
+        "c2": "Language.stmt",
+        "k1": "nat",
+        "k2": "nat",
+        "n": "nat",
+        "o": "Language.outcome",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.sites": {
+      "type": "Language.stmt -> nat",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.sound": {
+      "type": "Elaboration.prover -> Prop",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.static_only": {
+      "type": "Language.stmt -> bool",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.stops_trapped": {
+      "type": "forall o : Language.outcome,\nLanguage.stops o -> Language.stops (Elaboration.trapped o)",
+      "binders": {
+        "o": "Language.outcome"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.stronger": {
+      "type": "Elaboration.prover -> Elaboration.prover -> Prop",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.stronger_prover_emits_fewer_checks": {
+      "type": "forall (pv1 pv2 : Elaboration.prover) (pol : Elaboration.policy)\n  (P : Language.program),\nElaboration.stronger pv2 pv1 ->\nforall (c : Language.stmt) (G : list Language.bexp)\n  (c1 : Language.stmt) (G' : list Language.bexp),\nElaboration.elab pv1 pol P G c = Some (c1, G') ->\nexists c2 : Language.stmt,\n  Elaboration.elab pv2 pol P G c = Some (c2, G') /\\\n  Language.checks c2 <= Language.checks c1",
+      "binders": {
+        "P": "Language.program",
+        "pol": "Elaboration.policy",
+        "pv1": "Elaboration.prover",
+        "pv2": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.stronger_prover_never_executes_more_checks": {
+      "type": "forall (pv1 pv2 : Elaboration.prover) (pol : Elaboration.policy)\n  (P : Language.program) (B1 B2 : nat -> Language.stmt),\nElaboration.sound pv1 ->\nElaboration.sound pv2 ->\nElaboration.stronger pv2 pv1 ->\nElaboration.verified pv1 pol P B1 ->\nElaboration.verified pv2 pol P B2 ->\nforall (c : Language.stmt) (G : list Language.bexp)\n  (c1 c2 : Language.stmt) (G' : list Language.bexp),\nElaboration.elab pv1 pol P G c = Some (c1, G') ->\nElaboration.elab pv2 pol P G c = Some (c2, G') ->\nforall (st : Language.state) (o : Language.outcome) (n1 : nat),\nLanguage.holds st G ->\nLanguage.exec (Elaboration.target P B1) c1 st o n1 ->\nexists n2 : nat,\n  n2 <= n1 /\\ Language.exec (Elaboration.target P B2) c2 st o n2",
+      "binders": {
+        "B1": "nat -> Language.stmt",
+        "B2": "nat -> Language.stmt",
+        "P": "Language.program",
+        "pol": "Elaboration.policy",
+        "pv1": "Elaboration.prover",
+        "pv2": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.subset": {
+      "type": "list Language.var -> list Language.var -> bool",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.subset_spec": {
+      "type": "forall xs ys : list Language.var,\nElaboration.subset xs ys = true ->\nforall x : Language.var, List.In x xs -> List.In x ys",
+      "binders": {
+        "xs": "list Language.var",
+        "ys": "list Language.var"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.subst_consts": {
+      "type": "list (Language.var * BinNums.Z) -> Language.bexp -> Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.subst_consts_correct": {
+      "type": "forall (st : Language.state) (s : list (Language.var * BinNums.Z))\n  (b : Language.bexp),\n(forall (x : Language.var) (n : BinNums.Z),\n List.In (x, n) s -> st x = n) ->\nLanguage.beval st (Elaboration.subst_consts s b) = Language.beval st b",
+      "binders": {
+        "b": "Language.bexp",
+        "s": "list (Language.var * BinNums.Z)",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.target": {
+      "type": "Language.program -> (nat -> Language.stmt) -> Language.program",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.target_framed": {
+      "type": "forall (pv : Elaboration.prover) (pol : Elaboration.policy)\n  (P : Language.program) (B : nat -> Language.stmt),\nElaboration.verified pv pol P B ->\nLanguage.framed (Elaboration.target P B)",
+      "binders": {
+        "B": "nat -> Language.stmt",
+        "P": "Language.program",
+        "pol": "Elaboration.policy",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.touch_idx": {
+      "type": "Language.fdecl",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.touch_out": {
+      "type": "Language.fdecl",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.trapped": {
+      "type": "Language.outcome -> Language.outcome",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.validation_function_checks_every_call": {
+      "type": "Elaboration.elab Elaboration.fold_prover Elaboration.Check\n  Elaboration.with_validation nil\n  (Elaboration.call_with (BinNums.Zpos (BinNums.xI BinNums.xH))) =\nSome\n  (Elaboration.call_with (BinNums.Zpos (BinNums.xI BinNums.xH)),\n   (Language.BTrue\n    :: Language.BEq (Language.AVar Elaboration.idx)\n         (Language.ANum (BinNums.Zpos (BinNums.xI BinNums.xH)))\n       :: nil)%list) /\\\n(forall (st : Language.state) (o : Language.outcome) (n : nat),\n Language.exec\n   (Elaboration.target Elaboration.with_validation\n      (fun _ : nat =>\n       Language.SSeq (Language.SAssert Elaboration.in_bounds)\n         Elaboration.read))\n   (Elaboration.call_with (BinNums.Zpos (BinNums.xI BinNums.xH))) st o\n   n ->\n n = 1)",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.verified": {
+      "type": "Elaboration.prover ->\nElaboration.policy ->\nLanguage.program -> (nat -> Language.stmt) -> Prop",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.verified_body": {
+      "type": "forall (pv : Elaboration.prover) (pol : Elaboration.policy)\n  (P : Language.program) (B : nat -> Language.stmt) \n  (f : nat),\nElaboration.verified pv pol P B ->\nexists Gf : list Language.bexp,\n  Elaboration.elab pv pol P (Language.pre (P f) :: nil)\n    (Language.body (P f)) =\n  Some (B f, Gf) /\\\n  Elaboration.proves pv Gf (Language.post (P f)) = true /\\\n  Elaboration.subset (Language.assigned P (Language.body (P f)))\n    (Language.modifies (P f)) =\n  true",
+      "binders": {
+        "B": "nat -> Language.stmt",
+        "P": "Language.program",
+        "f": "nat",
+        "pol": "Elaboration.policy",
+        "pv": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.verified_stronger": {
+      "type": "forall (pv1 pv2 : Elaboration.prover) (pol : Elaboration.policy)\n  (P : Language.program) (B1 : nat -> Language.stmt),\nElaboration.stronger pv2 pv1 ->\nElaboration.verified pv1 pol P B1 ->\nexists B2 : nat -> Language.stmt,\n  Elaboration.verified pv2 pol P B2 /\\\n  (forall f : nat, Language.checks (B2 f) <= Language.checks (B1 f))",
+      "binders": {
+        "B1": "nat -> Language.stmt",
+        "P": "Language.program",
+        "pol": "Elaboration.policy",
+        "pv1": "Elaboration.prover",
+        "pv2": "Elaboration.prover"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.with_require": {
+      "type": "Language.program",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.with_require_verified": {
+      "type": "Elaboration.verified Elaboration.fold_prover Elaboration.Check\n  Elaboration.with_require (fun _ : nat => Elaboration.read)",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Elaboration.with_validation": {
+      "type": "Language.program",
+      "binders": {}
+    },
+    "Clef.RFC0004.Elaboration.with_validation_verified": {
+      "type": "Elaboration.verified Elaboration.fold_prover Elaboration.Check\n  Elaboration.with_validation\n  (fun _ : nat =>\n   Language.SSeq (Language.SAssert Elaboration.in_bounds)\n     Elaboration.read)",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Induction.bounded_unrolling_falsified": {
+      "type": "forall P : Language.program,\n(forall st : Language.state,\n exists st' : Language.state,\n   Language.exec P Induction.count_loop st (Language.Done st') 0) /\\\n~\n(exists k : nat,\n   forall (st : Language.state) (n : nat),\n   ~\n   Language.exec P\n     (Induction.unroll k Induction.count_test Induction.count_body) st\n     Language.Wrong n)",
+      "binders": {
+        "P": "Language.program"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Induction.count_body": {
+      "type": "Language.stmt",
+      "binders": {}
+    },
+    "Clef.RFC0004.Induction.count_inv": {
+      "type": "Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Induction.count_loop": {
+      "type": "Language.stmt",
+      "binders": {}
+    },
+    "Clef.RFC0004.Induction.count_loop_terminates": {
+      "type": "forall (P : Language.program) (st : Language.state),\nexists st' : Language.state,\n  Language.exec P Induction.count_loop st (Language.Done st') 0",
+      "binders": {
+        "P": "Language.program",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Induction.count_test": {
+      "type": "Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Induction.countdown": {
+      "type": "nat -> Language.fdecl",
+      "binders": {}
+    },
+    "Clef.RFC0004.Induction.countdown_returns": {
+      "type": "forall (P : Language.program) (f : nat),\nP f = Induction.countdown f ->\nforall st : Language.state,\nLanguage.beval st (Language.pre (P f)) = true ->\nInduction.returns P f st",
+      "binders": {
+        "P": "Language.program",
+        "f": "nat"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Induction.counting_loop_by_invariant": {
+      "type": "forall (P : Language.program) (st st' : Language.state) (n : nat),\nBinInt.Z.le (st 0) (st 1) ->\nLanguage.exec P Induction.count_loop st (Language.Done st') n ->\nst' 0 = st' 1",
+      "binders": {
+        "P": "Language.program",
+        "n": "nat",
+        "st": "Language.state",
+        "st'": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Induction.invariant_holds_at_exit": {
+      "type": "forall (P : Language.program) (b inv : Language.bexp)\n  (c : Language.stmt),\n(forall (st st' : Language.state) (n : nat),\n Language.beval st inv = true ->\n Language.beval st b = true ->\n Language.exec P c st (Language.Done st') n ->\n Language.beval st' inv = true) ->\nforall (st : Language.state) (o : Language.outcome) (n : nat),\nLanguage.exec P (Language.SWhile b inv c) st o n ->\nforall st' : Language.state,\no = Language.Done st' ->\nLanguage.beval st inv = true ->\nLanguage.beval st' inv = true /\\ Language.beval st' b = false",
+      "binders": {
+        "P": "Language.program",
+        "b": "Language.bexp",
+        "c": "Language.stmt",
+        "inv": "Language.bexp"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Induction.invariant_rule_safe": {
+      "type": "forall (P : Language.program) (b inv : Language.bexp)\n  (c : Language.stmt),\n(forall (st st' : Language.state) (n : nat),\n Language.beval st inv = true ->\n Language.beval st b = true ->\n Language.exec P c st (Language.Done st') n ->\n Language.beval st' inv = true) ->\n(forall (st : Language.state) (n : nat),\n Language.beval st inv = true ->\n Language.beval st b = true -> ~ Language.exec P c st Language.Wrong n) ->\nforall (st : Language.state) (n : nat),\nLanguage.beval st inv = true ->\n~ Language.exec P (Language.SWhile b inv c) st Language.Wrong n",
+      "binders": {
+        "P": "Language.program",
+        "b": "Language.bexp",
+        "c": "Language.stmt",
+        "inv": "Language.bexp"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Induction.invariant_rule_sound": {
+      "type": "forall (P : Language.program) (p q b inv : Language.bexp)\n  (c : Language.stmt),\n(forall st : Language.state,\n Language.beval st p = true -> Language.beval st inv = true) ->\n(forall (st st' : Language.state) (n : nat),\n Language.beval st inv = true ->\n Language.beval st b = true ->\n Language.exec P c st (Language.Done st') n ->\n Language.beval st' inv = true) ->\n(forall st : Language.state,\n Language.beval st inv = true ->\n Language.beval st b = false -> Language.beval st q = true) ->\nforall (st st' : Language.state) (n : nat),\nLanguage.beval st p = true ->\nLanguage.exec P (Language.SWhile b inv c) st (Language.Done st') n ->\nLanguage.beval st' q = true",
+      "binders": {
+        "P": "Language.program",
+        "b": "Language.bexp",
+        "c": "Language.stmt",
+        "inv": "Language.bexp",
+        "p": "Language.bexp",
+        "q": "Language.bexp"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Induction.measure_gives_termination": {
+      "type": "forall (P : Language.program) (f : nat) (m : Language.aexp),\n(forall st : Language.state,\n Language.beval st (Language.pre (P f)) = true ->\n BinInt.Z.le BinNums.Z0 (Language.aeval st m)) ->\n(forall k : BinNums.Z,\n (forall st : Language.state,\n  Language.beval st (Language.pre (P f)) = true ->\n  BinInt.Z.lt (Language.aeval st m) k -> Induction.returns P f st) ->\n forall st : Language.state,\n Language.beval st (Language.pre (P f)) = true ->\n Language.aeval st m = k ->\n exists (st' : Language.state) (n : nat),\n   Language.exec P (Language.body (P f)) st (Language.Done st') n /\\\n   Language.beval st' (Language.post (P f)) = true) ->\nforall st : Language.state,\nLanguage.beval st (Language.pre (P f)) = true ->\nInduction.returns P f st",
+      "binders": {
+        "P": "Language.program",
+        "f": "nat",
+        "m": "Language.aexp"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Induction.no_run_of_loop": {
+      "type": "forall (P : Language.program) (g : nat),\nLanguage.body (P g) = Language.SCall g ->\nLanguage.pre (P g) = Language.BTrue ->\nforall (st : Language.state) (o : Language.outcome) (n : nat),\n~ Language.exec P (Language.SCall g) st o n",
+      "binders": {
+        "P": "Language.program",
+        "g": "nat"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Induction.no_run_of_loop_aux": {
+      "type": "forall (P : Language.program) (g : nat),\nLanguage.body (P g) = Language.SCall g ->\nLanguage.pre (P g) = Language.BTrue ->\nforall (c : Language.stmt) (st : Language.state)\n  (o : Language.outcome) (n : nat),\nLanguage.exec P c st o n -> c = Language.SCall g -> False",
+      "binders": {
+        "P": "Language.program",
+        "g": "nat"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Induction.partial_contract_as_fact_falsified": {
+      "type": "~\n(forall (P : Language.program) (f : nat),\n Induction.partially_correct P f ->\n forall st : Language.state,\n Language.beval st (Language.pre (P f)) = true ->\n Induction.returns P f st)",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Induction.partially_correct": {
+      "type": "Language.program -> nat -> Prop",
+      "binders": {}
+    },
+    "Clef.RFC0004.Induction.returns": {
+      "type": "Language.program -> nat -> Language.state -> Prop",
+      "binders": {}
+    },
+    "Clef.RFC0004.Induction.self_negating_predicate_falsified": {
+      "type": "~ (exists p : Prop, p <-> ~ p)",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Induction.self_negation_proves_every_contract": {
+      "type": "(exists p : Prop, p <-> ~ p) ->\nforall (st : Language.state) (b : Language.bexp),\nLanguage.beval st b = true",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Induction.spin": {
+      "type": "nat -> Language.bexp -> Language.fdecl",
+      "binders": {}
+    },
+    "Clef.RFC0004.Induction.spin_partially_correct": {
+      "type": "forall (P : Language.program) (g : nat) (q : Language.bexp),\nP g = Induction.spin g q -> Induction.partially_correct P g",
+      "binders": {
+        "P": "Language.program",
+        "g": "nat",
+        "q": "Language.bexp"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Induction.unroll": {
+      "type": "nat -> Language.bexp -> Language.stmt -> Language.stmt",
+      "binders": {}
+    },
+    "Clef.RFC0004.Induction.unroll_count_wrong": {
+      "type": "forall (P : Language.program) (j : nat) (st : nat -> BinNums.Z),\nBinInt.Z.lt (BinInt.Z.of_nat j) (BinInt.Z.sub (st 1) (st 0)) ->\nLanguage.exec P\n  (Induction.unroll j Induction.count_test Induction.count_body) st\n  Language.Wrong 0",
+      "binders": {
+        "P": "Language.program",
+        "j": "nat",
+        "st": "nat -> BinNums.Z"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Induction.unrolling_grows": {
+      "type": "forall (k : nat) (b inv : Language.bexp) (c : Language.stmt),\nLanguage.size (Induction.unroll k b c) = k * (Language.size c + 3) + 1 /\\\nLanguage.checks (Induction.unroll k b c) = k * Language.checks c /\\\nLanguage.size (Language.SWhile b inv c) = S (Language.size c) /\\\nLanguage.checks (Language.SWhile b inv c) = Language.checks c",
+      "binders": {
+        "b": "Language.bexp",
+        "c": "Language.stmt",
+        "inv": "Language.bexp",
+        "k": "nat"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Induction.xseq": {
+      "type": "forall (P : Language.program) (st st1 : Language.state)\n  (o : Language.outcome) (c1 c2 : Language.stmt) \n  (n1 n2 n : nat),\nLanguage.exec P c1 st (Language.Done st1) n1 ->\nLanguage.exec P c2 st1 o n2 ->\nn = n1 + n2 -> Language.exec P (Language.SSeq c1 c2) st o n",
+      "binders": {
+        "P": "Language.program",
+        "c1": "Language.stmt",
+        "c2": "Language.stmt",
+        "n": "nat",
+        "n1": "nat",
+        "n2": "nat",
+        "o": "Language.outcome",
+        "st": "Language.state",
+        "st1": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Induction.xwhile": {
+      "type": "forall (P : Language.program) (st st1 : Language.state)\n  (o : Language.outcome) (b inv : Language.bexp) \n  (c : Language.stmt) (n1 n2 n : nat),\nLanguage.beval st b = true ->\nLanguage.exec P c st (Language.Done st1) n1 ->\nLanguage.exec P (Language.SWhile b inv c) st1 o n2 ->\nn = n1 + n2 -> Language.exec P (Language.SWhile b inv c) st o n",
+      "binders": {
+        "P": "Language.program",
+        "b": "Language.bexp",
+        "c": "Language.stmt",
+        "inv": "Language.bexp",
+        "n": "nat",
+        "n1": "nat",
+        "n2": "nat",
+        "o": "Language.outcome",
+        "st": "Language.state",
+        "st1": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Inference.branch": {
+      "type": "Language.stmt",
+      "binders": {}
+    },
+    "Clef.RFC0004.Inference.branch_nodes": {
+      "type": "Language.bexp -> list Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Inference.branch_requirement_is_implication": {
+      "type": "forall (P : Language.program) (g p : Language.bexp)\n  (c1 c2 : Language.stmt) (Q : Language.bexp) \n  (st : Language.state),\nInference.loop_free c1 = true ->\nInference.loop_free c2 = true ->\nInference.safe P\n  (Language.SIf g (Language.SSeq (Language.SProve p) c1) c2) st Q <->\nLanguage.beval st (Language.BImp g p) = true /\\\n(Language.beval st g = true -> Inference.safe P c1 st Q) /\\\n(Language.beval st g = false -> Inference.safe P c2 st Q)",
+      "binders": {
+        "P": "Language.program",
+        "Q": "Language.bexp",
+        "c1": "Language.stmt",
+        "c2": "Language.stmt",
+        "g": "Language.bexp",
+        "p": "Language.bexp",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Inference.bsize_bsubst": {
+      "type": "forall (x : Language.var) (e : Language.aexp) (b : Language.bexp),\nLanguage.bsize (Language.bsubst x e b) = Language.bsize b",
+      "binders": {
+        "b": "Language.bexp",
+        "e": "Language.aexp",
+        "x": "Language.var"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Inference.bsize_pos": {
+      "type": "forall b : Language.bexp, 1 <= Language.bsize b",
+      "binders": {
+        "b": "Language.bexp"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Inference.bsize_wp_branch": {
+      "type": "forall W : Language.bexp,\nLanguage.bsize (Inference.wp Inference.branch W) =\n8 + 2 * Language.bsize W",
+      "binders": {
+        "W": "Language.bexp"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Inference.chain": {
+      "type": "nat -> Language.stmt",
+      "binders": {}
+    },
+    "Clef.RFC0004.Inference.dag_size": {
+      "type": "Language.bexp -> nat",
+      "binders": {}
+    },
+    "Clef.RFC0004.Inference.dag_size_branch": {
+      "type": "forall W : Language.bexp,\nInference.dag_size (Inference.wp Inference.branch W) <=\n6 + Inference.dag_size W",
+      "binders": {
+        "W": "Language.bexp"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Inference.declared_requirement_is_stronger": {
+      "type": "forall (P : Language.program) (c : Language.stmt)\n  (Q req : Language.bexp),\nInference.loop_free c = true ->\n(forall st : Language.state,\n Language.beval st req = true -> Inference.safe P c st Q) ->\nforall st : Language.state,\nLanguage.beval st req = true ->\nLanguage.beval st (Inference.wp c Q) = true",
+      "binders": {
+        "P": "Language.program",
+        "Q": "Language.bexp",
+        "c": "Language.stmt",
+        "req": "Language.bexp"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Inference.declared_requirement_rejects_callers": {
+      "type": "forall P : Language.program,\n(exists st : Language.state,\n   Language.beval st\n     (Inference.wp Inference.getAt_body Language.BTrue) =\n   true /\\ Language.beval st Inference.getAt_declared = false) /\\\n(exists st : Language.state,\n   Language.beval st Inference.getAt_declared = true /\\\n   Language.exec P Inference.getAt_body st Language.Wrong 0)",
+      "binders": {
+        "P": "Language.program"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Inference.getAt_body": {
+      "type": "Language.stmt",
+      "binders": {}
+    },
+    "Clef.RFC0004.Inference.getAt_declared": {
+      "type": "Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Inference.index": {
+      "type": "Language.var",
+      "binders": {}
+    },
+    "Clef.RFC0004.Inference.inferred_graph_linear": {
+      "type": "forall (k : nat) (Q : Language.bexp),\nInference.dag_size (Inference.wp (Inference.chain k) Q) <=\nInference.dag_size Q + 6 * k",
+      "binders": {
+        "Q": "Language.bexp",
+        "k": "nat"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Inference.inferred_requirement_sound": {
+      "type": "forall (P : Language.program) (c : Language.stmt) \n  (Q : Language.bexp) (st : Language.state) \n  (o : Language.outcome) (n : nat),\nLanguage.beval st (Inference.wp c Q) = true ->\nLanguage.exec P c st o n ->\no <> Language.Wrong /\\\n(forall st' : Language.state,\n o = Language.Done st' -> Language.beval st' Q = true)",
+      "binders": {
+        "P": "Language.program",
+        "Q": "Language.bexp",
+        "c": "Language.stmt",
+        "n": "nat",
+        "o": "Language.outcome",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Inference.inferred_requirement_weakest": {
+      "type": "forall (P : Language.program) (c : Language.stmt) \n  (Q : Language.bexp) (st : Language.state),\nInference.loop_free c = true ->\nInference.safe P c st Q -> Language.beval st (Inference.wp c Q) = true",
+      "binders": {
+        "P": "Language.program",
+        "Q": "Language.bexp",
+        "c": "Language.stmt",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Inference.inferred_tree_exponential": {
+      "type": "forall (k : nat) (Q : Language.bexp),\nPeanoNat.Nat.pow 2 k * Language.bsize Q <=\nLanguage.bsize (Inference.wp (Inference.chain k) Q)",
+      "binders": {
+        "Q": "Language.bexp",
+        "k": "nat"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Inference.len": {
+      "type": "Language.var",
+      "binders": {}
+    },
+    "Clef.RFC0004.Inference.loop_free": {
+      "type": "Language.stmt -> bool",
+      "binders": {}
+    },
+    "Clef.RFC0004.Inference.reanalysis_cost": {
+      "type": "nat -> list Language.aexp -> nat",
+      "binders": {}
+    },
+    "Clef.RFC0004.Inference.result": {
+      "type": "Language.var",
+      "binders": {}
+    },
+    "Clef.RFC0004.Inference.safe": {
+      "type": "Language.program ->\nLanguage.stmt -> Language.state -> Language.bexp -> Prop",
+      "binders": {}
+    },
+    "Clef.RFC0004.Inference.stored_contract_pays_from_two_sites": {
+      "type": "forall (W : nat) (x : Language.var) (req : Language.bexp)\n  (sites : list Language.aexp),\n2 <= length sites ->\n2 * Language.bsize req <= W ->\nInference.summary_cost W x req sites <=\nInference.reanalysis_cost W sites",
+      "binders": {
+        "W": "nat",
+        "req": "Language.bexp",
+        "sites": "list Language.aexp",
+        "x": "Language.var"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Inference.stored_contract_single_site_costs_more": {
+      "type": "forall (W : nat) (x : Language.var) (req : Language.bexp)\n  (e : Language.aexp),\nInference.reanalysis_cost W (e :: nil) <\nInference.summary_cost W x req (e :: nil)",
+      "binders": {
+        "W": "nat",
+        "e": "Language.aexp",
+        "req": "Language.bexp",
+        "x": "Language.var"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Inference.subterms": {
+      "type": "Language.bexp -> list Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Inference.subterms_branch": {
+      "type": "forall W : Language.bexp,\nList.incl (Inference.subterms (Inference.wp Inference.branch W))\n  (Inference.branch_nodes W ++ Inference.subterms W)",
+      "binders": {
+        "W": "Language.bexp"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Inference.summary_cost": {
+      "type": "nat -> Language.var -> Language.bexp -> list Language.aexp -> nat",
+      "binders": {}
+    },
+    "Clef.RFC0004.Inference.summary_cost_eq": {
+      "type": "forall (W : nat) (x : Language.var) (req : Language.bexp)\n  (sites : list Language.aexp),\nInference.summary_cost W x req sites =\nW + length sites * Language.bsize req",
+      "binders": {
+        "W": "nat",
+        "req": "Language.bexp",
+        "sites": "list Language.aexp",
+        "x": "Language.var"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Inference.wp": {
+      "type": "Language.stmt -> Language.bexp -> Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Inference.wp_exact": {
+      "type": "forall (P : Language.program) (c : Language.stmt) \n  (Q : Language.bexp) (st : Language.state),\nInference.loop_free c = true ->\nLanguage.beval st (Inference.wp c Q) = true <->\nInference.safe P c st Q",
+      "binders": {
+        "P": "Language.program",
+        "Q": "Language.bexp",
+        "c": "Language.stmt",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Inference.wp_sound_exec": {
+      "type": "forall (P : Language.program) (c : Language.stmt)\n  (st : Language.state) (o : Language.outcome) \n  (n : nat),\nLanguage.exec P c st o n ->\nforall Q : Language.bexp,\nLanguage.beval st (Inference.wp c Q) = true ->\no <> Language.Wrong /\\\n(forall st' : Language.state,\n o = Language.Done st' -> Language.beval st' Q = true)",
+      "binders": {
+        "P": "Language.program",
+        "c": "Language.stmt",
+        "n": "nat",
+        "o": "Language.outcome",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Language.AAdd": {
+      "type": "Language.aexp -> Language.aexp -> Language.aexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.AMul": {
+      "type": "Language.aexp -> Language.aexp -> Language.aexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.ANum": {
+      "type": "BinNums.Z -> Language.aexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.ASub": {
+      "type": "Language.aexp -> Language.aexp -> Language.aexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.AVar": {
+      "type": "Language.var -> Language.aexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.BAnd": {
+      "type": "Language.bexp -> Language.bexp -> Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.BEq": {
+      "type": "Language.aexp -> Language.aexp -> Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.BFalse": {
+      "type": "Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.BImp": {
+      "type": "Language.bexp -> Language.bexp -> Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.BLe": {
+      "type": "Language.aexp -> Language.aexp -> Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.BLt": {
+      "type": "Language.aexp -> Language.aexp -> Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.BNot": {
+      "type": "Language.bexp -> Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.BOr": {
+      "type": "Language.bexp -> Language.bexp -> Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.BTrue": {
+      "type": "Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.Done": {
+      "type": "Language.state -> Language.outcome",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.SAssert": {
+      "type": "Language.bexp -> Language.stmt",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.SAssign": {
+      "type": "Language.var -> Language.aexp -> Language.stmt",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.SCall": {
+      "type": "nat -> Language.stmt",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.SIf": {
+      "type": "Language.bexp -> Language.stmt -> Language.stmt -> Language.stmt",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.SPrim": {
+      "type": "Language.var -> Language.bexp -> Language.aexp -> Language.stmt",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.SProve": {
+      "type": "Language.bexp -> Language.stmt",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.SSeq": {
+      "type": "Language.stmt -> Language.stmt -> Language.stmt",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.SSkip": {
+      "type": "Language.stmt",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.SWhile": {
+      "type": "Language.bexp -> Language.bexp -> Language.stmt -> Language.stmt",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.Trap": {
+      "type": "Language.outcome",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.Wrong": {
+      "type": "Language.outcome",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.XAssert": {
+      "type": "forall (P : Language.program) (st : Language.state)\n  (b : Language.bexp),\nLanguage.beval st b = true ->\nLanguage.exec P (Language.SAssert b) st (Language.Done st) 1",
+      "binders": {
+        "P": "Language.program",
+        "b": "Language.bexp",
+        "st": "Language.state"
+      }
+    },
+    "Clef.RFC0004.Language.XAssertTrap": {
+      "type": "forall (P : Language.program) (st : Language.state)\n  (b : Language.bexp),\nLanguage.beval st b = false ->\nLanguage.exec P (Language.SAssert b) st Language.Trap 1",
+      "binders": {
+        "P": "Language.program",
+        "b": "Language.bexp",
+        "st": "Language.state"
+      }
+    },
+    "Clef.RFC0004.Language.XAssign": {
+      "type": "forall (P : Language.program) (st : Language.state) \n  (x : Language.var) (a : Language.aexp),\nLanguage.exec P (Language.SAssign x a) st\n  (Language.Done (Language.update st x (Language.aeval st a))) 0",
+      "binders": {
+        "P": "Language.program",
+        "a": "Language.aexp",
+        "st": "Language.state",
+        "x": "Language.var"
+      }
+    },
+    "Clef.RFC0004.Language.XCall": {
+      "type": "forall (P : Language.program) (st st' : Language.state) (f n : nat),\nLanguage.beval st (Language.pre (P f)) = true ->\nLanguage.exec P (Language.body (P f)) st (Language.Done st') n ->\nLanguage.beval st' (Language.post (P f)) = true ->\nLanguage.exec P (Language.SCall f) st (Language.Done st') n",
+      "binders": {
+        "P": "Language.program",
+        "f": "nat",
+        "n": "nat",
+        "st": "Language.state",
+        "st'": "Language.state"
+      }
+    },
+    "Clef.RFC0004.Language.XCallBroken": {
+      "type": "forall (P : Language.program) (st st' : Language.state) (f n : nat),\nLanguage.beval st (Language.pre (P f)) = true ->\nLanguage.exec P (Language.body (P f)) st (Language.Done st') n ->\nLanguage.beval st' (Language.post (P f)) = false ->\nLanguage.exec P (Language.SCall f) st Language.Wrong n",
+      "binders": {
+        "P": "Language.program",
+        "f": "nat",
+        "n": "nat",
+        "st": "Language.state",
+        "st'": "Language.state"
+      }
+    },
+    "Clef.RFC0004.Language.XCallStop": {
+      "type": "forall (P : Language.program) (st : Language.state)\n  (o : Language.outcome) (f n : nat),\nLanguage.beval st (Language.pre (P f)) = true ->\nLanguage.exec P (Language.body (P f)) st o n ->\nLanguage.stops o -> Language.exec P (Language.SCall f) st o n",
+      "binders": {
+        "P": "Language.program",
+        "f": "nat",
+        "n": "nat",
+        "o": "Language.outcome",
+        "st": "Language.state"
+      }
+    },
+    "Clef.RFC0004.Language.XCallWrong": {
+      "type": "forall (P : Language.program) (st : Language.state) (f : nat),\nLanguage.beval st (Language.pre (P f)) = false ->\nLanguage.exec P (Language.SCall f) st Language.Wrong 0",
+      "binders": {
+        "P": "Language.program",
+        "f": "nat",
+        "st": "Language.state"
+      }
+    },
+    "Clef.RFC0004.Language.XIfFalse": {
+      "type": "forall (P : Language.program) (st : Language.state)\n  (o : Language.outcome) (b : Language.bexp) \n  (c1 c2 : Language.stmt) (n : nat),\nLanguage.beval st b = false ->\nLanguage.exec P c2 st o n ->\nLanguage.exec P (Language.SIf b c1 c2) st o n",
+      "binders": {
+        "P": "Language.program",
+        "b": "Language.bexp",
+        "c1": "Language.stmt",
+        "c2": "Language.stmt",
+        "n": "nat",
+        "o": "Language.outcome",
+        "st": "Language.state"
+      }
+    },
+    "Clef.RFC0004.Language.XIfTrue": {
+      "type": "forall (P : Language.program) (st : Language.state)\n  (o : Language.outcome) (b : Language.bexp) \n  (c1 c2 : Language.stmt) (n : nat),\nLanguage.beval st b = true ->\nLanguage.exec P c1 st o n ->\nLanguage.exec P (Language.SIf b c1 c2) st o n",
+      "binders": {
+        "P": "Language.program",
+        "b": "Language.bexp",
+        "c1": "Language.stmt",
+        "c2": "Language.stmt",
+        "n": "nat",
+        "o": "Language.outcome",
+        "st": "Language.state"
+      }
+    },
+    "Clef.RFC0004.Language.XPrim": {
+      "type": "forall (P : Language.program) (st : Language.state) \n  (x : Language.var) (r : Language.bexp) (a : Language.aexp),\nLanguage.beval st r = true ->\nLanguage.exec P (Language.SPrim x r a) st\n  (Language.Done (Language.update st x (Language.aeval st a))) 0",
+      "binders": {
+        "P": "Language.program",
+        "a": "Language.aexp",
+        "r": "Language.bexp",
+        "st": "Language.state",
+        "x": "Language.var"
+      }
+    },
+    "Clef.RFC0004.Language.XPrimWrong": {
+      "type": "forall (P : Language.program) (st : Language.state) \n  (x : Language.var) (r : Language.bexp) (a : Language.aexp),\nLanguage.beval st r = false ->\nLanguage.exec P (Language.SPrim x r a) st Language.Wrong 0",
+      "binders": {
+        "P": "Language.program",
+        "a": "Language.aexp",
+        "r": "Language.bexp",
+        "st": "Language.state",
+        "x": "Language.var"
+      }
+    },
+    "Clef.RFC0004.Language.XProve": {
+      "type": "forall (P : Language.program) (st : Language.state)\n  (b : Language.bexp),\nLanguage.beval st b = true ->\nLanguage.exec P (Language.SProve b) st (Language.Done st) 0",
+      "binders": {
+        "P": "Language.program",
+        "b": "Language.bexp",
+        "st": "Language.state"
+      }
+    },
+    "Clef.RFC0004.Language.XProveWrong": {
+      "type": "forall (P : Language.program) (st : Language.state)\n  (b : Language.bexp),\nLanguage.beval st b = false ->\nLanguage.exec P (Language.SProve b) st Language.Wrong 0",
+      "binders": {
+        "P": "Language.program",
+        "b": "Language.bexp",
+        "st": "Language.state"
+      }
+    },
+    "Clef.RFC0004.Language.XSeq": {
+      "type": "forall (P : Language.program) (st st1 : Language.state)\n  (o : Language.outcome) (c1 c2 : Language.stmt) \n  (n1 n2 : nat),\nLanguage.exec P c1 st (Language.Done st1) n1 ->\nLanguage.exec P c2 st1 o n2 ->\nLanguage.exec P (Language.SSeq c1 c2) st o (n1 + n2)",
+      "binders": {
+        "P": "Language.program",
+        "c1": "Language.stmt",
+        "c2": "Language.stmt",
+        "n1": "nat",
+        "n2": "nat",
+        "o": "Language.outcome",
+        "st": "Language.state",
+        "st1": "Language.state"
+      }
+    },
+    "Clef.RFC0004.Language.XSeqStop": {
+      "type": "forall (P : Language.program) (st : Language.state)\n  (o : Language.outcome) (c1 c2 : Language.stmt) \n  (n : nat),\nLanguage.exec P c1 st o n ->\nLanguage.stops o -> Language.exec P (Language.SSeq c1 c2) st o n",
+      "binders": {
+        "P": "Language.program",
+        "c1": "Language.stmt",
+        "c2": "Language.stmt",
+        "n": "nat",
+        "o": "Language.outcome",
+        "st": "Language.state"
+      }
+    },
+    "Clef.RFC0004.Language.XSkip": {
+      "type": "forall (P : Language.program) (st : Language.state),\nLanguage.exec P Language.SSkip st (Language.Done st) 0",
+      "binders": {
+        "P": "Language.program",
+        "st": "Language.state"
+      }
+    },
+    "Clef.RFC0004.Language.XWhileEnd": {
+      "type": "forall (P : Language.program) (st : Language.state)\n  (b inv : Language.bexp) (c : Language.stmt),\nLanguage.beval st b = false ->\nLanguage.exec P (Language.SWhile b inv c) st (Language.Done st) 0",
+      "binders": {
+        "P": "Language.program",
+        "b": "Language.bexp",
+        "c": "Language.stmt",
+        "inv": "Language.bexp",
+        "st": "Language.state"
+      }
+    },
+    "Clef.RFC0004.Language.XWhileLoop": {
+      "type": "forall (P : Language.program) (st st1 : Language.state)\n  (o : Language.outcome) (b inv : Language.bexp) \n  (c : Language.stmt) (n1 n2 : nat),\nLanguage.beval st b = true ->\nLanguage.exec P c st (Language.Done st1) n1 ->\nLanguage.exec P (Language.SWhile b inv c) st1 o n2 ->\nLanguage.exec P (Language.SWhile b inv c) st o (n1 + n2)",
+      "binders": {
+        "P": "Language.program",
+        "b": "Language.bexp",
+        "c": "Language.stmt",
+        "inv": "Language.bexp",
+        "n1": "nat",
+        "n2": "nat",
+        "o": "Language.outcome",
+        "st": "Language.state",
+        "st1": "Language.state"
+      }
+    },
+    "Clef.RFC0004.Language.XWhileStop": {
+      "type": "forall (P : Language.program) (st : Language.state)\n  (o : Language.outcome) (b inv : Language.bexp) \n  (c : Language.stmt) (n : nat),\nLanguage.beval st b = true ->\nLanguage.exec P c st o n ->\nLanguage.stops o -> Language.exec P (Language.SWhile b inv c) st o n",
+      "binders": {
+        "P": "Language.program",
+        "b": "Language.bexp",
+        "c": "Language.stmt",
+        "inv": "Language.bexp",
+        "n": "nat",
+        "o": "Language.outcome",
+        "st": "Language.state"
+      }
+    },
+    "Clef.RFC0004.Language.aeval": {
+      "type": "Language.state -> Language.aexp -> BinNums.Z",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.aeval_agree": {
+      "type": "forall (st st' : Language.state) (a : Language.aexp),\n(forall y : Language.var, List.In y (Language.avars a) -> st y = st' y) ->\nLanguage.aeval st a = Language.aeval st' a",
+      "binders": {
+        "a": "Language.aexp",
+        "st": "Language.state",
+        "st'": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Language.aeval_update_other": {
+      "type": "forall (st : Language.state) (x : Language.var) \n  (v : BinNums.Z) (a : Language.aexp),\nLanguage.amentions x a = false ->\nLanguage.aeval (Language.update st x v) a = Language.aeval st a",
+      "binders": {
+        "a": "Language.aexp",
+        "st": "Language.state",
+        "v": "BinNums.Z",
+        "x": "Language.var"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Language.aexp": {
+      "type": "Set",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.aexp_eq_dec": {
+      "type": "forall a b : Language.aexp, {a = b} + {a <> b}",
+      "binders": {
+        "a": "Language.aexp",
+        "b": "Language.aexp"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Language.aexp_ind": {
+      "type": "forall P : Language.aexp -> Prop,\n(forall n : BinNums.Z, P (Language.ANum n)) ->\n(forall x : Language.var, P (Language.AVar x)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.AAdd a b)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.ASub a b)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.AMul a b)) ->\nforall a : Language.aexp, P a",
+      "binders": {
+        "P": "Language.aexp -> Prop"
+      }
+    },
+    "Clef.RFC0004.Language.aexp_rec": {
+      "type": "forall P : Language.aexp -> Set,\n(forall n : BinNums.Z, P (Language.ANum n)) ->\n(forall x : Language.var, P (Language.AVar x)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.AAdd a b)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.ASub a b)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.AMul a b)) ->\nforall a : Language.aexp, P a",
+      "binders": {
+        "P": "Language.aexp -> Set"
+      }
+    },
+    "Clef.RFC0004.Language.aexp_rect": {
+      "type": "forall P : Language.aexp -> Type,\n(forall n : BinNums.Z, P (Language.ANum n)) ->\n(forall x : Language.var, P (Language.AVar x)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.AAdd a b)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.ASub a b)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.AMul a b)) ->\nforall a : Language.aexp, P a",
+      "binders": {
+        "P": "Language.aexp -> Type"
+      }
+    },
+    "Clef.RFC0004.Language.aexp_sind": {
+      "type": "forall P : Language.aexp -> SProp,\n(forall n : BinNums.Z, P (Language.ANum n)) ->\n(forall x : Language.var, P (Language.AVar x)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.AAdd a b)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.ASub a b)) ->\n(forall a : Language.aexp,\n P a -> forall b : Language.aexp, P b -> P (Language.AMul a b)) ->\nforall a : Language.aexp, P a",
+      "binders": {
+        "P": "Language.aexp -> SProp"
+      }
+    },
+    "Clef.RFC0004.Language.amentions": {
+      "type": "Language.var -> Language.aexp -> bool",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.amentions_false": {
+      "type": "forall (x : Language.var) (a : Language.aexp),\nLanguage.amentions x a = false -> ~ List.In x (Language.avars a)",
+      "binders": {
+        "a": "Language.aexp",
+        "x": "Language.var"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Language.assigned": {
+      "type": "Language.program -> Language.stmt -> list Language.var",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.asubst": {
+      "type": "Language.var -> Language.aexp -> Language.aexp -> Language.aexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.asubst_correct": {
+      "type": "forall (st : Language.state) (x : Language.var) (e a : Language.aexp),\nLanguage.aeval st (Language.asubst x e a) =\nLanguage.aeval (Language.update st x (Language.aeval st e)) a",
+      "binders": {
+        "a": "Language.aexp",
+        "e": "Language.aexp",
+        "st": "Language.state",
+        "x": "Language.var"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Language.avars": {
+      "type": "Language.aexp -> list Language.var",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.beval": {
+      "type": "Language.state -> Language.bexp -> bool",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.beval_agree": {
+      "type": "forall (st st' : Language.state) (b : Language.bexp),\n(forall y : Language.var, List.In y (Language.bvars b) -> st y = st' y) ->\nLanguage.beval st b = Language.beval st' b",
+      "binders": {
+        "b": "Language.bexp",
+        "st": "Language.state",
+        "st'": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Language.beval_update_other": {
+      "type": "forall (st : Language.state) (x : Language.var) \n  (v : BinNums.Z) (b : Language.bexp),\nLanguage.mentions x b = false ->\nLanguage.beval (Language.update st x v) b = Language.beval st b",
+      "binders": {
+        "b": "Language.bexp",
+        "st": "Language.state",
+        "v": "BinNums.Z",
+        "x": "Language.var"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Language.bexp": {
+      "type": "Set",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.bexp_eq_dec": {
+      "type": "forall a b : Language.bexp, {a = b} + {a <> b}",
+      "binders": {
+        "a": "Language.bexp",
+        "b": "Language.bexp"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Language.bexp_eqb": {
+      "type": "Language.bexp -> Language.bexp -> bool",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.bexp_eqb_true": {
+      "type": "forall a b : Language.bexp, Language.bexp_eqb a b = true <-> a = b",
+      "binders": {
+        "a": "Language.bexp",
+        "b": "Language.bexp"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Language.bexp_ind": {
+      "type": "forall P : Language.bexp -> Prop,\nP Language.BTrue ->\nP Language.BFalse ->\n(forall a b : Language.aexp, P (Language.BEq a b)) ->\n(forall a b : Language.aexp, P (Language.BLe a b)) ->\n(forall a b : Language.aexp, P (Language.BLt a b)) ->\n(forall b : Language.bexp, P b -> P (Language.BNot b)) ->\n(forall b : Language.bexp,\n P b -> forall c : Language.bexp, P c -> P (Language.BAnd b c)) ->\n(forall b : Language.bexp,\n P b -> forall c : Language.bexp, P c -> P (Language.BOr b c)) ->\nforall b : Language.bexp, P b",
+      "binders": {
+        "P": "Language.bexp -> Prop"
+      }
+    },
+    "Clef.RFC0004.Language.bexp_rec": {
+      "type": "forall P : Language.bexp -> Set,\nP Language.BTrue ->\nP Language.BFalse ->\n(forall a b : Language.aexp, P (Language.BEq a b)) ->\n(forall a b : Language.aexp, P (Language.BLe a b)) ->\n(forall a b : Language.aexp, P (Language.BLt a b)) ->\n(forall b : Language.bexp, P b -> P (Language.BNot b)) ->\n(forall b : Language.bexp,\n P b -> forall c : Language.bexp, P c -> P (Language.BAnd b c)) ->\n(forall b : Language.bexp,\n P b -> forall c : Language.bexp, P c -> P (Language.BOr b c)) ->\nforall b : Language.bexp, P b",
+      "binders": {
+        "P": "Language.bexp -> Set"
+      }
+    },
+    "Clef.RFC0004.Language.bexp_rect": {
+      "type": "forall P : Language.bexp -> Type,\nP Language.BTrue ->\nP Language.BFalse ->\n(forall a b : Language.aexp, P (Language.BEq a b)) ->\n(forall a b : Language.aexp, P (Language.BLe a b)) ->\n(forall a b : Language.aexp, P (Language.BLt a b)) ->\n(forall b : Language.bexp, P b -> P (Language.BNot b)) ->\n(forall b : Language.bexp,\n P b -> forall c : Language.bexp, P c -> P (Language.BAnd b c)) ->\n(forall b : Language.bexp,\n P b -> forall c : Language.bexp, P c -> P (Language.BOr b c)) ->\nforall b : Language.bexp, P b",
+      "binders": {
+        "P": "Language.bexp -> Type"
+      }
+    },
+    "Clef.RFC0004.Language.bexp_sind": {
+      "type": "forall P : Language.bexp -> SProp,\nP Language.BTrue ->\nP Language.BFalse ->\n(forall a b : Language.aexp, P (Language.BEq a b)) ->\n(forall a b : Language.aexp, P (Language.BLe a b)) ->\n(forall a b : Language.aexp, P (Language.BLt a b)) ->\n(forall b : Language.bexp, P b -> P (Language.BNot b)) ->\n(forall b : Language.bexp,\n P b -> forall c : Language.bexp, P c -> P (Language.BAnd b c)) ->\n(forall b : Language.bexp,\n P b -> forall c : Language.bexp, P c -> P (Language.BOr b c)) ->\nforall b : Language.bexp, P b",
+      "binders": {
+        "P": "Language.bexp -> SProp"
+      }
+    },
+    "Clef.RFC0004.Language.body": {
+      "type": "Language.fdecl -> Language.stmt",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.bsize": {
+      "type": "Language.bexp -> nat",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.bsubst": {
+      "type": "Language.var -> Language.aexp -> Language.bexp -> Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.bsubst_correct": {
+      "type": "forall (st : Language.state) (x : Language.var) \n  (e : Language.aexp) (b : Language.bexp),\nLanguage.beval st (Language.bsubst x e b) =\nLanguage.beval (Language.update st x (Language.aeval st e)) b",
+      "binders": {
+        "b": "Language.bexp",
+        "e": "Language.aexp",
+        "st": "Language.state",
+        "x": "Language.var"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Language.bvars": {
+      "type": "Language.bexp -> list Language.var",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.checks": {
+      "type": "Language.stmt -> nat",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.closed": {
+      "type": "Language.bexp -> bool",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.closed_beval": {
+      "type": "forall (b : Language.bexp) (st st' : Language.state),\nLanguage.closed b = true -> Language.beval st b = Language.beval st' b",
+      "binders": {
+        "b": "Language.bexp",
+        "st": "Language.state",
+        "st'": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Language.exec": {
+      "type": "Language.program ->\nLanguage.stmt -> Language.state -> Language.outcome -> nat -> Prop",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.exec_frame": {
+      "type": "forall (P : Language.program) (c : Language.stmt)\n  (st : Language.state) (o : Language.outcome) \n  (n : nat),\nLanguage.framed P ->\nLanguage.exec P c st o n ->\nforall st' : Language.state,\no = Language.Done st' ->\nforall y : Language.var,\n~ List.In y (Language.assigned P c) -> st' y = st y",
+      "binders": {
+        "P": "Language.program",
+        "c": "Language.stmt",
+        "n": "nat",
+        "o": "Language.outcome",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Language.exec_ind": {
+      "type": "forall (P : Language.program)\n  (P0 : Language.stmt ->\n        Language.state -> Language.outcome -> nat -> Prop),\n(forall st : Language.state, P0 Language.SSkip st (Language.Done st) 0) ->\n(forall (st : Language.state) (x : Language.var) (a : Language.aexp),\n P0 (Language.SAssign x a) st\n   (Language.Done (Language.update st x (Language.aeval st a))) 0) ->\n(forall (st : Language.state) (x : Language.var) \n   (r : Language.bexp) (a : Language.aexp),\n Language.beval st r = true ->\n P0 (Language.SPrim x r a) st\n   (Language.Done (Language.update st x (Language.aeval st a))) 0) ->\n(forall (st : Language.state) (x : Language.var) \n   (r : Language.bexp) (a : Language.aexp),\n Language.beval st r = false ->\n P0 (Language.SPrim x r a) st Language.Wrong 0) ->\n(forall (st st1 : Language.state) (o : Language.outcome)\n   (c1 c2 : Language.stmt) (n1 n2 : nat),\n Language.exec P c1 st (Language.Done st1) n1 ->\n P0 c1 st (Language.Done st1) n1 ->\n Language.exec P c2 st1 o n2 ->\n P0 c2 st1 o n2 -> P0 (Language.SSeq c1 c2) st o (n1 + n2)) ->\n(forall (st : Language.state) (o : Language.outcome)\n   (c1 c2 : Language.stmt) (n : nat),\n Language.exec P c1 st o n ->\n P0 c1 st o n -> Language.stops o -> P0 (Language.SSeq c1 c2) st o n) ->\n(forall (st : Language.state) (o : Language.outcome)\n   (b : Language.bexp) (c1 c2 : Language.stmt) \n   (n : nat),\n Language.beval st b = true ->\n Language.exec P c1 st o n ->\n P0 c1 st o n -> P0 (Language.SIf b c1 c2) st o n) ->\n(forall (st : Language.state) (o : Language.outcome)\n   (b : Language.bexp) (c1 c2 : Language.stmt) \n   (n : nat),\n Language.beval st b = false ->\n Language.exec P c2 st o n ->\n P0 c2 st o n -> P0 (Language.SIf b c1 c2) st o n) ->\n(forall (st : Language.state) (b inv : Language.bexp)\n   (c : Language.stmt),\n Language.beval st b = false ->\n P0 (Language.SWhile b inv c) st (Language.Done st) 0) ->\n(forall (st st1 : Language.state) (o : Language.outcome)\n   (b inv : Language.bexp) (c : Language.stmt) \n   (n1 n2 : nat),\n Language.beval st b = true ->\n Language.exec P c st (Language.Done st1) n1 ->\n P0 c st (Language.Done st1) n1 ->\n Language.exec P (Language.SWhile b inv c) st1 o n2 ->\n P0 (Language.SWhile b inv c) st1 o n2 ->\n P0 (Language.SWhile b inv c) st o (n1 + n2)) ->\n(forall (st : Language.state) (o : Language.outcome)\n   (b inv : Language.bexp) (c : Language.stmt) \n   (n : nat),\n Language.beval st b = true ->\n Language.exec P c st o n ->\n P0 c st o n ->\n Language.stops o -> P0 (Language.SWhile b inv c) st o n) ->\n(forall (st : Language.state) (b : Language.bexp),\n Language.beval st b = true ->\n P0 (Language.SProve b) st (Language.Done st) 0) ->\n(forall (st : Language.state) (b : Language.bexp),\n Language.beval st b = false ->\n P0 (Language.SProve b) st Language.Wrong 0) ->\n(forall (st : Language.state) (b : Language.bexp),\n Language.beval st b = true ->\n P0 (Language.SAssert b) st (Language.Done st) 1) ->\n(forall (st : Language.state) (b : Language.bexp),\n Language.beval st b = false ->\n P0 (Language.SAssert b) st Language.Trap 1) ->\n(forall (st : Language.state) (f : nat),\n Language.beval st (Language.pre (P f)) = false ->\n P0 (Language.SCall f) st Language.Wrong 0) ->\n(forall (st st' : Language.state) (f n : nat),\n Language.beval st (Language.pre (P f)) = true ->\n Language.exec P (Language.body (P f)) st (Language.Done st') n ->\n P0 (Language.body (P f)) st (Language.Done st') n ->\n Language.beval st' (Language.post (P f)) = true ->\n P0 (Language.SCall f) st (Language.Done st') n) ->\n(forall (st st' : Language.state) (f n : nat),\n Language.beval st (Language.pre (P f)) = true ->\n Language.exec P (Language.body (P f)) st (Language.Done st') n ->\n P0 (Language.body (P f)) st (Language.Done st') n ->\n Language.beval st' (Language.post (P f)) = false ->\n P0 (Language.SCall f) st Language.Wrong n) ->\n(forall (st : Language.state) (o : Language.outcome) (f n : nat),\n Language.beval st (Language.pre (P f)) = true ->\n Language.exec P (Language.body (P f)) st o n ->\n P0 (Language.body (P f)) st o n ->\n Language.stops o -> P0 (Language.SCall f) st o n) ->\nforall (s : Language.stmt) (s0 : Language.state)\n  (o : Language.outcome) (n : nat),\nLanguage.exec P s s0 o n -> P0 s s0 o n",
+      "binders": {
+        "P": "Language.program",
+        "P0": "Language.stmt ->\n        Language.state -> Language.outcome -> nat -> Prop"
+      }
+    },
+    "Clef.RFC0004.Language.exec_sind": {
+      "type": "forall (P : Language.program)\n  (P0 : Language.stmt ->\n        Language.state -> Language.outcome -> nat -> SProp),\n(forall st : Language.state, P0 Language.SSkip st (Language.Done st) 0) ->\n(forall (st : Language.state) (x : Language.var) (a : Language.aexp),\n P0 (Language.SAssign x a) st\n   (Language.Done (Language.update st x (Language.aeval st a))) 0) ->\n(forall (st : Language.state) (x : Language.var) \n   (r : Language.bexp) (a : Language.aexp),\n Language.beval st r = true ->\n P0 (Language.SPrim x r a) st\n   (Language.Done (Language.update st x (Language.aeval st a))) 0) ->\n(forall (st : Language.state) (x : Language.var) \n   (r : Language.bexp) (a : Language.aexp),\n Language.beval st r = false ->\n P0 (Language.SPrim x r a) st Language.Wrong 0) ->\n(forall (st st1 : Language.state) (o : Language.outcome)\n   (c1 c2 : Language.stmt) (n1 n2 : nat),\n Language.exec P c1 st (Language.Done st1) n1 ->\n P0 c1 st (Language.Done st1) n1 ->\n Language.exec P c2 st1 o n2 ->\n P0 c2 st1 o n2 -> P0 (Language.SSeq c1 c2) st o (n1 + n2)) ->\n(forall (st : Language.state) (o : Language.outcome)\n   (c1 c2 : Language.stmt) (n : nat),\n Language.exec P c1 st o n ->\n P0 c1 st o n -> Language.stops o -> P0 (Language.SSeq c1 c2) st o n) ->\n(forall (st : Language.state) (o : Language.outcome)\n   (b : Language.bexp) (c1 c2 : Language.stmt) \n   (n : nat),\n Language.beval st b = true ->\n Language.exec P c1 st o n ->\n P0 c1 st o n -> P0 (Language.SIf b c1 c2) st o n) ->\n(forall (st : Language.state) (o : Language.outcome)\n   (b : Language.bexp) (c1 c2 : Language.stmt) \n   (n : nat),\n Language.beval st b = false ->\n Language.exec P c2 st o n ->\n P0 c2 st o n -> P0 (Language.SIf b c1 c2) st o n) ->\n(forall (st : Language.state) (b inv : Language.bexp)\n   (c : Language.stmt),\n Language.beval st b = false ->\n P0 (Language.SWhile b inv c) st (Language.Done st) 0) ->\n(forall (st st1 : Language.state) (o : Language.outcome)\n   (b inv : Language.bexp) (c : Language.stmt) \n   (n1 n2 : nat),\n Language.beval st b = true ->\n Language.exec P c st (Language.Done st1) n1 ->\n P0 c st (Language.Done st1) n1 ->\n Language.exec P (Language.SWhile b inv c) st1 o n2 ->\n P0 (Language.SWhile b inv c) st1 o n2 ->\n P0 (Language.SWhile b inv c) st o (n1 + n2)) ->\n(forall (st : Language.state) (o : Language.outcome)\n   (b inv : Language.bexp) (c : Language.stmt) \n   (n : nat),\n Language.beval st b = true ->\n Language.exec P c st o n ->\n P0 c st o n ->\n Language.stops o -> P0 (Language.SWhile b inv c) st o n) ->\n(forall (st : Language.state) (b : Language.bexp),\n Language.beval st b = true ->\n P0 (Language.SProve b) st (Language.Done st) 0) ->\n(forall (st : Language.state) (b : Language.bexp),\n Language.beval st b = false ->\n P0 (Language.SProve b) st Language.Wrong 0) ->\n(forall (st : Language.state) (b : Language.bexp),\n Language.beval st b = true ->\n P0 (Language.SAssert b) st (Language.Done st) 1) ->\n(forall (st : Language.state) (b : Language.bexp),\n Language.beval st b = false ->\n P0 (Language.SAssert b) st Language.Trap 1) ->\n(forall (st : Language.state) (f : nat),\n Language.beval st (Language.pre (P f)) = false ->\n P0 (Language.SCall f) st Language.Wrong 0) ->\n(forall (st st' : Language.state) (f n : nat),\n Language.beval st (Language.pre (P f)) = true ->\n Language.exec P (Language.body (P f)) st (Language.Done st') n ->\n P0 (Language.body (P f)) st (Language.Done st') n ->\n Language.beval st' (Language.post (P f)) = true ->\n P0 (Language.SCall f) st (Language.Done st') n) ->\n(forall (st st' : Language.state) (f n : nat),\n Language.beval st (Language.pre (P f)) = true ->\n Language.exec P (Language.body (P f)) st (Language.Done st') n ->\n P0 (Language.body (P f)) st (Language.Done st') n ->\n Language.beval st' (Language.post (P f)) = false ->\n P0 (Language.SCall f) st Language.Wrong n) ->\n(forall (st : Language.state) (o : Language.outcome) (f n : nat),\n Language.beval st (Language.pre (P f)) = true ->\n Language.exec P (Language.body (P f)) st o n ->\n P0 (Language.body (P f)) st o n ->\n Language.stops o -> P0 (Language.SCall f) st o n) ->\nforall (s : Language.stmt) (s0 : Language.state)\n  (o : Language.outcome) (n : nat),\nLanguage.exec P s s0 o n -> P0 s s0 o n",
+      "binders": {
+        "P": "Language.program",
+        "P0": "Language.stmt ->\n        Language.state -> Language.outcome -> nat -> SProp"
+      }
+    },
+    "Clef.RFC0004.Language.fdecl": {
+      "type": "Set",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.framed": {
+      "type": "Language.program -> Prop",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.holds": {
+      "type": "Language.state -> list Language.bexp -> Prop",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.holds_after_frame": {
+      "type": "forall (P : Language.program) (c : Language.stmt)\n  (st st' : Language.state) (n : nat) (G : list Language.bexp),\nLanguage.framed P ->\nLanguage.exec P c st (Language.Done st') n ->\nLanguage.holds st G ->\n(forall g : Language.bexp,\n List.In g G ->\n forall y : Language.var,\n List.In y (Language.assigned P c) -> Language.mentions y g = false) ->\nLanguage.holds st' G",
+      "binders": {
+        "G": "list Language.bexp",
+        "P": "Language.program",
+        "c": "Language.stmt",
+        "n": "nat",
+        "st": "Language.state",
+        "st'": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Language.holds_app": {
+      "type": "forall (st : Language.state) (G1 G2 : list Language.bexp),\nLanguage.holds st (G1 ++ G2) <->\nLanguage.holds st G1 /\\ Language.holds st G2",
+      "binders": {
+        "G1": "list Language.bexp",
+        "G2": "list Language.bexp",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Language.holds_cons": {
+      "type": "forall (st : Language.state) (g : Language.bexp)\n  (G : list Language.bexp),\nLanguage.holds st (g :: G) <->\nLanguage.beval st g = true /\\ Language.holds st G",
+      "binders": {
+        "G": "list Language.bexp",
+        "g": "Language.bexp",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Language.holds_filter": {
+      "type": "forall (st : Language.state) (p : Language.bexp -> bool)\n  (G : list Language.bexp),\nLanguage.holds st G -> Language.holds st (List.filter p G)",
+      "binders": {
+        "G": "list Language.bexp",
+        "p": "Language.bexp -> bool",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Language.holds_nil": {
+      "type": "forall st : Language.state, Language.holds st nil",
+      "binders": {
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Language.mentions": {
+      "type": "Language.var -> Language.bexp -> bool",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.mentions_false": {
+      "type": "forall (x : Language.var) (b : Language.bexp),\nLanguage.mentions x b = false -> ~ List.In x (Language.bvars b)",
+      "binders": {
+        "b": "Language.bexp",
+        "x": "Language.var"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Language.modifies": {
+      "type": "Language.fdecl -> list Language.var",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.no_checks_none_run": {
+      "type": "forall (P : Language.program) (c : Language.stmt)\n  (st : Language.state) (o : Language.outcome) \n  (n : nat),\n(forall f : nat, Language.checks (Language.body (P f)) = 0) ->\nLanguage.checks c = 0 -> Language.exec P c st o n -> n = 0",
+      "binders": {
+        "P": "Language.program",
+        "c": "Language.stmt",
+        "n": "nat",
+        "o": "Language.outcome",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Language.outcome": {
+      "type": "Set",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.outcome_ind": {
+      "type": "forall P : Language.outcome -> Prop,\n(forall st : Language.state, P (Language.Done st)) ->\nP Language.Trap ->\nP Language.Wrong -> forall o : Language.outcome, P o",
+      "binders": {
+        "P": "Language.outcome -> Prop"
+      }
+    },
+    "Clef.RFC0004.Language.outcome_rec": {
+      "type": "forall P : Language.outcome -> Set,\n(forall st : Language.state, P (Language.Done st)) ->\nP Language.Trap ->\nP Language.Wrong -> forall o : Language.outcome, P o",
+      "binders": {
+        "P": "Language.outcome -> Set"
+      }
+    },
+    "Clef.RFC0004.Language.outcome_rect": {
+      "type": "forall P : Language.outcome -> Type,\n(forall st : Language.state, P (Language.Done st)) ->\nP Language.Trap ->\nP Language.Wrong -> forall o : Language.outcome, P o",
+      "binders": {
+        "P": "Language.outcome -> Type"
+      }
+    },
+    "Clef.RFC0004.Language.outcome_sind": {
+      "type": "forall P : Language.outcome -> SProp,\n(forall st : Language.state, P (Language.Done st)) ->\nP Language.Trap ->\nP Language.Wrong -> forall o : Language.outcome, P o",
+      "binders": {
+        "P": "Language.outcome -> SProp"
+      }
+    },
+    "Clef.RFC0004.Language.post": {
+      "type": "Language.fdecl -> Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.pre": {
+      "type": "Language.fdecl -> Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.program": {
+      "type": "Set",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.size": {
+      "type": "Language.stmt -> nat",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.state": {
+      "type": "Set",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.stmt": {
+      "type": "Set",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.stmt_ind": {
+      "type": "forall P : Language.stmt -> Prop,\nP Language.SSkip ->\n(forall (x : Language.var) (a : Language.aexp),\n P (Language.SAssign x a)) ->\n(forall (x : Language.var) (r : Language.bexp) (a : Language.aexp),\n P (Language.SPrim x r a)) ->\n(forall c1 : Language.stmt,\n P c1 -> forall c2 : Language.stmt, P c2 -> P (Language.SSeq c1 c2)) ->\n(forall (b : Language.bexp) (c1 : Language.stmt),\n P c1 -> forall c2 : Language.stmt, P c2 -> P (Language.SIf b c1 c2)) ->\n(forall (b inv : Language.bexp) (c : Language.stmt),\n P c -> P (Language.SWhile b inv c)) ->\n(forall b : Language.bexp, P (Language.SProve b)) ->\n(forall b : Language.bexp, P (Language.SAssert b)) ->\n(forall f : nat, P (Language.SCall f)) ->\nforall s : Language.stmt, P s",
+      "binders": {
+        "P": "Language.stmt -> Prop"
+      }
+    },
+    "Clef.RFC0004.Language.stmt_rec": {
+      "type": "forall P : Language.stmt -> Set,\nP Language.SSkip ->\n(forall (x : Language.var) (a : Language.aexp),\n P (Language.SAssign x a)) ->\n(forall (x : Language.var) (r : Language.bexp) (a : Language.aexp),\n P (Language.SPrim x r a)) ->\n(forall c1 : Language.stmt,\n P c1 -> forall c2 : Language.stmt, P c2 -> P (Language.SSeq c1 c2)) ->\n(forall (b : Language.bexp) (c1 : Language.stmt),\n P c1 -> forall c2 : Language.stmt, P c2 -> P (Language.SIf b c1 c2)) ->\n(forall (b inv : Language.bexp) (c : Language.stmt),\n P c -> P (Language.SWhile b inv c)) ->\n(forall b : Language.bexp, P (Language.SProve b)) ->\n(forall b : Language.bexp, P (Language.SAssert b)) ->\n(forall f : nat, P (Language.SCall f)) ->\nforall s : Language.stmt, P s",
+      "binders": {
+        "P": "Language.stmt -> Set"
+      }
+    },
+    "Clef.RFC0004.Language.stmt_rect": {
+      "type": "forall P : Language.stmt -> Type,\nP Language.SSkip ->\n(forall (x : Language.var) (a : Language.aexp),\n P (Language.SAssign x a)) ->\n(forall (x : Language.var) (r : Language.bexp) (a : Language.aexp),\n P (Language.SPrim x r a)) ->\n(forall c1 : Language.stmt,\n P c1 -> forall c2 : Language.stmt, P c2 -> P (Language.SSeq c1 c2)) ->\n(forall (b : Language.bexp) (c1 : Language.stmt),\n P c1 -> forall c2 : Language.stmt, P c2 -> P (Language.SIf b c1 c2)) ->\n(forall (b inv : Language.bexp) (c : Language.stmt),\n P c -> P (Language.SWhile b inv c)) ->\n(forall b : Language.bexp, P (Language.SProve b)) ->\n(forall b : Language.bexp, P (Language.SAssert b)) ->\n(forall f : nat, P (Language.SCall f)) ->\nforall s : Language.stmt, P s",
+      "binders": {
+        "P": "Language.stmt -> Type"
+      }
+    },
+    "Clef.RFC0004.Language.stmt_sind": {
+      "type": "forall P : Language.stmt -> SProp,\nP Language.SSkip ->\n(forall (x : Language.var) (a : Language.aexp),\n P (Language.SAssign x a)) ->\n(forall (x : Language.var) (r : Language.bexp) (a : Language.aexp),\n P (Language.SPrim x r a)) ->\n(forall c1 : Language.stmt,\n P c1 -> forall c2 : Language.stmt, P c2 -> P (Language.SSeq c1 c2)) ->\n(forall (b : Language.bexp) (c1 : Language.stmt),\n P c1 -> forall c2 : Language.stmt, P c2 -> P (Language.SIf b c1 c2)) ->\n(forall (b inv : Language.bexp) (c : Language.stmt),\n P c -> P (Language.SWhile b inv c)) ->\n(forall b : Language.bexp, P (Language.SProve b)) ->\n(forall b : Language.bexp, P (Language.SAssert b)) ->\n(forall f : nat, P (Language.SCall f)) ->\nforall s : Language.stmt, P s",
+      "binders": {
+        "P": "Language.stmt -> SProp"
+      }
+    },
+    "Clef.RFC0004.Language.stops": {
+      "type": "Language.outcome -> Prop",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.update": {
+      "type": "Language.state -> Language.var -> BinNums.Z -> Language.state",
+      "binders": {}
+    },
+    "Clef.RFC0004.Language.var": {
+      "type": "Set",
+      "binders": {}
+    },
+    "Clef.RFC0004.Paths.NoDup_map_prefix": {
+      "type": "forall (h : Language.bexp) (L : list (list Language.bexp)),\nList.NoDup L ->\nList.NoDup\n  (ListDef.map (fun q : list Language.bexp => ((h :: nil) ++ q)%list)\n     L)",
+      "binders": {
+        "L": "list (list Language.bexp)",
+        "h": "Language.bexp"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Paths.all_of": {
+      "type": "list Language.bexp -> Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Paths.all_of_holds": {
+      "type": "forall (st : Language.state) (G : list Language.bexp),\nLanguage.beval st (Paths.all_of G) = true <-> Language.holds st G",
+      "binders": {
+        "G": "list Language.bexp",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Paths.any_of": {
+      "type": "list (list Language.bexp) -> Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Paths.any_of_size": {
+      "type": "forall E : list (list Language.bexp),\nlength E <= Language.bsize (Paths.any_of E)",
+      "binders": {
+        "E": "list (list Language.bexp)"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Paths.disjunctive_join_exact": {
+      "type": "forall (E : list (list Language.bexp)) (st : Language.state),\nLanguage.beval st (Paths.any_of E) = true <->\n(exists G : list Language.bexp, List.In G E /\\ Language.holds st G)",
+      "binders": {
+        "E": "list (list Language.bexp)",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Paths.disjunctive_join_grows": {
+      "type": "forall k : nat,\nPeanoNat.Nat.pow 2 k <=\nLanguage.bsize (Paths.any_of (Paths.paths (Inference.chain k)))",
+      "binders": {
+        "k": "nat"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Paths.hi": {
+      "type": "Paths.interval -> BinNums.Z",
+      "binders": {}
+    },
+    "Clef.RFC0004.Paths.hull": {
+      "type": "Paths.interval -> Paths.interval -> Paths.interval",
+      "binders": {}
+    },
+    "Clef.RFC0004.Paths.hull_is_exact_falsified": {
+      "type": "~\n(forall (i j : Paths.interval) (x : Language.var) (b : Language.bexp),\n (forall st : Language.var -> BinNums.Z,\n  Paths.in_itv (st x) i \\/ Paths.in_itv (st x) j ->\n  Language.beval st b = true) ->\n forall st : Language.var -> BinNums.Z,\n Paths.in_itv (st x) (Paths.hull i j) -> Language.beval st b = true)",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Paths.hull_is_least": {
+      "type": "forall i j k : Paths.interval,\nBinInt.Z.le (Paths.lo i) (Paths.hi i) ->\nBinInt.Z.le (Paths.lo j) (Paths.hi j) ->\n(forall v : BinNums.Z,\n Paths.in_itv v i \\/ Paths.in_itv v j -> Paths.in_itv v k) ->\nBinInt.Z.le (Paths.lo k) (Paths.lo (Paths.hull i j)) /\\\nBinInt.Z.le (Paths.hi (Paths.hull i j)) (Paths.hi k)",
+      "binders": {
+        "i": "Paths.interval",
+        "j": "Paths.interval",
+        "k": "Paths.interval"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Paths.hull_is_sound": {
+      "type": "forall (i j : Paths.interval) (v : BinNums.Z),\nPaths.in_itv v i \\/ Paths.in_itv v j ->\nPaths.in_itv v (Paths.hull i j)",
+      "binders": {
+        "i": "Paths.interval",
+        "j": "Paths.interval",
+        "v": "BinNums.Z"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Paths.hull_proves_the_shared_bound": {
+      "type": "forall x : Language.var,\nPaths.lt_rule\n  (BinNums.Zpos (BinNums.xI (BinNums.xO (BinNums.xO BinNums.xH))))\n  (Paths.hull Paths.size_then Paths.size_else) =\ntrue /\\\n(forall st : Language.var -> BinNums.Z,\n Paths.in_itv (st x) (Paths.hull Paths.size_then Paths.size_else) ->\n Language.beval st\n   (Language.BLt\n      (Language.ANum\n         (BinNums.Zpos\n            (BinNums.xI (BinNums.xO (BinNums.xO BinNums.xH)))))\n      (Language.AVar x)) =\n true)",
+      "binders": {
+        "x": "Language.var"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Paths.in_itv": {
+      "type": "BinNums.Z -> Paths.interval -> Prop",
+      "binders": {}
+    },
+    "Clef.RFC0004.Paths.interval": {
+      "type": "Set",
+      "binders": {}
+    },
+    "Clef.RFC0004.Paths.length_paths_seq": {
+      "type": "forall L1 L2 : list (list Language.bexp),\nlength\n  (List.flat_map\n     (fun p : list Language.bexp =>\n      ListDef.map (fun q : list Language.bexp => (p ++ q)%list) L2)\n     L1) =\nlength L1 * length L2",
+      "binders": {
+        "L1": "list (list Language.bexp)",
+        "L2": "list (list Language.bexp)"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Paths.lo": {
+      "type": "Paths.interval -> BinNums.Z",
+      "binders": {}
+    },
+    "Clef.RFC0004.Paths.lt_rule": {
+      "type": "BinNums.Z -> Paths.interval -> bool",
+      "binders": {}
+    },
+    "Clef.RFC0004.Paths.lt_rule_sound": {
+      "type": "forall (n : BinNums.Z) (i : Paths.interval) (v : BinNums.Z),\nPaths.lt_rule n i = true -> Paths.in_itv v i -> BinInt.Z.lt n v",
+      "binders": {
+        "i": "Paths.interval",
+        "n": "BinNums.Z",
+        "v": "BinNums.Z"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Paths.path_environments_double": {
+      "type": "forall k : nat,\nlength (Paths.paths (Inference.chain k)) = PeanoNat.Nat.pow 2 k",
+      "binders": {
+        "k": "nat"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Paths.paths": {
+      "type": "Language.stmt -> list (list Language.bexp)",
+      "binders": {}
+    },
+    "Clef.RFC0004.Paths.paths_distinct": {
+      "type": "forall k : nat, List.NoDup (Paths.paths (Inference.chain k))",
+      "binders": {
+        "k": "nat"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Paths.size_else": {
+      "type": "Paths.interval",
+      "binders": {}
+    },
+    "Clef.RFC0004.Paths.size_then": {
+      "type": "Paths.interval",
+      "binders": {}
+    },
+    "Clef.RFC0004.Purity.CAdd": {
+      "type": "Purity.cexp -> Purity.cexp -> Purity.cexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Purity.CAnd": {
+      "type": "Purity.cexp -> Purity.cexp -> Purity.cexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Purity.CDiv": {
+      "type": "Purity.cexp -> Purity.cexp -> Purity.cexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Purity.CEq": {
+      "type": "Purity.cexp -> Purity.cexp -> Purity.cexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Purity.CLt": {
+      "type": "Purity.cexp -> Purity.cexp -> Purity.cexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Purity.CNot": {
+      "type": "Purity.cexp -> Purity.cexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Purity.CNum": {
+      "type": "BinNums.Z -> Purity.cexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Purity.CPrint": {
+      "type": "Purity.cexp -> Purity.cexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Purity.CVar": {
+      "type": "Language.var -> Purity.cexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Purity.Emits": {
+      "type": "list BinNums.Z -> Purity.obs",
+      "binders": {}
+    },
+    "Clef.RFC0004.Purity.Trapped": {
+      "type": "Purity.obs",
+      "binders": {}
+    },
+    "Clef.RFC0004.Purity.Undefined": {
+      "type": "Purity.obs",
+      "binders": {}
+    },
+    "Clef.RFC0004.Purity.bin": {
+      "type": "(BinNums.Z -> BinNums.Z -> option BinNums.Z) ->\noption (BinNums.Z * list BinNums.Z) ->\noption (BinNums.Z * list BinNums.Z) ->\noption (BinNums.Z * list BinNums.Z)",
+      "binders": {}
+    },
+    "Clef.RFC0004.Purity.bin_some": {
+      "type": "forall (f : BinNums.Z -> BinNums.Z -> option BinNums.Z)\n  (u v w : BinNums.Z) (t1 t2 : list BinNums.Z),\nf u v = Some w ->\nPurity.bin f (Some (u, t1)) (Some (v, t2)) = Some (w, (t1 ++ t2)%list)",
+      "binders": {
+        "f": "BinNums.Z -> BinNums.Z -> option BinNums.Z",
+        "t1": "list BinNums.Z",
+        "t2": "list BinNums.Z",
+        "u": "BinNums.Z",
+        "v": "BinNums.Z",
+        "w": "BinNums.Z"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Purity.bin_trace": {
+      "type": "forall (f : BinNums.Z -> BinNums.Z -> option BinNums.Z)\n  (r1 r2 : option (BinNums.Z * list BinNums.Z)) \n  (v : BinNums.Z) (t : list BinNums.Z),\nPurity.bin f r1 r2 = Some (v, t) ->\nexists\n  (u1 : BinNums.Z) (t1 : list BinNums.Z) (u2 : BinNums.Z) \n(t2 : list BinNums.Z),\n  r1 = Some (u1, t1) /\\ r2 = Some (u2, t2) /\\ t = (t1 ++ t2)%list",
+      "binders": {
+        "f": "BinNums.Z -> BinNums.Z -> option BinNums.Z",
+        "r1": "option (BinNums.Z * list BinNums.Z)",
+        "r2": "option (BinNums.Z * list BinNums.Z)",
+        "t": "list BinNums.Z",
+        "v": "BinNums.Z"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Purity.ceval": {
+      "type": "Language.state -> Purity.cexp -> option (BinNums.Z * list BinNums.Z)",
+      "binders": {}
+    },
+    "Clef.RFC0004.Purity.cexp": {
+      "type": "Set",
+      "binders": {}
+    },
+    "Clef.RFC0004.Purity.cexp_ind": {
+      "type": "forall P : Purity.cexp -> Prop,\n(forall n : BinNums.Z, P (Purity.CNum n)) ->\n(forall x : Language.var, P (Purity.CVar x)) ->\n(forall a : Purity.cexp,\n P a -> forall b : Purity.cexp, P b -> P (Purity.CAdd a b)) ->\n(forall a : Purity.cexp,\n P a -> forall b : Purity.cexp, P b -> P (Purity.CDiv a b)) ->\n(forall a : Purity.cexp,\n P a -> forall b : Purity.cexp, P b -> P (Purity.CEq a b)) ->\n(forall a : Purity.cexp,\n P a -> forall b : Purity.cexp, P b -> P (Purity.CLt a b)) ->\n(forall a : Purity.cexp, P a -> P (Purity.CNot a)) ->\n(forall a : Purity.cexp,\n P a -> forall b : Purity.cexp, P b -> P (Purity.CAnd a b)) ->\n(forall a : Purity.cexp, P a -> P (Purity.CPrint a)) ->\nforall c : Purity.cexp, P c",
+      "binders": {
+        "P": "Purity.cexp -> Prop"
+      }
+    },
+    "Clef.RFC0004.Purity.cexp_rec": {
+      "type": "forall P : Purity.cexp -> Set,\n(forall n : BinNums.Z, P (Purity.CNum n)) ->\n(forall x : Language.var, P (Purity.CVar x)) ->\n(forall a : Purity.cexp,\n P a -> forall b : Purity.cexp, P b -> P (Purity.CAdd a b)) ->\n(forall a : Purity.cexp,\n P a -> forall b : Purity.cexp, P b -> P (Purity.CDiv a b)) ->\n(forall a : Purity.cexp,\n P a -> forall b : Purity.cexp, P b -> P (Purity.CEq a b)) ->\n(forall a : Purity.cexp,\n P a -> forall b : Purity.cexp, P b -> P (Purity.CLt a b)) ->\n(forall a : Purity.cexp, P a -> P (Purity.CNot a)) ->\n(forall a : Purity.cexp,\n P a -> forall b : Purity.cexp, P b -> P (Purity.CAnd a b)) ->\n(forall a : Purity.cexp, P a -> P (Purity.CPrint a)) ->\nforall c : Purity.cexp, P c",
+      "binders": {
+        "P": "Purity.cexp -> Set"
+      }
+    },
+    "Clef.RFC0004.Purity.cexp_rect": {
+      "type": "forall P : Purity.cexp -> Type,\n(forall n : BinNums.Z, P (Purity.CNum n)) ->\n(forall x : Language.var, P (Purity.CVar x)) ->\n(forall a : Purity.cexp,\n P a -> forall b : Purity.cexp, P b -> P (Purity.CAdd a b)) ->\n(forall a : Purity.cexp,\n P a -> forall b : Purity.cexp, P b -> P (Purity.CDiv a b)) ->\n(forall a : Purity.cexp,\n P a -> forall b : Purity.cexp, P b -> P (Purity.CEq a b)) ->\n(forall a : Purity.cexp,\n P a -> forall b : Purity.cexp, P b -> P (Purity.CLt a b)) ->\n(forall a : Purity.cexp, P a -> P (Purity.CNot a)) ->\n(forall a : Purity.cexp,\n P a -> forall b : Purity.cexp, P b -> P (Purity.CAnd a b)) ->\n(forall a : Purity.cexp, P a -> P (Purity.CPrint a)) ->\nforall c : Purity.cexp, P c",
+      "binders": {
+        "P": "Purity.cexp -> Type"
+      }
+    },
+    "Clef.RFC0004.Purity.cexp_sind": {
+      "type": "forall P : Purity.cexp -> SProp,\n(forall n : BinNums.Z, P (Purity.CNum n)) ->\n(forall x : Language.var, P (Purity.CVar x)) ->\n(forall a : Purity.cexp,\n P a -> forall b : Purity.cexp, P b -> P (Purity.CAdd a b)) ->\n(forall a : Purity.cexp,\n P a -> forall b : Purity.cexp, P b -> P (Purity.CDiv a b)) ->\n(forall a : Purity.cexp,\n P a -> forall b : Purity.cexp, P b -> P (Purity.CEq a b)) ->\n(forall a : Purity.cexp,\n P a -> forall b : Purity.cexp, P b -> P (Purity.CLt a b)) ->\n(forall a : Purity.cexp, P a -> P (Purity.CNot a)) ->\n(forall a : Purity.cexp,\n P a -> forall b : Purity.cexp, P b -> P (Purity.CAnd a b)) ->\n(forall a : Purity.cexp, P a -> P (Purity.CPrint a)) ->\nforall c : Purity.cexp, P c",
+      "binders": {
+        "P": "Purity.cexp -> SProp"
+      }
+    },
+    "Clef.RFC0004.Purity.check_all": {
+      "type": "Language.state -> list Purity.cexp -> option bool",
+      "binders": {}
+    },
+    "Clef.RFC0004.Purity.core_contracts_are_language_expressions": {
+      "type": "forall (e : Purity.cexp) (b : Language.bexp),\nPurity.to_bexp e = Some b ->\nforall st : Language.state,\nPurity.ceval st e =\nSome\n  (if Language.beval st b then BinNums.Zpos BinNums.xH else BinNums.Z0,\n   nil)",
+      "binders": {
+        "b": "Language.bexp",
+        "e": "Purity.cexp"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Purity.effectful_requirement_erasure_falsified": {
+      "type": "~\n(forall (st : Language.state) (r : Purity.cexp) (tb : list BinNums.Z),\n Purity.holds_c st r ->\n Purity.run_checked st r tb = Purity.run_erased tb)",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Purity.guarded": {
+      "type": "list Language.var -> Purity.cexp -> bool",
+      "binders": {}
+    },
+    "Clef.RFC0004.Purity.guarded_defined": {
+      "type": "forall (st : Language.state) (e : Purity.cexp)\n  (nz : list Language.var),\nPurity.guarded nz e = true ->\n(forall x : Language.var, List.In x nz -> st x <> BinNums.Z0) ->\nexists (v : BinNums.Z) (t : list BinNums.Z),\n  Purity.ceval st e = Some (v, t)",
+      "binders": {
+        "e": "Purity.cexp",
+        "nz": "list Language.var",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Purity.guarded_requirement_defined": {
+      "type": "(forall st : nat -> BinNums.Z,\n st 0 <> BinNums.Z0 -> Purity.ceval st Purity.ten_div_x <> None) /\\\nPurity.ordered nil (Purity.x_nonzero :: Purity.ten_div_x :: nil) =\ntrue /\\\n(forall st : Language.state,\n Purity.check_all st (Purity.x_nonzero :: Purity.ten_div_x :: nil) <>\n None) /\\\nPurity.ordered nil (Purity.ten_div_x :: Purity.x_nonzero :: nil) =\nfalse /\\\nPurity.check_all (fun _ : Language.var => BinNums.Z0)\n  (Purity.ten_div_x :: Purity.x_nonzero :: nil) =\nNone",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Purity.holds_c": {
+      "type": "Language.state -> Purity.cexp -> Prop",
+      "binders": {}
+    },
+    "Clef.RFC0004.Purity.learns": {
+      "type": "Purity.cexp -> list Language.var",
+      "binders": {}
+    },
+    "Clef.RFC0004.Purity.learns_sound": {
+      "type": "forall (st : Language.state) (r : Purity.cexp) \n  (v : BinNums.Z) (t : list BinNums.Z),\nPurity.ceval st r = Some (v, t) ->\nv <> BinNums.Z0 ->\nforall x : Language.var,\nList.In x (Purity.learns r) -> st x <> BinNums.Z0",
+      "binders": {
+        "r": "Purity.cexp",
+        "st": "Language.state",
+        "t": "list BinNums.Z",
+        "v": "BinNums.Z"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Purity.noisy": {
+      "type": "Purity.cexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Purity.obs": {
+      "type": "Set",
+      "binders": {}
+    },
+    "Clef.RFC0004.Purity.obs_ind": {
+      "type": "forall P : Purity.obs -> Prop,\n(forall t : list BinNums.Z, P (Purity.Emits t)) ->\nP Purity.Trapped -> P Purity.Undefined -> forall o : Purity.obs, P o",
+      "binders": {
+        "P": "Purity.obs -> Prop"
+      }
+    },
+    "Clef.RFC0004.Purity.obs_rec": {
+      "type": "forall P : Purity.obs -> Set,\n(forall t : list BinNums.Z, P (Purity.Emits t)) ->\nP Purity.Trapped -> P Purity.Undefined -> forall o : Purity.obs, P o",
+      "binders": {
+        "P": "Purity.obs -> Set"
+      }
+    },
+    "Clef.RFC0004.Purity.obs_rect": {
+      "type": "forall P : Purity.obs -> Type,\n(forall t : list BinNums.Z, P (Purity.Emits t)) ->\nP Purity.Trapped -> P Purity.Undefined -> forall o : Purity.obs, P o",
+      "binders": {
+        "P": "Purity.obs -> Type"
+      }
+    },
+    "Clef.RFC0004.Purity.obs_sind": {
+      "type": "forall P : Purity.obs -> SProp,\n(forall t : list BinNums.Z, P (Purity.Emits t)) ->\nP Purity.Trapped -> P Purity.Undefined -> forall o : Purity.obs, P o",
+      "binders": {
+        "P": "Purity.obs -> SProp"
+      }
+    },
+    "Clef.RFC0004.Purity.ordered": {
+      "type": "list Language.var -> list Purity.cexp -> bool",
+      "binders": {}
+    },
+    "Clef.RFC0004.Purity.ordered_requirements_defined": {
+      "type": "forall rs : list Purity.cexp,\nPurity.ordered nil rs = true ->\nforall st : Language.state, Purity.check_all st rs <> None",
+      "binders": {
+        "rs": "list Purity.cexp"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Purity.pure_total_requirements_erasable": {
+      "type": "forall (P : Language.program) (b : Language.bexp)\n  (st : Language.state),\n(forall (o : Language.outcome) (n : nat),\n Language.exec P (Language.SProve b) st o n ->\n n = 0 /\\ (o = Language.Done st \\/ o = Language.Wrong)) /\\\n(Language.beval st b = true ->\n forall (o : Language.outcome) (n : nat),\n Language.exec P (Language.SProve b) st o n <->\n Language.exec P Language.SSkip st o n)",
+      "binders": {
+        "P": "Language.program",
+        "b": "Language.bexp",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Purity.random_requirement_falsified": {
+      "type": "~\n(exists b : Language.bexp,\n   forall (rnd : nat -> BinNums.Z) (st : Language.state),\n   Language.beval st b = BinInt.Z.eqb (rnd 0) BinNums.Z0)",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Purity.run_checked": {
+      "type": "Language.state -> Purity.cexp -> list BinNums.Z -> Purity.obs",
+      "binders": {}
+    },
+    "Clef.RFC0004.Purity.run_erased": {
+      "type": "list BinNums.Z -> Purity.obs",
+      "binders": {}
+    },
+    "Clef.RFC0004.Purity.safe_divisor": {
+      "type": "list Language.var -> Purity.cexp -> bool",
+      "binders": {}
+    },
+    "Clef.RFC0004.Purity.silent": {
+      "type": "Purity.cexp -> bool",
+      "binders": {}
+    },
+    "Clef.RFC0004.Purity.silent_emits_nothing": {
+      "type": "forall (st : Language.state) (e : Purity.cexp),\nPurity.silent e = true ->\nforall (v : BinNums.Z) (t : list BinNums.Z),\nPurity.ceval st e = Some (v, t) -> t = nil",
+      "binders": {
+        "e": "Purity.cexp",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Purity.silent_requirement_erasable": {
+      "type": "forall (st : Language.state) (r : Purity.cexp) (tb : list BinNums.Z),\nPurity.silent r = true ->\nPurity.holds_c st r ->\nPurity.run_checked st r tb = Purity.run_erased tb",
+      "binders": {
+        "r": "Purity.cexp",
+        "st": "Language.state",
+        "tb": "list BinNums.Z"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Purity.ten_div_x": {
+      "type": "Purity.cexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Purity.to_aexp": {
+      "type": "Purity.cexp -> option Language.aexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Purity.to_aexp_agrees": {
+      "type": "forall (st : Language.state) (e : Purity.cexp) (a : Language.aexp),\nPurity.to_aexp e = Some a ->\nPurity.ceval st e = Some (Language.aeval st a, nil)",
+      "binders": {
+        "a": "Language.aexp",
+        "e": "Purity.cexp",
+        "st": "Language.state"
+      },
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Purity.to_bexp": {
+      "type": "Purity.cexp -> option Language.bexp",
+      "binders": {}
+    },
+    "Clef.RFC0004.Purity.undefined_requirement_falsified": {
+      "type": "~\n(forall st : Language.state, Purity.ceval st Purity.ten_div_x <> None)",
+      "binders": {},
+      "assumptions": "closed"
+    },
+    "Clef.RFC0004.Purity.x_nonzero": {
+      "type": "Purity.cexp",
       "binders": {}
     },
     "Clef.Spec.Runtime.HAtom": {

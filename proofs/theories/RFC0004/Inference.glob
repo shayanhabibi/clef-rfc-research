@@ -1,0 +1,956 @@
+DIGEST c168b476f0613d7d00e477ae211b4175
+FClef.RFC0004.Inference
+R27:32 Stdlib.ZArith.ZArith <> <> lib
+R34:37 Stdlib.Lists.List <> <> lib
+R39:42 Stdlib.Bool.Bool <> <> lib
+R44:46 Stdlib.micromega.Lia <> <> lib
+R56:68 Stdlib.Lists.List ListNotations <> mod
+R96:111 Clef.RFC0004.Language <> <> lib
+def 1694:1695 <> wp
+R1702:1705 Clef.RFC0004.Language <> stmt ind
+binder 1698:1698 <> c:1
+R1713:1716 Clef.RFC0004.Language <> bexp ind
+binder 1709:1709 <> Q:2
+R1721:1724 Clef.RFC0004.Language <> bexp ind
+R1737:1737 Clef.RFC0004.Inference <> c:1 var
+R1748:1752 Clef.RFC0004.Language <> SSkip constr
+R1757:1757 Clef.RFC0004.Inference <> Q:2 var
+R1763:1769 Clef.RFC0004.Language <> SAssign constr
+R1778:1783 Clef.RFC0004.Language <> bsubst def
+R1789:1789 Clef.RFC0004.Inference <> Q:2 var
+R1795:1799 Clef.RFC0004.Language <> SPrim constr
+R1810:1813 Clef.RFC0004.Language <> BAnd constr
+R1818:1823 Clef.RFC0004.Language <> bsubst def
+R1829:1829 Clef.RFC0004.Inference <> Q:2 var
+R1836:1839 Clef.RFC0004.Language <> SSeq constr
+R1850:1851 Clef.RFC0004.Inference <> wp:3 def
+R1857:1858 Clef.RFC0004.Inference <> wp:3 def
+R1863:1863 Clef.RFC0004.Inference <> Q:2 var
+R1870:1872 Clef.RFC0004.Language <> SIf constr
+R1885:1888 Clef.RFC0004.Language <> BAnd constr
+R1891:1894 Clef.RFC0004.Language <> BImp def
+R1899:1900 Clef.RFC0004.Inference <> wp:3 def
+R1905:1905 Clef.RFC0004.Inference <> Q:2 var
+R1910:1913 Clef.RFC0004.Language <> BImp def
+R1916:1919 Clef.RFC0004.Language <> BNot constr
+R1925:1926 Clef.RFC0004.Inference <> wp:3 def
+R1931:1931 Clef.RFC0004.Inference <> Q:2 var
+R1939:1944 Clef.RFC0004.Language <> SProve constr
+R1951:1954 Clef.RFC0004.Language <> BAnd constr
+R1958:1958 Clef.RFC0004.Inference <> Q:2 var
+R1964:1970 Clef.RFC0004.Language <> SAssert constr
+R1977:1980 Clef.RFC0004.Language <> BImp def
+R1984:1984 Clef.RFC0004.Inference <> Q:2 var
+R1990:1995 Clef.RFC0004.Language <> SWhile constr
+R2005:2009 Clef.RFC0004.Language <> SCall constr
+R2016:2021 Clef.RFC0004.Language <> BFalse constr
+R2016:2021 Clef.RFC0004.Language <> BFalse constr
+def 2140:2148 <> loop_free
+R2155:2158 Clef.RFC0004.Language <> stmt ind
+binder 2151:2151 <> c:5
+R2163:2166 Corelib.Init.Datatypes <> bool ind
+R2179:2179 Clef.RFC0004.Inference <> c:5 var
+R2190:2195 Clef.RFC0004.Language <> SWhile constr
+R2205:2209 Clef.RFC0004.Language <> SCall constr
+R2216:2220 Corelib.Init.Datatypes <> false constr
+R2216:2220 Corelib.Init.Datatypes <> false constr
+R2226:2229 Clef.RFC0004.Language <> SSeq constr
+R2239:2241 Clef.RFC0004.Language <> SIf constr
+R2266:2269 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R2254:2262 Clef.RFC0004.Inference <> loop_free:6 def
+R2270:2278 Clef.RFC0004.Inference <> loop_free:6 def
+R2266:2269 Corelib.Init.Datatypes <> ::bool_scope:x_'&&'_x not
+R2254:2262 Clef.RFC0004.Inference <> loop_free:6 def
+R2270:2278 Clef.RFC0004.Inference <> loop_free:6 def
+R2292:2295 Corelib.Init.Datatypes <> true constr
+def 2535:2538 <> safe
+R2545:2551 Clef.RFC0004.Language <> program def
+binder 2541:2541 <> P:8
+R2559:2562 Clef.RFC0004.Language <> stmt ind
+binder 2555:2555 <> c:9
+R2571:2575 Clef.RFC0004.Language <> state def
+binder 2566:2567 <> st:10
+R2583:2586 Clef.RFC0004.Language <> bexp ind
+binder 2579:2579 <> Q:11
+binder 2608:2608 <> o:12
+binder 2610:2610 <> n:13
+R2628:2631 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R2613:2616 Clef.RFC0004.Language <> exec ind
+R2618:2618 Clef.RFC0004.Inference <> P:8 var
+R2620:2620 Clef.RFC0004.Inference <> c:9 var
+R2622:2623 Clef.RFC0004.Inference <> st:10 var
+R2625:2625 Clef.RFC0004.Inference <> o:12 var
+R2627:2627 Clef.RFC0004.Inference <> n:13 var
+R2642:2645 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R2633:2636 Corelib.Init.Logic <> ::type_scope:x_'<>'_x not
+R2632:2632 Clef.RFC0004.Inference <> o:12 var
+R2637:2641 Clef.RFC0004.Language <> Wrong constr
+binder 2653:2655 <> st':14
+R2670:2673 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R2659:2661 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R2658:2658 Clef.RFC0004.Inference <> o:12 var
+R2662:2665 Clef.RFC0004.Language <> Done constr
+R2667:2669 Clef.RFC0004.Inference <> st':14 var
+R2685:2687 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R2674:2678 Clef.RFC0004.Language <> beval def
+R2680:2682 Clef.RFC0004.Inference <> st':14 var
+R2684:2684 Clef.RFC0004.Inference <> Q:11 var
+R2688:2691 Corelib.Init.Datatypes <> true constr
+prf 2701:2713 <> wp_sound_exec
+R2720:2726 Clef.RFC0004.Language <> program def
+binder 2716:2716 <> P:15
+R2734:2737 Clef.RFC0004.Language <> stmt ind
+binder 2730:2730 <> c:16
+R2746:2750 Clef.RFC0004.Language <> state def
+binder 2741:2742 <> st:17
+R2758:2764 Clef.RFC0004.Language <> outcome ind
+binder 2754:2754 <> o:18
+R2772:2774 Corelib.Init.Datatypes <> nat ind
+binder 2768:2768 <> n:19
+R2796:2799 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R2781:2784 Clef.RFC0004.Language <> exec ind
+R2786:2786 Clef.RFC0004.Inference <> P:15 var
+R2788:2788 Clef.RFC0004.Inference <> c:16 var
+R2790:2791 Clef.RFC0004.Inference <> st:17 var
+R2793:2793 Clef.RFC0004.Inference <> o:18 var
+R2795:2795 Clef.RFC0004.Inference <> n:19 var
+binder 2807:2807 <> Q:20
+R2834:2839 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R2827:2829 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R2810:2814 Clef.RFC0004.Language <> beval def
+R2816:2817 Clef.RFC0004.Inference <> st:17 var
+R2820:2821 Clef.RFC0004.Inference <> wp def
+R2823:2823 Clef.RFC0004.Inference <> c:16 var
+R2825:2825 Clef.RFC0004.Inference <> Q:20 var
+R2830:2833 Corelib.Init.Datatypes <> true constr
+R2850:2853 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R2841:2844 Corelib.Init.Logic <> ::type_scope:x_'<>'_x not
+R2840:2840 Clef.RFC0004.Inference <> o:18 var
+R2845:2849 Clef.RFC0004.Language <> Wrong constr
+binder 2861:2863 <> st':21
+R2878:2881 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R2867:2869 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R2866:2866 Clef.RFC0004.Inference <> o:18 var
+R2870:2873 Clef.RFC0004.Language <> Done constr
+R2875:2877 Clef.RFC0004.Inference <> st':21 var
+R2893:2895 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R2882:2886 Clef.RFC0004.Language <> beval def
+R2888:2890 Clef.RFC0004.Inference <> st':21 var
+R2892:2892 Clef.RFC0004.Inference <> Q:20 var
+R2896:2899 Corelib.Init.Datatypes <> true constr
+R2967:2970 Clef.RFC0004.Language <> BImp def
+R3134:3147 Clef.RFC0004.Language <> bsubst_correct thm
+R3134:3147 Clef.RFC0004.Language <> bsubst_correct thm
+R3134:3147 Clef.RFC0004.Language <> bsubst_correct thm
+R3171:3179 Corelib.Init.Datatypes <> andb_prop thm
+R3171:3179 Corelib.Init.Datatypes <> andb_prop thm
+R3269:3282 Clef.RFC0004.Language <> bsubst_correct thm
+R3269:3282 Clef.RFC0004.Language <> bsubst_correct thm
+R3269:3282 Clef.RFC0004.Language <> bsubst_correct thm
+R3306:3314 Corelib.Init.Datatypes <> andb_prop thm
+R3306:3314 Corelib.Init.Datatypes <> andb_prop thm
+R3368:3369 Clef.RFC0004.Inference <> wp def
+R3368:3369 Clef.RFC0004.Inference <> wp def
+R3452:3453 Clef.RFC0004.Inference <> wp def
+R3452:3453 Clef.RFC0004.Inference <> wp def
+R3578:3588 Stdlib.Bool.Bool <> andb_true_r thm
+R3578:3588 Stdlib.Bool.Bool <> andb_true_r thm
+R3578:3588 Stdlib.Bool.Bool <> andb_true_r thm
+R3743:3751 Corelib.Init.Datatypes <> andb_prop thm
+R3743:3751 Corelib.Init.Datatypes <> andb_prop thm
+R3851:3859 Corelib.Init.Datatypes <> andb_prop thm
+R3851:3859 Corelib.Init.Datatypes <> andb_prop thm
+prf 4450:4475 <> inferred_requirement_sound
+R4482:4488 Clef.RFC0004.Language <> program def
+binder 4478:4478 <> P:22
+R4496:4499 Clef.RFC0004.Language <> stmt ind
+binder 4492:4492 <> c:23
+R4507:4510 Clef.RFC0004.Language <> bexp ind
+binder 4503:4503 <> Q:24
+R4519:4523 Clef.RFC0004.Language <> state def
+binder 4514:4515 <> st:25
+R4535:4541 Clef.RFC0004.Language <> outcome ind
+binder 4531:4531 <> o:26
+R4549:4551 Corelib.Init.Datatypes <> nat ind
+binder 4545:4545 <> n:27
+R4582:4585 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R4575:4577 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4558:4562 Clef.RFC0004.Language <> beval def
+R4564:4565 Clef.RFC0004.Inference <> st:25 var
+R4568:4569 Clef.RFC0004.Inference <> wp def
+R4571:4571 Clef.RFC0004.Inference <> c:23 var
+R4573:4573 Clef.RFC0004.Inference <> Q:24 var
+R4578:4581 Corelib.Init.Datatypes <> true constr
+R4601:4606 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R4586:4589 Clef.RFC0004.Language <> exec ind
+R4591:4591 Clef.RFC0004.Inference <> P:22 var
+R4593:4593 Clef.RFC0004.Inference <> c:23 var
+R4595:4596 Clef.RFC0004.Inference <> st:25 var
+R4598:4598 Clef.RFC0004.Inference <> o:26 var
+R4600:4600 Clef.RFC0004.Inference <> n:27 var
+R4617:4620 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R4608:4611 Corelib.Init.Logic <> ::type_scope:x_'<>'_x not
+R4607:4607 Clef.RFC0004.Inference <> o:26 var
+R4612:4616 Clef.RFC0004.Language <> Wrong constr
+binder 4628:4630 <> st':28
+R4645:4648 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R4634:4636 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4633:4633 Clef.RFC0004.Inference <> o:26 var
+R4637:4640 Clef.RFC0004.Language <> Done constr
+R4642:4644 Clef.RFC0004.Inference <> st':28 var
+R4660:4662 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4649:4653 Clef.RFC0004.Language <> beval def
+R4655:4657 Clef.RFC0004.Inference <> st':28 var
+R4659:4659 Clef.RFC0004.Inference <> Q:24 var
+R4663:4666 Corelib.Init.Datatypes <> true constr
+R4698:4710 Clef.RFC0004.Inference <> wp_sound_exec thm
+R4698:4710 Clef.RFC0004.Inference <> wp_sound_exec thm
+prf 5082:5109 <> inferred_requirement_weakest
+R5116:5122 Clef.RFC0004.Language <> program def
+binder 5112:5112 <> P:29
+R5130:5133 Clef.RFC0004.Language <> stmt ind
+binder 5126:5126 <> c:30
+R5141:5144 Clef.RFC0004.Language <> bexp ind
+binder 5137:5137 <> Q:31
+R5153:5157 Clef.RFC0004.Language <> state def
+binder 5148:5149 <> st:32
+R5182:5185 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R5175:5177 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5164:5172 Clef.RFC0004.Inference <> loop_free def
+R5174:5174 Clef.RFC0004.Inference <> c:30 var
+R5178:5181 Corelib.Init.Datatypes <> true constr
+R5199:5202 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R5186:5189 Clef.RFC0004.Inference <> safe def
+R5191:5191 Clef.RFC0004.Inference <> P:29 var
+R5193:5193 Clef.RFC0004.Inference <> c:30 var
+R5195:5196 Clef.RFC0004.Inference <> st:32 var
+R5198:5198 Clef.RFC0004.Inference <> Q:31 var
+R5220:5222 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5203:5207 Clef.RFC0004.Language <> beval def
+R5209:5210 Clef.RFC0004.Inference <> st:32 var
+R5213:5214 Clef.RFC0004.Inference <> wp def
+R5216:5216 Clef.RFC0004.Inference <> c:30 var
+R5218:5218 Clef.RFC0004.Inference <> Q:31 var
+R5223:5226 Corelib.Init.Datatypes <> true constr
+R5425:5429 Clef.RFC0004.Language <> XSkip constr
+R5425:5429 Clef.RFC0004.Language <> XSkip constr
+R5482:5495 Clef.RFC0004.Language <> bsubst_correct thm
+R5482:5495 Clef.RFC0004.Language <> bsubst_correct thm
+R5482:5495 Clef.RFC0004.Language <> bsubst_correct thm
+R5516:5522 Clef.RFC0004.Language <> XAssign constr
+R5516:5522 Clef.RFC0004.Language <> XAssign constr
+R5581:5585 Clef.RFC0004.Language <> beval def
+R5581:5585 Clef.RFC0004.Language <> beval def
+R5621:5634 Clef.RFC0004.Language <> bsubst_correct thm
+R5621:5634 Clef.RFC0004.Language <> bsubst_correct thm
+R5621:5634 Clef.RFC0004.Language <> bsubst_correct thm
+R5655:5659 Clef.RFC0004.Language <> XPrim constr
+R5655:5659 Clef.RFC0004.Language <> XPrim constr
+R5738:5747 Clef.RFC0004.Language <> XPrimWrong constr
+R5738:5747 Clef.RFC0004.Language <> XPrimWrong constr
+R5796:5804 Corelib.Init.Datatypes <> andb_prop thm
+R5796:5804 Corelib.Init.Datatypes <> andb_prop thm
+R6036:6039 Clef.RFC0004.Language <> XSeq constr
+R6036:6039 Clef.RFC0004.Language <> XSeq constr
+R6155:6162 Clef.RFC0004.Language <> XSeqStop constr
+R6169:6173 Clef.RFC0004.Language <> Wrong constr
+R6186:6186 Corelib.Init.Logic <> I constr
+R6155:6162 Clef.RFC0004.Language <> XSeqStop constr
+R6169:6173 Clef.RFC0004.Language <> Wrong constr
+R6186:6186 Corelib.Init.Logic <> I constr
+R6222:6230 Corelib.Init.Datatypes <> andb_prop thm
+R6222:6230 Corelib.Init.Datatypes <> andb_prop thm
+R6257:6260 Clef.RFC0004.Language <> BImp def
+R6284:6288 Clef.RFC0004.Language <> beval def
+R6284:6288 Clef.RFC0004.Language <> beval def
+R6324:6334 Stdlib.Bool.Bool <> andb_true_r thm
+R6324:6334 Stdlib.Bool.Bool <> andb_true_r thm
+R6324:6334 Stdlib.Bool.Bool <> andb_true_r thm
+R6397:6403 Clef.RFC0004.Language <> XIfTrue constr
+R6397:6403 Clef.RFC0004.Language <> XIfTrue constr
+R6495:6502 Clef.RFC0004.Language <> XIfFalse constr
+R6495:6502 Clef.RFC0004.Language <> XIfFalse constr
+R6542:6546 Clef.RFC0004.Language <> beval def
+R6542:6546 Clef.RFC0004.Language <> beval def
+R6592:6597 Clef.RFC0004.Language <> XProve constr
+R6592:6597 Clef.RFC0004.Language <> XProve constr
+R6666:6676 Clef.RFC0004.Language <> XProveWrong constr
+R6666:6676 Clef.RFC0004.Language <> XProveWrong constr
+R6722:6725 Clef.RFC0004.Language <> BImp def
+R6745:6749 Clef.RFC0004.Language <> beval def
+R6745:6749 Clef.RFC0004.Language <> beval def
+R6810:6816 Clef.RFC0004.Language <> XAssert constr
+R6810:6816 Clef.RFC0004.Language <> XAssert constr
+prf 6984:6991 <> wp_exact
+R6998:7004 Clef.RFC0004.Language <> program def
+binder 6994:6994 <> P:33
+R7012:7015 Clef.RFC0004.Language <> stmt ind
+binder 7008:7008 <> c:34
+R7023:7026 Clef.RFC0004.Language <> bexp ind
+binder 7019:7019 <> Q:35
+R7035:7039 Clef.RFC0004.Language <> state def
+binder 7030:7031 <> st:36
+R7064:7068 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R7111:7111 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R7057:7059 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7046:7054 Clef.RFC0004.Inference <> loop_free def
+R7056:7056 Clef.RFC0004.Inference <> c:34 var
+R7060:7063 Corelib.Init.Datatypes <> true constr
+R7093:7097 Corelib.Init.Logic <> ::type_scope:x_'<->'_x not
+R7086:7088 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7069:7073 Clef.RFC0004.Language <> beval def
+R7075:7076 Clef.RFC0004.Inference <> st:36 var
+R7079:7080 Clef.RFC0004.Inference <> wp def
+R7082:7082 Clef.RFC0004.Inference <> c:34 var
+R7084:7084 Clef.RFC0004.Inference <> Q:35 var
+R7089:7092 Corelib.Init.Datatypes <> true constr
+R7098:7101 Clef.RFC0004.Inference <> safe def
+R7103:7103 Clef.RFC0004.Inference <> P:33 var
+R7105:7105 Clef.RFC0004.Inference <> c:34 var
+R7107:7108 Clef.RFC0004.Inference <> st:36 var
+R7110:7110 Clef.RFC0004.Inference <> Q:35 var
+R7169:7194 Clef.RFC0004.Inference <> inferred_requirement_sound thm
+R7169:7194 Clef.RFC0004.Inference <> inferred_requirement_sound thm
+R7226:7253 Clef.RFC0004.Inference <> inferred_requirement_weakest thm
+R7226:7253 Clef.RFC0004.Inference <> inferred_requirement_weakest thm
+prf 7779:7810 <> declared_requirement_is_stronger
+R7817:7823 Clef.RFC0004.Language <> program def
+binder 7813:7813 <> P:37
+R7831:7834 Clef.RFC0004.Language <> stmt ind
+binder 7827:7827 <> c:38
+R7846:7849 Clef.RFC0004.Language <> bexp ind
+binder 7838:7838 <> Q:39
+binder 7840:7842 <> req:40
+R7874:7879 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R7867:7869 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7856:7864 Clef.RFC0004.Inference <> loop_free def
+R7866:7866 Clef.RFC0004.Inference <> c:38 var
+R7870:7873 Corelib.Init.Datatypes <> true constr
+R7880:7880 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R7928:7934 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+binder 7888:7889 <> st:41
+R7911:7914 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R7904:7906 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7892:7896 Clef.RFC0004.Language <> beval def
+R7898:7899 Clef.RFC0004.Inference <> st:41 var
+R7901:7903 Clef.RFC0004.Inference <> req:40 var
+R7907:7910 Corelib.Init.Datatypes <> true constr
+R7915:7918 Clef.RFC0004.Inference <> safe def
+R7920:7920 Clef.RFC0004.Inference <> P:37 var
+R7922:7922 Clef.RFC0004.Inference <> c:38 var
+R7924:7925 Clef.RFC0004.Inference <> st:41 var
+R7927:7927 Clef.RFC0004.Inference <> Q:39 var
+binder 7942:7943 <> st:42
+R7965:7968 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R7958:7960 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7946:7950 Clef.RFC0004.Language <> beval def
+R7952:7953 Clef.RFC0004.Inference <> st:42 var
+R7955:7957 Clef.RFC0004.Inference <> req:40 var
+R7961:7964 Corelib.Init.Datatypes <> true constr
+R7986:7988 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7969:7973 Clef.RFC0004.Language <> beval def
+R7975:7976 Clef.RFC0004.Inference <> st:42 var
+R7979:7980 Clef.RFC0004.Inference <> wp def
+R7982:7982 Clef.RFC0004.Inference <> c:38 var
+R7984:7984 Clef.RFC0004.Inference <> Q:39 var
+R7989:7992 Corelib.Init.Datatypes <> true constr
+R8029:8056 Clef.RFC0004.Inference <> inferred_requirement_weakest thm
+R8029:8056 Clef.RFC0004.Inference <> inferred_requirement_weakest thm
+def 8195:8199 <> index
+R8203:8205 Clef.RFC0004.Language <> var def
+def 8228:8233 <> result
+R8237:8239 Clef.RFC0004.Language <> var def
+def 8262:8264 <> len
+R8268:8270 Clef.RFC0004.Language <> var def
+def 8376:8385 <> getAt_body
+R8389:8392 Clef.RFC0004.Language <> stmt ind
+R8399:8403 Clef.RFC0004.Language <> SPrim constr
+R8405:8410 Clef.RFC0004.Inference <> result def
+R8413:8416 Clef.RFC0004.Language <> BAnd constr
+R8419:8421 Clef.RFC0004.Language <> BLe constr
+R8424:8427 Clef.RFC0004.Language <> ANum constr
+R8433:8436 Clef.RFC0004.Language <> AVar constr
+R8438:8442 Clef.RFC0004.Inference <> index def
+R8447:8449 Clef.RFC0004.Language <> BLt constr
+R8452:8455 Clef.RFC0004.Language <> AVar constr
+R8457:8461 Clef.RFC0004.Inference <> index def
+R8465:8468 Clef.RFC0004.Language <> AVar constr
+R8470:8472 Clef.RFC0004.Inference <> len def
+R8478:8481 Clef.RFC0004.Language <> ANum constr
+def 8576:8589 <> getAt_declared
+R8593:8596 Clef.RFC0004.Language <> bexp ind
+R8601:8603 Clef.RFC0004.Language <> BLt constr
+R8606:8609 Clef.RFC0004.Language <> AVar constr
+R8611:8615 Clef.RFC0004.Inference <> index def
+R8619:8622 Clef.RFC0004.Language <> ANum constr
+prf 9483:9518 <> declared_requirement_rejects_callers
+R9525:9531 Clef.RFC0004.Language <> program def
+binder 9521:9521 <> P:43
+R9538:9538 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R9622:9629 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R9703:9703 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R9539:9545 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R9548:9549 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 9546:9547 <> st:44
+R9587:9590 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R9580:9582 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9550:9554 Clef.RFC0004.Language <> beval def
+R9556:9557 Clef.RFC0004.Inference <> st:44 var
+R9560:9561 Clef.RFC0004.Inference <> wp def
+R9563:9572 Clef.RFC0004.Inference <> getAt_body def
+R9574:9578 Clef.RFC0004.Language <> BTrue constr
+R9583:9586 Corelib.Init.Datatypes <> true constr
+R9614:9616 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9591:9595 Clef.RFC0004.Language <> beval def
+R9597:9598 Clef.RFC0004.Inference <> st:44 var
+R9600:9613 Clef.RFC0004.Inference <> getAt_declared def
+R9617:9621 Corelib.Init.Datatypes <> false constr
+R9630:9636 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R9639:9640 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 9637:9638 <> st:45
+R9671:9674 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R9664:9666 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9641:9645 Clef.RFC0004.Language <> beval def
+R9647:9648 Clef.RFC0004.Inference <> st:45 var
+R9650:9663 Clef.RFC0004.Inference <> getAt_declared def
+R9667:9670 Corelib.Init.Datatypes <> true constr
+R9675:9678 Clef.RFC0004.Language <> exec ind
+R9680:9680 Clef.RFC0004.Inference <> P:43 var
+R9682:9691 Clef.RFC0004.Inference <> getAt_body def
+R9693:9694 Clef.RFC0004.Inference <> st:45 var
+R9696:9700 Clef.RFC0004.Language <> Wrong constr
+R9734:9739 Clef.RFC0004.Language <> update def
+R9742:9747 Clef.RFC0004.Language <> update def
+R9762:9766 Clef.RFC0004.Inference <> index def
+R9771:9773 Clef.RFC0004.Inference <> len def
+R9734:9739 Clef.RFC0004.Language <> update def
+R9742:9747 Clef.RFC0004.Language <> update def
+R9762:9766 Clef.RFC0004.Inference <> index def
+R9771:9773 Clef.RFC0004.Inference <> len def
+R9812:9817 Clef.RFC0004.Language <> update def
+R9820:9825 Clef.RFC0004.Language <> update def
+R9840:9844 Clef.RFC0004.Inference <> index def
+R9849:9851 Clef.RFC0004.Inference <> len def
+R9812:9817 Clef.RFC0004.Language <> update def
+R9820:9825 Clef.RFC0004.Language <> update def
+R9840:9844 Clef.RFC0004.Inference <> index def
+R9849:9851 Clef.RFC0004.Inference <> len def
+R9891:9900 Clef.RFC0004.Language <> XPrimWrong constr
+R9891:9900 Clef.RFC0004.Language <> XPrimWrong constr
+def 10353:10358 <> branch
+R10362:10365 Clef.RFC0004.Language <> stmt ind
+R10370:10372 Clef.RFC0004.Language <> SIf constr
+R10375:10377 Clef.RFC0004.Language <> BLt constr
+R10380:10383 Clef.RFC0004.Language <> AVar constr
+R10385:10389 Clef.RFC0004.Inference <> index def
+R10393:10396 Clef.RFC0004.Language <> ANum constr
+R10402:10406 Clef.RFC0004.Language <> SSkip constr
+R10408:10412 Clef.RFC0004.Language <> SSkip constr
+def 10507:10511 <> chain
+R10518:10520 Corelib.Init.Datatypes <> nat ind
+binder 10514:10514 <> k:46
+R10525:10528 Clef.RFC0004.Language <> stmt ind
+R10541:10541 Clef.RFC0004.Inference <> k:46 var
+R10552:10552 Corelib.Init.Datatypes <> O constr
+R10557:10561 Clef.RFC0004.Language <> SSkip constr
+R10567:10567 Corelib.Init.Datatypes <> S constr
+R10575:10578 Clef.RFC0004.Language <> SSeq constr
+R10580:10585 Clef.RFC0004.Inference <> branch def
+R10588:10592 Clef.RFC0004.Inference <> chain:47 def
+prf 10612:10626 <> bsize_wp_branch
+R10633:10636 Clef.RFC0004.Language <> bexp ind
+binder 10629:10629 <> W:49
+R10660:10662 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R10641:10645 Clef.RFC0004.Language <> bsize def
+R10648:10649 Clef.RFC0004.Inference <> wp def
+R10651:10656 Clef.RFC0004.Inference <> branch def
+R10658:10658 Clef.RFC0004.Inference <> W:49 var
+R10665:10667 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R10669:10671 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R10672:10676 Clef.RFC0004.Language <> bsize def
+R10678:10678 Clef.RFC0004.Inference <> W:49 var
+R10700:10705 Clef.RFC0004.Inference <> branch def
+prf 11085:11109 <> inferred_tree_exponential
+R11116:11118 Corelib.Init.Datatypes <> nat ind
+binder 11112:11112 <> k:50
+R11126:11129 Clef.RFC0004.Language <> bexp ind
+binder 11122:11122 <> Q:51
+R11152:11155 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R11142:11144 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R11138:11140 Stdlib.Arith.PeanoNat <> ::nat_scope:x_'^'_x not
+R11141:11141 Clef.RFC0004.Inference <> k:50 var
+R11145:11149 Clef.RFC0004.Language <> bsize def
+R11151:11151 Clef.RFC0004.Inference <> Q:51 var
+R11156:11160 Clef.RFC0004.Language <> bsize def
+R11163:11164 Clef.RFC0004.Inference <> wp def
+R11167:11171 Clef.RFC0004.Inference <> chain def
+R11173:11173 Clef.RFC0004.Inference <> k:50 var
+R11176:11176 Clef.RFC0004.Inference <> Q:51 var
+R11247:11248 Clef.RFC0004.Inference <> wp def
+R11251:11255 Clef.RFC0004.Inference <> chain def
+R11258:11258 Corelib.Init.Datatypes <> S constr
+R11273:11274 Clef.RFC0004.Inference <> wp def
+R11276:11281 Clef.RFC0004.Inference <> branch def
+R11284:11285 Clef.RFC0004.Inference <> wp def
+R11288:11292 Clef.RFC0004.Inference <> chain def
+R11247:11248 Clef.RFC0004.Inference <> wp def
+R11251:11255 Clef.RFC0004.Inference <> chain def
+R11258:11258 Corelib.Init.Datatypes <> S constr
+R11273:11274 Clef.RFC0004.Inference <> wp def
+R11276:11281 Clef.RFC0004.Inference <> branch def
+R11284:11285 Clef.RFC0004.Inference <> wp def
+R11288:11292 Clef.RFC0004.Inference <> chain def
+R11314:11328 Clef.RFC0004.Inference <> bsize_wp_branch thm
+R11314:11328 Clef.RFC0004.Inference <> bsize_wp_branch thm
+R11314:11328 Clef.RFC0004.Inference <> bsize_wp_branch thm
+def 11437:11444 <> subterms
+R11451:11454 Clef.RFC0004.Language <> bexp ind
+binder 11447:11447 <> b:52
+R11459:11462 Corelib.Init.Datatypes <> list ind
+R11464:11467 Clef.RFC0004.Language <> bexp ind
+R11475:11478 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R11474:11474 Clef.RFC0004.Inference <> b:52 var
+R11485:11485 Clef.RFC0004.Inference <> b:52 var
+R11501:11504 Clef.RFC0004.Language <> BNot constr
+R11511:11518 Clef.RFC0004.Inference <> subterms:53 def
+R11531:11534 Clef.RFC0004.Language <> BAnd constr
+R11542:11544 Clef.RFC0004.Language <> BOr constr
+R11563:11566 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R11553:11560 Clef.RFC0004.Inference <> subterms:53 def
+R11567:11574 Clef.RFC0004.Inference <> subterms:53 def
+R11563:11566 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R11553:11560 Clef.RFC0004.Inference <> subterms:53 def
+R11567:11574 Clef.RFC0004.Inference <> subterms:53 def
+R11592:11593 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+def 11745:11752 <> dag_size
+R11759:11762 Clef.RFC0004.Language <> bexp ind
+binder 11755:11755 <> b:55
+R11767:11769 Corelib.Init.Datatypes <> nat ind
+R11774:11779 Corelib.Init.Datatypes <> length def
+R11782:11786 Stdlib.Lists.List <> nodup def
+R11801:11808 Clef.RFC0004.Inference <> subterms def
+R11810:11810 Clef.RFC0004.Inference <> b:55 var
+R11788:11798 Clef.RFC0004.Language <> bexp_eq_dec thm
+def 11890:11901 <> branch_nodes
+R11908:11911 Clef.RFC0004.Language <> bexp ind
+binder 11904:11904 <> W:56
+R11916:11919 Corelib.Init.Datatypes <> list ind
+R11921:11924 Clef.RFC0004.Language <> bexp ind
+R11940:11942 Clef.RFC0004.Language <> BLt constr
+R11945:11948 Clef.RFC0004.Language <> AVar constr
+R11950:11954 Clef.RFC0004.Inference <> index def
+R11958:11961 Clef.RFC0004.Language <> ANum constr
+binder 11935:11935 <> g:57
+R11971:11971 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R11983:11984 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R11999:12000 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R12007:12008 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R12010:12011 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R12033:12034 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R12048:12048 Stdlib.Lists.List ListNotations ::list_scope:'['_x_';'_x_';'_'..'_';'_x_']' not
+R11972:11973 Clef.RFC0004.Inference <> wp def
+R11975:11980 Clef.RFC0004.Inference <> branch def
+R11982:11982 Clef.RFC0004.Inference <> W:56 var
+R11985:11987 Clef.RFC0004.Language <> BOr constr
+R11990:11993 Clef.RFC0004.Language <> BNot constr
+R11995:11995 Clef.RFC0004.Inference <> g:57 var
+R11998:11998 Clef.RFC0004.Inference <> W:56 var
+R12001:12004 Clef.RFC0004.Language <> BNot constr
+R12006:12006 Clef.RFC0004.Inference <> g:57 var
+R12009:12009 Clef.RFC0004.Inference <> g:57 var
+R12012:12014 Clef.RFC0004.Language <> BOr constr
+R12017:12020 Clef.RFC0004.Language <> BNot constr
+R12023:12026 Clef.RFC0004.Language <> BNot constr
+R12028:12028 Clef.RFC0004.Inference <> g:57 var
+R12032:12032 Clef.RFC0004.Inference <> W:56 var
+R12035:12038 Clef.RFC0004.Language <> BNot constr
+R12041:12044 Clef.RFC0004.Language <> BNot constr
+R12046:12046 Clef.RFC0004.Inference <> g:57 var
+prf 12058:12072 <> subterms_branch
+R12079:12082 Clef.RFC0004.Language <> bexp ind
+binder 12075:12075 <> W:58
+R12089:12092 Stdlib.Lists.List <> incl def
+R12134:12137 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R12120:12131 Clef.RFC0004.Inference <> branch_nodes def
+R12133:12133 Clef.RFC0004.Inference <> W:58 var
+R12138:12145 Clef.RFC0004.Inference <> subterms def
+R12147:12147 Clef.RFC0004.Inference <> W:58 var
+R12095:12102 Clef.RFC0004.Inference <> subterms def
+R12105:12106 Clef.RFC0004.Inference <> wp def
+R12108:12113 Clef.RFC0004.Inference <> branch def
+R12115:12115 Clef.RFC0004.Inference <> W:58 var
+R12180:12191 Clef.RFC0004.Inference <> branch_nodes def
+R12201:12206 Clef.RFC0004.Inference <> branch def
+R12234:12237 Clef.RFC0004.Language <> BImp def
+R12302:12305 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R12302:12305 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R12353:12354 Stdlib.Lists.List <> In def
+R12360:12363 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R12353:12354 Stdlib.Lists.List <> In def
+R12360:12363 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R12411:12412 Stdlib.Lists.List <> In def
+R12418:12421 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R12411:12412 Stdlib.Lists.List <> In def
+R12418:12421 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R12381:12389 Stdlib.Lists.List <> in_app_or thm
+R12524:12532 Stdlib.Lists.List <> in_or_app thm
+R12381:12389 Stdlib.Lists.List <> in_app_or thm
+R12524:12532 Stdlib.Lists.List <> in_or_app thm
+R12524:12532 Stdlib.Lists.List <> in_or_app thm
+prf 12566:12580 <> dag_size_branch
+R12587:12590 Clef.RFC0004.Language <> bexp ind
+binder 12583:12583 <> W:59
+R12618:12621 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R12596:12603 Clef.RFC0004.Inference <> dag_size def
+R12606:12607 Clef.RFC0004.Inference <> wp def
+R12609:12614 Clef.RFC0004.Inference <> branch def
+R12616:12616 Clef.RFC0004.Inference <> W:59 var
+R12623:12625 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R12626:12633 Clef.RFC0004.Inference <> dag_size def
+R12635:12635 Clef.RFC0004.Inference <> W:59 var
+R12659:12666 Clef.RFC0004.Inference <> dag_size def
+R12735:12753 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R12684:12689 Corelib.Init.Datatypes <> length def
+R12692:12696 Stdlib.Lists.List <> nodup def
+R12711:12718 Clef.RFC0004.Inference <> subterms def
+R12721:12722 Clef.RFC0004.Inference <> wp def
+R12724:12729 Clef.RFC0004.Inference <> branch def
+R12698:12708 Clef.RFC0004.Language <> bexp_eq_dec thm
+R12754:12759 Corelib.Init.Datatypes <> length def
+R12776:12779 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R12762:12773 Clef.RFC0004.Inference <> branch_nodes def
+R12780:12784 Stdlib.Lists.List <> nodup def
+R12799:12806 Clef.RFC0004.Inference <> subterms def
+R12786:12796 Clef.RFC0004.Language <> bexp_eq_dec thm
+R12735:12753 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R12684:12689 Corelib.Init.Datatypes <> length def
+R12692:12696 Stdlib.Lists.List <> nodup def
+R12711:12718 Clef.RFC0004.Inference <> subterms def
+R12721:12722 Clef.RFC0004.Inference <> wp def
+R12724:12729 Clef.RFC0004.Inference <> branch def
+R12698:12708 Clef.RFC0004.Language <> bexp_eq_dec thm
+R12754:12759 Corelib.Init.Datatypes <> length def
+R12776:12779 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R12762:12773 Clef.RFC0004.Inference <> branch_nodes def
+R12780:12784 Stdlib.Lists.List <> nodup def
+R12799:12806 Clef.RFC0004.Inference <> subterms def
+R12786:12796 Clef.RFC0004.Language <> bexp_eq_dec thm
+R12829:12845 Stdlib.Lists.List <> NoDup_incl_length thm
+R12855:12865 Stdlib.Lists.List <> NoDup_nodup thm
+R12829:12845 Stdlib.Lists.List <> NoDup_incl_length thm
+R12855:12865 Stdlib.Lists.List <> NoDup_nodup thm
+R12894:12901 Stdlib.Lists.List <> nodup_In thm
+R12894:12901 Stdlib.Lists.List <> nodup_In thm
+R12916:12930 Clef.RFC0004.Inference <> subterms_branch thm
+R12916:12930 Clef.RFC0004.Inference <> subterms_branch thm
+R12949:12957 Stdlib.Lists.List <> in_app_or thm
+R12985:12993 Stdlib.Lists.List <> in_or_app thm
+R12949:12957 Stdlib.Lists.List <> in_app_or thm
+R12985:12993 Stdlib.Lists.List <> in_or_app thm
+R12985:12993 Stdlib.Lists.List <> in_or_app thm
+R13033:13040 Stdlib.Lists.List <> nodup_In thm
+R13033:13040 Stdlib.Lists.List <> nodup_In thm
+R13065:13074 Stdlib.Lists.List <> length_app thm
+R13065:13074 Stdlib.Lists.List <> length_app thm
+R13065:13074 Stdlib.Lists.List <> length_app thm
+prf 13714:13734 <> inferred_graph_linear
+R13741:13743 Corelib.Init.Datatypes <> nat ind
+binder 13737:13737 <> k:60
+R13751:13754 Clef.RFC0004.Language <> bexp ind
+binder 13747:13747 <> Q:61
+R13787:13790 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R13762:13769 Clef.RFC0004.Inference <> dag_size def
+R13772:13773 Clef.RFC0004.Inference <> wp def
+R13776:13780 Clef.RFC0004.Inference <> chain def
+R13782:13782 Clef.RFC0004.Inference <> k:60 var
+R13785:13785 Clef.RFC0004.Inference <> Q:61 var
+R13801:13803 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R13791:13798 Clef.RFC0004.Inference <> dag_size def
+R13800:13800 Clef.RFC0004.Inference <> Q:61 var
+R13805:13807 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R13808:13808 Clef.RFC0004.Inference <> k:60 var
+R13878:13879 Clef.RFC0004.Inference <> wp def
+R13882:13886 Clef.RFC0004.Inference <> chain def
+R13889:13889 Corelib.Init.Datatypes <> S constr
+R13904:13905 Clef.RFC0004.Inference <> wp def
+R13907:13912 Clef.RFC0004.Inference <> branch def
+R13915:13916 Clef.RFC0004.Inference <> wp def
+R13919:13923 Clef.RFC0004.Inference <> chain def
+R13878:13879 Clef.RFC0004.Inference <> wp def
+R13882:13886 Clef.RFC0004.Inference <> chain def
+R13889:13889 Corelib.Init.Datatypes <> S constr
+R13904:13905 Clef.RFC0004.Inference <> wp def
+R13907:13912 Clef.RFC0004.Inference <> branch def
+R13915:13916 Clef.RFC0004.Inference <> wp def
+R13919:13923 Clef.RFC0004.Inference <> chain def
+R13949:13963 Clef.RFC0004.Inference <> dag_size_branch thm
+R13966:13967 Clef.RFC0004.Inference <> wp def
+R13970:13974 Clef.RFC0004.Inference <> chain def
+R13949:13963 Clef.RFC0004.Inference <> dag_size_branch thm
+R13966:13967 Clef.RFC0004.Inference <> wp def
+R13970:13974 Clef.RFC0004.Inference <> chain def
+prf 14830:14862 <> branch_requirement_is_implication
+R14869:14875 Clef.RFC0004.Language <> program def
+binder 14865:14865 <> P:62
+R14885:14888 Clef.RFC0004.Language <> bexp ind
+binder 14879:14879 <> g:63
+binder 14881:14881 <> p:64
+R14900:14903 Clef.RFC0004.Language <> stmt ind
+binder 14892:14893 <> c1:65
+binder 14895:14896 <> c2:66
+R14911:14914 Clef.RFC0004.Language <> bexp ind
+binder 14907:14907 <> Q:67
+R14927:14931 Clef.RFC0004.Language <> state def
+binder 14922:14923 <> st:68
+R14957:14960 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R14950:14952 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R14938:14946 Clef.RFC0004.Inference <> loop_free def
+R14948:14949 Clef.RFC0004.Inference <> c1:65 var
+R14953:14956 Corelib.Init.Datatypes <> true constr
+R14980:14986 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R15153:15153 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R14973:14975 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R14961:14969 Clef.RFC0004.Inference <> loop_free def
+R14971:14972 Clef.RFC0004.Inference <> c2:66 var
+R14976:14979 Corelib.Init.Datatypes <> true constr
+R15030:15037 Corelib.Init.Logic <> ::type_scope:x_'<->'_x not
+R14987:14990 Clef.RFC0004.Inference <> safe def
+R14992:14992 Clef.RFC0004.Inference <> P:62 var
+R14995:14997 Clef.RFC0004.Language <> SIf constr
+R14999:14999 Clef.RFC0004.Inference <> g:63 var
+R15002:15005 Clef.RFC0004.Language <> SSeq constr
+R15008:15013 Clef.RFC0004.Language <> SProve constr
+R15015:15015 Clef.RFC0004.Inference <> p:64 var
+R15018:15019 Clef.RFC0004.Inference <> c1:65 var
+R15022:15023 Clef.RFC0004.Inference <> c2:66 var
+R15026:15027 Clef.RFC0004.Inference <> st:68 var
+R15029:15029 Clef.RFC0004.Inference <> Q:67 var
+R15064:15070 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R15057:15059 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R15038:15042 Clef.RFC0004.Language <> beval def
+R15044:15045 Clef.RFC0004.Inference <> st:68 var
+R15048:15051 Clef.RFC0004.Language <> BImp def
+R15053:15053 Clef.RFC0004.Inference <> g:63 var
+R15055:15055 Clef.RFC0004.Inference <> p:64 var
+R15060:15063 Corelib.Init.Datatypes <> true constr
+R15071:15071 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R15107:15115 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R15152:15152 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R15089:15092 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R15082:15084 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R15072:15076 Clef.RFC0004.Language <> beval def
+R15078:15079 Clef.RFC0004.Inference <> st:68 var
+R15081:15081 Clef.RFC0004.Inference <> g:63 var
+R15085:15088 Corelib.Init.Datatypes <> true constr
+R15093:15096 Clef.RFC0004.Inference <> safe def
+R15098:15098 Clef.RFC0004.Inference <> P:62 var
+R15100:15101 Clef.RFC0004.Inference <> c1:65 var
+R15103:15104 Clef.RFC0004.Inference <> st:68 var
+R15106:15106 Clef.RFC0004.Inference <> Q:67 var
+R15134:15137 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R15126:15128 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R15116:15120 Clef.RFC0004.Language <> beval def
+R15122:15123 Clef.RFC0004.Inference <> st:68 var
+R15125:15125 Clef.RFC0004.Inference <> g:63 var
+R15129:15133 Corelib.Init.Datatypes <> false constr
+R15138:15141 Clef.RFC0004.Inference <> safe def
+R15143:15143 Clef.RFC0004.Inference <> P:62 var
+R15145:15146 Clef.RFC0004.Inference <> c2:66 var
+R15148:15149 Clef.RFC0004.Inference <> st:68 var
+R15151:15151 Clef.RFC0004.Inference <> Q:67 var
+R15193:15200 Clef.RFC0004.Inference <> wp_exact thm
+R15205:15207 Clef.RFC0004.Language <> SIf constr
+R15212:15215 Clef.RFC0004.Language <> SSeq constr
+R15218:15223 Clef.RFC0004.Language <> SProve constr
+R15193:15200 Clef.RFC0004.Inference <> wp_exact thm
+R15205:15207 Clef.RFC0004.Language <> SIf constr
+R15212:15215 Clef.RFC0004.Language <> SSeq constr
+R15218:15223 Clef.RFC0004.Language <> SProve constr
+R15193:15200 Clef.RFC0004.Inference <> wp_exact thm
+R15205:15207 Clef.RFC0004.Language <> SIf constr
+R15212:15215 Clef.RFC0004.Language <> SSeq constr
+R15218:15223 Clef.RFC0004.Language <> SProve constr
+R15297:15304 Clef.RFC0004.Inference <> wp_exact thm
+R15325:15332 Clef.RFC0004.Inference <> wp_exact thm
+R15297:15304 Clef.RFC0004.Inference <> wp_exact thm
+R15297:15304 Clef.RFC0004.Inference <> wp_exact thm
+R15325:15332 Clef.RFC0004.Inference <> wp_exact thm
+R15325:15332 Clef.RFC0004.Inference <> wp_exact thm
+R15365:15368 Clef.RFC0004.Language <> BImp def
+R15390:15394 Clef.RFC0004.Language <> beval def
+R15404:15408 Clef.RFC0004.Language <> beval def
+R15418:15422 Clef.RFC0004.Language <> beval def
+R15428:15429 Clef.RFC0004.Inference <> wp def
+R15440:15444 Clef.RFC0004.Language <> beval def
+R15450:15451 Clef.RFC0004.Inference <> wp def
+R15390:15394 Clef.RFC0004.Language <> beval def
+R15404:15408 Clef.RFC0004.Language <> beval def
+R15404:15408 Clef.RFC0004.Language <> beval def
+R15418:15422 Clef.RFC0004.Language <> beval def
+R15428:15429 Clef.RFC0004.Inference <> wp def
+R15418:15422 Clef.RFC0004.Language <> beval def
+R15428:15429 Clef.RFC0004.Inference <> wp def
+R15418:15422 Clef.RFC0004.Language <> beval def
+R15428:15429 Clef.RFC0004.Inference <> wp def
+R15418:15422 Clef.RFC0004.Language <> beval def
+R15428:15429 Clef.RFC0004.Inference <> wp def
+R15440:15444 Clef.RFC0004.Language <> beval def
+R15450:15451 Clef.RFC0004.Inference <> wp def
+R15440:15444 Clef.RFC0004.Language <> beval def
+R15450:15451 Clef.RFC0004.Inference <> wp def
+R15440:15444 Clef.RFC0004.Language <> beval def
+R15450:15451 Clef.RFC0004.Inference <> wp def
+R15440:15444 Clef.RFC0004.Language <> beval def
+R15450:15451 Clef.RFC0004.Inference <> wp def
+R15440:15444 Clef.RFC0004.Language <> beval def
+R15450:15451 Clef.RFC0004.Inference <> wp def
+R15440:15444 Clef.RFC0004.Language <> beval def
+R15450:15451 Clef.RFC0004.Inference <> wp def
+R15440:15444 Clef.RFC0004.Language <> beval def
+R15450:15451 Clef.RFC0004.Inference <> wp def
+R15440:15444 Clef.RFC0004.Language <> beval def
+R15450:15451 Clef.RFC0004.Inference <> wp def
+def 16180:16194 <> reanalysis_cost
+R16201:16203 Corelib.Init.Datatypes <> nat ind
+binder 16197:16197 <> W:69
+R16215:16218 Corelib.Init.Datatypes <> list ind
+R16220:16223 Clef.RFC0004.Language <> aexp ind
+binder 16207:16211 <> sites:70
+R16228:16230 Corelib.Init.Datatypes <> nat ind
+R16248:16250 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R16236:16241 Corelib.Init.Datatypes <> length def
+R16243:16247 Clef.RFC0004.Inference <> sites:70 var
+R16251:16251 Clef.RFC0004.Inference <> W:69 var
+def 16525:16536 <> summary_cost
+R16543:16545 Corelib.Init.Datatypes <> nat ind
+binder 16539:16539 <> W:71
+R16553:16555 Clef.RFC0004.Language <> var def
+binder 16549:16549 <> x:72
+R16565:16568 Clef.RFC0004.Language <> bexp ind
+binder 16559:16561 <> req:73
+R16580:16583 Corelib.Init.Datatypes <> list ind
+R16585:16588 Clef.RFC0004.Language <> aexp ind
+binder 16572:16576 <> sites:74
+R16593:16595 Corelib.Init.Datatypes <> nat ind
+R16604:16606 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R16603:16603 Clef.RFC0004.Inference <> W:71 var
+R16607:16616 Stdlib.Lists.List <> fold_right def
+R16664:16668 Clef.RFC0004.Inference <> sites:74 var
+binder 16623:16623 <> e:75
+binder 16625:16627 <> acc:76
+R16654:16656 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R16632:16636 Clef.RFC0004.Language <> bsize def
+R16639:16644 Clef.RFC0004.Language <> bsubst def
+R16646:16646 Clef.RFC0004.Inference <> x:72 var
+R16648:16648 Clef.RFC0004.Inference <> e:75 var
+R16650:16652 Clef.RFC0004.Inference <> req:73 var
+R16657:16659 Clef.RFC0004.Inference <> acc:76 var
+prf 16683:16694 <> bsize_bsubst
+R16701:16703 Clef.RFC0004.Language <> var def
+binder 16697:16697 <> x:77
+R16711:16714 Clef.RFC0004.Language <> aexp ind
+binder 16707:16707 <> e:78
+R16722:16725 Clef.RFC0004.Language <> bexp ind
+binder 16718:16718 <> b:79
+R16750:16752 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R16730:16734 Clef.RFC0004.Language <> bsize def
+R16737:16742 Clef.RFC0004.Language <> bsubst def
+R16744:16744 Clef.RFC0004.Inference <> x:77 var
+R16746:16746 Clef.RFC0004.Inference <> e:78 var
+R16748:16748 Clef.RFC0004.Inference <> b:79 var
+R16753:16757 Clef.RFC0004.Language <> bsize def
+R16759:16759 Clef.RFC0004.Inference <> b:79 var
+prf 16806:16814 <> bsize_pos
+R16821:16824 Clef.RFC0004.Language <> bexp ind
+binder 16817:16817 <> b:80
+R16831:16834 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R16835:16839 Clef.RFC0004.Language <> bsize def
+R16841:16841 Clef.RFC0004.Inference <> b:80 var
+prf 16892:16906 <> summary_cost_eq
+R16913:16915 Corelib.Init.Datatypes <> nat ind
+binder 16909:16909 <> W:81
+R16923:16925 Clef.RFC0004.Language <> var def
+binder 16919:16919 <> x:82
+R16935:16938 Clef.RFC0004.Language <> bexp ind
+binder 16929:16931 <> req:83
+R16950:16953 Corelib.Init.Datatypes <> list ind
+R16955:16958 Clef.RFC0004.Language <> aexp ind
+binder 16942:16946 <> sites:84
+R16991:16993 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R16965:16976 Clef.RFC0004.Inference <> summary_cost def
+R16978:16978 Clef.RFC0004.Inference <> W:81 var
+R16980:16980 Clef.RFC0004.Inference <> x:82 var
+R16982:16984 Clef.RFC0004.Inference <> req:83 var
+R16986:16990 Clef.RFC0004.Inference <> sites:84 var
+R16996:16998 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R16995:16995 Clef.RFC0004.Inference <> W:81 var
+R17011:17013 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R16999:17004 Corelib.Init.Datatypes <> length def
+R17006:17010 Clef.RFC0004.Inference <> sites:84 var
+R17014:17018 Clef.RFC0004.Language <> bsize def
+R17020:17022 Clef.RFC0004.Inference <> req:83 var
+R17046:17057 Clef.RFC0004.Inference <> summary_cost def
+R17121:17132 Clef.RFC0004.Inference <> bsize_bsubst thm
+R17121:17132 Clef.RFC0004.Inference <> bsize_bsubst thm
+R17121:17132 Clef.RFC0004.Inference <> bsize_bsubst thm
+prf 17727:17761 <> stored_contract_pays_from_two_sites
+R17768:17770 Corelib.Init.Datatypes <> nat ind
+binder 17764:17764 <> W:85
+R17778:17780 Clef.RFC0004.Language <> var def
+binder 17774:17774 <> x:86
+R17790:17793 Clef.RFC0004.Language <> bexp ind
+binder 17784:17786 <> req:87
+R17809:17812 Corelib.Init.Datatypes <> list ind
+R17814:17817 Clef.RFC0004.Language <> aexp ind
+binder 17801:17805 <> sites:88
+R17847:17850 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R17826:17829 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R17830:17835 Corelib.Init.Datatypes <> length def
+R17837:17841 Clef.RFC0004.Inference <> sites:88 var
+R17875:17880 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R17865:17868 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R17853:17855 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R17856:17860 Clef.RFC0004.Language <> bsize def
+R17862:17864 Clef.RFC0004.Inference <> req:87 var
+R17869:17869 Clef.RFC0004.Inference <> W:85 var
+R17908:17911 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R17882:17893 Clef.RFC0004.Inference <> summary_cost def
+R17895:17895 Clef.RFC0004.Inference <> W:85 var
+R17897:17897 Clef.RFC0004.Inference <> x:86 var
+R17899:17901 Clef.RFC0004.Inference <> req:87 var
+R17903:17907 Clef.RFC0004.Inference <> sites:88 var
+R17912:17926 Clef.RFC0004.Inference <> reanalysis_cost def
+R17928:17928 Clef.RFC0004.Inference <> W:85 var
+R17930:17934 Clef.RFC0004.Inference <> sites:88 var
+R17973:17987 Clef.RFC0004.Inference <> summary_cost_eq thm
+R17973:17987 Clef.RFC0004.Inference <> summary_cost_eq thm
+R17973:17987 Clef.RFC0004.Inference <> summary_cost_eq thm
+R17997:18011 Clef.RFC0004.Inference <> reanalysis_cost def
+prf 18424:18461 <> stored_contract_single_site_costs_more
+R18468:18470 Corelib.Init.Datatypes <> nat ind
+binder 18464:18464 <> W:89
+R18478:18480 Clef.RFC0004.Language <> var def
+binder 18474:18474 <> x:90
+R18490:18493 Clef.RFC0004.Language <> bexp ind
+binder 18484:18486 <> req:91
+R18501:18504 Clef.RFC0004.Language <> aexp ind
+binder 18497:18497 <> e:92
+R18533:18535 Corelib.Init.Peano <> ::nat_scope:x_'<'_x not
+R18512:18526 Clef.RFC0004.Inference <> reanalysis_cost def
+R18528:18528 Clef.RFC0004.Inference <> W:89 var
+R18530:18530 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R18532:18532 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R18531:18531 Clef.RFC0004.Inference <> e:92 var
+R18536:18547 Clef.RFC0004.Inference <> summary_cost def
+R18549:18549 Clef.RFC0004.Inference <> W:89 var
+R18551:18551 Clef.RFC0004.Inference <> x:90 var
+R18553:18555 Clef.RFC0004.Inference <> req:91 var
+R18557:18557 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R18559:18559 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R18558:18558 Clef.RFC0004.Inference <> e:92 var
+R18584:18598 Clef.RFC0004.Inference <> summary_cost_eq thm
+R18584:18598 Clef.RFC0004.Inference <> summary_cost_eq thm
+R18584:18598 Clef.RFC0004.Inference <> summary_cost_eq thm
+R18608:18622 Clef.RFC0004.Inference <> reanalysis_cost def
+R18644:18652 Clef.RFC0004.Inference <> bsize_pos thm
+R18644:18652 Clef.RFC0004.Inference <> bsize_pos thm

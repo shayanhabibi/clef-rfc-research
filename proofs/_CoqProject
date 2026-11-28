@@ -20,3 +20,13 @@ theories/RFC0003/Conversion.v
 theories/RFC0003/Elaboration.v
 theories/RFC0003/Integers.v
 theories/RFC0003/Discussion.v
+theories/RFC0004/Overview.v
+theories/RFC0004/Language.v
+theories/RFC0004/Elaboration.v
+theories/RFC0004/Discharge.v
+theories/RFC0004/Inference.v
+theories/RFC0004/Paths.v
+theories/RFC0004/Collections.v
+theories/RFC0004/Induction.v
+theories/RFC0004/Purity.v
+theories/RFC0004/Discussion.v

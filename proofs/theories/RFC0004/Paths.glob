@@ -1,0 +1,587 @@
+DIGEST ef7c40dd5764681708e2978d5c32f57a
+FClef.RFC0004.Paths
+R27:32 Stdlib.ZArith.ZArith <> <> lib
+R34:37 Stdlib.Lists.List <> <> lib
+R39:42 Stdlib.Bool.Bool <> <> lib
+R44:46 Stdlib.micromega.Lia <> <> lib
+R56:68 Stdlib.Lists.List ListNotations <> mod
+R96:111 Clef.RFC0004.Language <> <> lib
+R113:129 Clef.RFC0004.Inference <> <> lib
+def 1339:1343 <> paths
+R1350:1353 Clef.RFC0004.Language <> stmt ind
+binder 1346:1346 <> c:1
+R1358:1361 Corelib.Init.Datatypes <> list ind
+R1364:1367 Corelib.Init.Datatypes <> list ind
+R1369:1372 Clef.RFC0004.Language <> bexp ind
+R1386:1386 Clef.RFC0004.Paths <> c:1 var
+R1397:1400 Clef.RFC0004.Language <> SSeq constr
+R1411:1418 Stdlib.Lists.List <> flat_map def
+R1465:1469 Clef.RFC0004.Paths <> paths:2 def
+binder 1425:1425 <> p:4
+R1430:1432 Corelib.Lists.ListDef <> map def
+R1453:1457 Clef.RFC0004.Paths <> paths:2 def
+binder 1439:1439 <> q:5
+R1445:1448 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R1444:1444 Clef.RFC0004.Paths <> p:4 var
+R1449:1449 Clef.RFC0004.Paths <> q:5 var
+R1479:1481 Clef.RFC0004.Language <> SIf constr
+R1517:1520 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R1494:1496 Corelib.Lists.ListDef <> map def
+R1508:1512 Clef.RFC0004.Paths <> paths:2 def
+R1499:1502 Corelib.Init.Datatypes <> cons constr
+R1521:1523 Corelib.Lists.ListDef <> map def
+R1542:1546 Clef.RFC0004.Paths <> paths:2 def
+R1526:1529 Corelib.Init.Datatypes <> cons constr
+R1532:1535 Clef.RFC0004.Language <> BNot constr
+R1561:1561 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R1564:1564 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R1562:1563 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+prf 1580:1595 <> length_paths_seq
+R1606:1609 Corelib.Init.Datatypes <> list ind
+R1612:1615 Corelib.Init.Datatypes <> list ind
+R1617:1620 Clef.RFC0004.Language <> bexp ind
+binder 1598:1599 <> L1:6
+binder 1601:1602 <> L2:7
+R1684:1686 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R1628:1633 Corelib.Init.Datatypes <> length def
+R1636:1643 Stdlib.Lists.List <> flat_map def
+R1681:1682 Clef.RFC0004.Paths <> L1:6 var
+binder 1650:1650 <> p:8
+R1655:1657 Corelib.Lists.ListDef <> map def
+R1677:1678 Clef.RFC0004.Paths <> L2:7 var
+binder 1664:1664 <> q:9
+R1670:1673 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R1669:1669 Clef.RFC0004.Paths <> p:8 var
+R1674:1674 Clef.RFC0004.Paths <> q:9 var
+R1697:1699 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R1688:1693 Corelib.Init.Datatypes <> length def
+R1695:1696 Clef.RFC0004.Paths <> L1:6 var
+R1700:1705 Corelib.Init.Datatypes <> length def
+R1707:1708 Clef.RFC0004.Paths <> L2:7 var
+R1788:1797 Stdlib.Lists.List <> length_app thm
+R1800:1809 Stdlib.Lists.List <> length_map thm
+R1788:1797 Stdlib.Lists.List <> length_app thm
+R1788:1797 Stdlib.Lists.List <> length_app thm
+R1800:1809 Stdlib.Lists.List <> length_map thm
+R1800:1809 Stdlib.Lists.List <> length_map thm
+prf 2265:2288 <> path_environments_double
+R2295:2297 Corelib.Init.Datatypes <> nat ind
+binder 2291:2291 <> k:10
+R2326:2328 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R2302:2307 Corelib.Init.Datatypes <> length def
+R2310:2314 Clef.RFC0004.Paths <> paths def
+R2317:2321 Clef.RFC0004.Inference <> chain def
+R2323:2323 Clef.RFC0004.Paths <> k:10 var
+R2331:2333 Stdlib.Arith.PeanoNat <> ::nat_scope:x_'^'_x not
+R2334:2334 Clef.RFC0004.Paths <> k:10 var
+R2403:2407 Clef.RFC0004.Paths <> paths def
+R2410:2414 Clef.RFC0004.Inference <> chain def
+R2417:2417 Corelib.Init.Datatypes <> S constr
+R2434:2441 Stdlib.Lists.List <> flat_map def
+R2495:2499 Clef.RFC0004.Paths <> paths def
+R2501:2506 Clef.RFC0004.Inference <> branch def
+binder 2448:2448 <> p:11
+R2453:2455 Corelib.Lists.ListDef <> map def
+R2476:2480 Clef.RFC0004.Paths <> paths def
+R2483:2487 Clef.RFC0004.Inference <> chain def
+binder 2462:2462 <> q:12
+R2468:2471 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R2467:2467 Clef.RFC0004.Paths <> p:11 var
+R2472:2472 Clef.RFC0004.Paths <> q:12 var
+R2403:2407 Clef.RFC0004.Paths <> paths def
+R2410:2414 Clef.RFC0004.Inference <> chain def
+R2417:2417 Corelib.Init.Datatypes <> S constr
+R2434:2441 Stdlib.Lists.List <> flat_map def
+R2495:2499 Clef.RFC0004.Paths <> paths def
+R2501:2506 Clef.RFC0004.Inference <> branch def
+binder 2448:2448 <> p:13
+R2453:2455 Corelib.Lists.ListDef <> map def
+R2476:2480 Clef.RFC0004.Paths <> paths def
+R2483:2487 Clef.RFC0004.Inference <> chain def
+binder 2462:2462 <> q:14
+R2468:2471 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R2467:2467 Clef.RFC0004.Paths <> p:13 var
+R2472:2472 Clef.RFC0004.Paths <> q:14 var
+R2521:2536 Clef.RFC0004.Paths <> length_paths_seq thm
+R2521:2536 Clef.RFC0004.Paths <> length_paths_seq thm
+R2521:2536 Clef.RFC0004.Paths <> length_paths_seq thm
+prf 2567:2582 <> NoDup_map_prefix
+R2589:2592 Clef.RFC0004.Language <> bexp ind
+binder 2585:2585 <> h:15
+R2600:2603 Corelib.Init.Datatypes <> list ind
+R2606:2609 Corelib.Init.Datatypes <> list ind
+R2611:2614 Clef.RFC0004.Language <> bexp ind
+binder 2596:2596 <> L:16
+R2629:2632 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R2622:2626 Stdlib.Lists.List <> NoDup ind
+R2628:2628 Clef.RFC0004.Paths <> L:16 var
+R2633:2637 Stdlib.Lists.List <> NoDup ind
+R2640:2642 Corelib.Lists.ListDef <> map def
+R2664:2664 Clef.RFC0004.Paths <> L:16 var
+binder 2649:2649 <> q:17
+R2657:2660 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R2654:2654 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R2656:2656 Stdlib.Lists.List ListNotations ::list_scope:'['_x_']' not
+R2655:2655 Clef.RFC0004.Paths <> h:15 var
+R2661:2661 Clef.RFC0004.Paths <> q:17 var
+R2773:2782 Stdlib.Lists.List <> in_map_iff thm
+R2773:2782 Stdlib.Lists.List <> in_map_iff thm
+prf 2919:2932 <> paths_distinct
+R2939:2941 Corelib.Init.Datatypes <> nat ind
+binder 2935:2935 <> k:18
+R2946:2950 Stdlib.Lists.List <> NoDup ind
+R2953:2957 Clef.RFC0004.Paths <> paths def
+R2960:2964 Clef.RFC0004.Inference <> chain def
+R2966:2966 Clef.RFC0004.Paths <> k:18 var
+R3059:3063 Clef.RFC0004.Paths <> paths def
+R3066:3070 Clef.RFC0004.Inference <> chain def
+R3073:3073 Corelib.Init.Datatypes <> S constr
+R3090:3097 Stdlib.Lists.List <> flat_map def
+R3151:3155 Clef.RFC0004.Paths <> paths def
+R3157:3162 Clef.RFC0004.Inference <> branch def
+binder 3104:3104 <> p:19
+R3109:3111 Corelib.Lists.ListDef <> map def
+R3132:3136 Clef.RFC0004.Paths <> paths def
+R3139:3143 Clef.RFC0004.Inference <> chain def
+binder 3118:3118 <> q:20
+R3124:3127 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R3123:3123 Clef.RFC0004.Paths <> p:19 var
+R3128:3128 Clef.RFC0004.Paths <> q:20 var
+R3059:3063 Clef.RFC0004.Paths <> paths def
+R3066:3070 Clef.RFC0004.Inference <> chain def
+R3073:3073 Corelib.Init.Datatypes <> S constr
+R3090:3097 Stdlib.Lists.List <> flat_map def
+R3151:3155 Clef.RFC0004.Paths <> paths def
+R3157:3162 Clef.RFC0004.Inference <> branch def
+binder 3104:3104 <> p:21
+R3109:3111 Corelib.Lists.ListDef <> map def
+R3132:3136 Clef.RFC0004.Paths <> paths def
+R3139:3143 Clef.RFC0004.Inference <> chain def
+binder 3118:3118 <> q:22
+R3124:3127 Corelib.Init.Datatypes <> ::list_scope:x_'++'_x not
+R3123:3123 Clef.RFC0004.Paths <> p:21 var
+R3128:3128 Clef.RFC0004.Paths <> q:22 var
+R3184:3192 Stdlib.Lists.List <> app_nil_r thm
+R3184:3192 Stdlib.Lists.List <> app_nil_r thm
+R3184:3192 Stdlib.Lists.List <> app_nil_r thm
+R3203:3211 Stdlib.Lists.List <> NoDup_app thm
+R3221:3236 Clef.RFC0004.Paths <> NoDup_map_prefix thm
+R3250:3265 Clef.RFC0004.Paths <> NoDup_map_prefix thm
+R3203:3211 Stdlib.Lists.List <> NoDup_app thm
+R3221:3236 Clef.RFC0004.Paths <> NoDup_map_prefix thm
+R3250:3265 Clef.RFC0004.Paths <> NoDup_map_prefix thm
+R3301:3310 Stdlib.Lists.List <> in_map_iff thm
+R3301:3310 Stdlib.Lists.List <> in_map_iff thm
+R3343:3352 Stdlib.Lists.List <> in_map_iff thm
+R3343:3352 Stdlib.Lists.List <> in_map_iff thm
+rec 3615:3622 <> interval
+proj 3640:3641 <> lo
+proj 3648:3649 <> hi
+R3645:3645 Corelib.Numbers.BinNums <> Z ind
+R3653:3653 Corelib.Numbers.BinNums <> Z ind
+def 3706:3711 <> in_itv
+R3718:3718 Corelib.Numbers.BinNums <> Z ind
+binder 3714:3714 <> v:26
+R3726:3733 Clef.RFC0004.Paths <> interval rec
+binder 3722:3722 <> i:27
+R3750:3753 Stdlib.ZArith.BinInt <> ::Z_scope:x_'<='_x_'<='_x not
+R3755:3758 Stdlib.ZArith.BinInt <> ::Z_scope:x_'<='_x_'<='_x not
+R3746:3747 Clef.RFC0004.Paths <> lo proj
+R3749:3749 Clef.RFC0004.Paths <> i:27 var
+R3754:3754 Clef.RFC0004.Paths <> v:26 var
+R3754:3754 Clef.RFC0004.Paths <> v:26 var
+R3759:3760 Clef.RFC0004.Paths <> hi proj
+R3762:3762 Clef.RFC0004.Paths <> i:27 var
+def 3925:3928 <> hull
+R3937:3944 Clef.RFC0004.Paths <> interval rec
+binder 3931:3931 <> i:28
+binder 3933:3933 <> j:29
+R3949:3956 Clef.RFC0004.Paths <> interval rec
+R3961:3963 Clef.RFC0004.Paths <> Itv constr
+R3966:3970 Stdlib.ZArith.BinInt Z min def
+R3973:3974 Clef.RFC0004.Paths <> lo proj
+R3976:3976 Clef.RFC0004.Paths <> i:28 var
+R3980:3981 Clef.RFC0004.Paths <> lo proj
+R3983:3983 Clef.RFC0004.Paths <> j:29 var
+R3988:3992 Stdlib.ZArith.BinInt Z max def
+R3995:3996 Clef.RFC0004.Paths <> hi proj
+R3998:3998 Clef.RFC0004.Paths <> i:28 var
+R4002:4003 Clef.RFC0004.Paths <> hi proj
+R4005:4005 Clef.RFC0004.Paths <> j:29 var
+prf 4223:4235 <> hull_is_sound
+R4244:4251 Clef.RFC0004.Paths <> interval rec
+binder 4238:4238 <> i:30
+binder 4240:4240 <> j:31
+R4259:4259 Corelib.Numbers.BinNums <> Z ind
+binder 4255:4255 <> v:32
+R4290:4293 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R4276:4279 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R4266:4271 Clef.RFC0004.Paths <> in_itv def
+R4273:4273 Clef.RFC0004.Paths <> v:32 var
+R4275:4275 Clef.RFC0004.Paths <> i:30 var
+R4280:4285 Clef.RFC0004.Paths <> in_itv def
+R4287:4287 Clef.RFC0004.Paths <> v:32 var
+R4289:4289 Clef.RFC0004.Paths <> j:31 var
+R4294:4299 Clef.RFC0004.Paths <> in_itv def
+R4301:4301 Clef.RFC0004.Paths <> v:32 var
+R4304:4307 Clef.RFC0004.Paths <> hull def
+R4309:4309 Clef.RFC0004.Paths <> i:30 var
+R4311:4311 Clef.RFC0004.Paths <> j:31 var
+R4331:4336 Clef.RFC0004.Paths <> in_itv def
+R4339:4342 Clef.RFC0004.Paths <> hull def
+prf 4724:4736 <> hull_is_least
+R4747:4754 Clef.RFC0004.Paths <> interval rec
+binder 4739:4739 <> i:33
+binder 4741:4741 <> j:34
+binder 4743:4743 <> k:35
+R4773:4776 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R4765:4768 Stdlib.ZArith.BinInt <> ::Z_scope:x_'<='_x not
+R4761:4762 Clef.RFC0004.Paths <> lo proj
+R4764:4764 Clef.RFC0004.Paths <> i:33 var
+R4769:4770 Clef.RFC0004.Paths <> hi proj
+R4772:4772 Clef.RFC0004.Paths <> i:33 var
+R4789:4794 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R4781:4784 Stdlib.ZArith.BinInt <> ::Z_scope:x_'<='_x not
+R4777:4778 Clef.RFC0004.Paths <> lo proj
+R4780:4780 Clef.RFC0004.Paths <> j:34 var
+R4785:4786 Clef.RFC0004.Paths <> hi proj
+R4788:4788 Clef.RFC0004.Paths <> j:34 var
+R4795:4795 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R4844:4850 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+binder 4803:4803 <> v:36
+R4830:4833 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R4816:4819 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R4806:4811 Clef.RFC0004.Paths <> in_itv def
+R4813:4813 Clef.RFC0004.Paths <> v:36 var
+R4815:4815 Clef.RFC0004.Paths <> i:33 var
+R4820:4825 Clef.RFC0004.Paths <> in_itv def
+R4827:4827 Clef.RFC0004.Paths <> v:36 var
+R4829:4829 Clef.RFC0004.Paths <> j:34 var
+R4834:4839 Clef.RFC0004.Paths <> in_itv def
+R4841:4841 Clef.RFC0004.Paths <> v:36 var
+R4843:4843 Clef.RFC0004.Paths <> k:35 var
+R4872:4875 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R4855:4858 Stdlib.ZArith.BinInt <> ::Z_scope:x_'<='_x not
+R4851:4852 Clef.RFC0004.Paths <> lo proj
+R4854:4854 Clef.RFC0004.Paths <> k:35 var
+R4859:4860 Clef.RFC0004.Paths <> lo proj
+R4863:4866 Clef.RFC0004.Paths <> hull def
+R4868:4868 Clef.RFC0004.Paths <> i:33 var
+R4870:4870 Clef.RFC0004.Paths <> j:34 var
+R4889:4892 Stdlib.ZArith.BinInt <> ::Z_scope:x_'<='_x not
+R4876:4877 Clef.RFC0004.Paths <> hi proj
+R4880:4883 Clef.RFC0004.Paths <> hull def
+R4885:4885 Clef.RFC0004.Paths <> i:33 var
+R4887:4887 Clef.RFC0004.Paths <> j:34 var
+R4893:4894 Clef.RFC0004.Paths <> hi proj
+R4896:4896 Clef.RFC0004.Paths <> k:35 var
+R4915:4920 Clef.RFC0004.Paths <> in_itv def
+R4923:4926 Clef.RFC0004.Paths <> hull def
+R4969:4970 Clef.RFC0004.Paths <> lo proj
+R4976:4984 Corelib.Init.Logic <> or_introl constr
+R4987:4990 Corelib.Init.Logic <> conj constr
+R4993:5001 Stdlib.ZArith.BinInt Z le_refl thm
+R4969:4970 Clef.RFC0004.Paths <> lo proj
+R4976:4984 Corelib.Init.Logic <> or_introl constr
+R4987:4990 Corelib.Init.Logic <> conj constr
+R4993:5001 Stdlib.ZArith.BinInt Z le_refl thm
+R5030:5031 Clef.RFC0004.Paths <> lo proj
+R5037:5045 Corelib.Init.Logic <> or_intror constr
+R5048:5051 Corelib.Init.Logic <> conj constr
+R5054:5062 Stdlib.ZArith.BinInt Z le_refl thm
+R5030:5031 Clef.RFC0004.Paths <> lo proj
+R5037:5045 Corelib.Init.Logic <> or_intror constr
+R5048:5051 Corelib.Init.Logic <> conj constr
+R5054:5062 Stdlib.ZArith.BinInt Z le_refl thm
+R5091:5092 Clef.RFC0004.Paths <> hi proj
+R5098:5106 Corelib.Init.Logic <> or_introl constr
+R5109:5112 Corelib.Init.Logic <> conj constr
+R5118:5126 Stdlib.ZArith.BinInt Z le_refl thm
+R5091:5092 Clef.RFC0004.Paths <> hi proj
+R5098:5106 Corelib.Init.Logic <> or_introl constr
+R5109:5112 Corelib.Init.Logic <> conj constr
+R5118:5126 Stdlib.ZArith.BinInt Z le_refl thm
+R5152:5153 Clef.RFC0004.Paths <> hi proj
+R5159:5167 Corelib.Init.Logic <> or_intror constr
+R5170:5173 Corelib.Init.Logic <> conj constr
+R5179:5187 Stdlib.ZArith.BinInt Z le_refl thm
+R5152:5153 Clef.RFC0004.Paths <> hi proj
+R5159:5167 Corelib.Init.Logic <> or_intror constr
+R5170:5173 Corelib.Init.Logic <> conj constr
+R5179:5187 Stdlib.ZArith.BinInt Z le_refl thm
+def 5405:5411 <> lt_rule
+R5418:5418 Corelib.Numbers.BinNums <> Z ind
+binder 5414:5414 <> n:37
+R5426:5433 Clef.RFC0004.Paths <> interval rec
+binder 5422:5422 <> i:38
+R5438:5441 Corelib.Init.Datatypes <> bool ind
+R5447:5450 Stdlib.ZArith.BinInt <> ::Z_scope:x_'<?'_x not
+R5446:5446 Clef.RFC0004.Paths <> n:37 var
+R5451:5452 Clef.RFC0004.Paths <> lo proj
+R5454:5454 Clef.RFC0004.Paths <> i:38 var
+prf 5464:5476 <> lt_rule_sound
+R5483:5483 Corelib.Numbers.BinNums <> Z ind
+binder 5479:5479 <> n:39
+R5491:5498 Clef.RFC0004.Paths <> interval rec
+binder 5487:5487 <> i:40
+R5506:5506 Corelib.Numbers.BinNums <> Z ind
+binder 5502:5502 <> v:41
+R5529:5532 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R5522:5524 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5511:5517 Clef.RFC0004.Paths <> lt_rule def
+R5519:5519 Clef.RFC0004.Paths <> n:39 var
+R5521:5521 Clef.RFC0004.Paths <> i:40 var
+R5525:5528 Corelib.Init.Datatypes <> true constr
+R5543:5546 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R5533:5538 Clef.RFC0004.Paths <> in_itv def
+R5540:5540 Clef.RFC0004.Paths <> v:41 var
+R5542:5542 Clef.RFC0004.Paths <> i:40 var
+R5548:5550 Stdlib.ZArith.BinInt <> ::Z_scope:x_'<'_x not
+R5547:5547 Clef.RFC0004.Paths <> n:39 var
+R5551:5551 Clef.RFC0004.Paths <> v:41 var
+R5568:5574 Clef.RFC0004.Paths <> lt_rule def
+R5577:5582 Clef.RFC0004.Paths <> in_itv def
+R5604:5611 Stdlib.ZArith.BinInt Z ltb_lt thm
+R5604:5611 Stdlib.ZArith.BinInt Z ltb_lt thm
+def 5930:5938 <> size_then
+R5942:5949 Clef.RFC0004.Paths <> interval rec
+R5954:5956 Clef.RFC0004.Paths <> Itv constr
+def 5976:5984 <> size_else
+R5988:5995 Clef.RFC0004.Paths <> interval rec
+R6000:6002 Clef.RFC0004.Paths <> Itv constr
+prf 6325:6352 <> hull_proves_the_shared_bound
+R6359:6361 Clef.RFC0004.Language <> var def
+binder 6355:6355 <> x:42
+R6411:6416 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R6404:6406 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6368:6374 Clef.RFC0004.Paths <> lt_rule def
+R6379:6382 Clef.RFC0004.Paths <> hull def
+R6384:6392 Clef.RFC0004.Paths <> size_then def
+R6394:6402 Clef.RFC0004.Paths <> size_else def
+R6407:6410 Corelib.Init.Datatypes <> true constr
+binder 6424:6425 <> st:43
+R6468:6471 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R6428:6433 Clef.RFC0004.Paths <> in_itv def
+R6436:6437 Clef.RFC0004.Paths <> st:43 var
+R6439:6439 Clef.RFC0004.Paths <> x:42 var
+R6443:6446 Clef.RFC0004.Paths <> hull def
+R6448:6456 Clef.RFC0004.Paths <> size_then def
+R6458:6466 Clef.RFC0004.Paths <> size_else def
+R6504:6506 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6472:6476 Clef.RFC0004.Language <> beval def
+R6478:6479 Clef.RFC0004.Paths <> st:43 var
+R6482:6484 Clef.RFC0004.Language <> BLt constr
+R6487:6490 Clef.RFC0004.Language <> ANum constr
+R6496:6499 Clef.RFC0004.Language <> AVar constr
+R6501:6501 Clef.RFC0004.Paths <> x:42 var
+R6507:6510 Corelib.Init.Datatypes <> true constr
+R6572:6579 Stdlib.ZArith.BinInt Z ltb_lt thm
+R6572:6579 Stdlib.ZArith.BinInt Z ltb_lt thm
+R6591:6603 Clef.RFC0004.Paths <> lt_rule_sound thm
+R6608:6611 Clef.RFC0004.Paths <> hull def
+R6613:6621 Clef.RFC0004.Paths <> size_then def
+R6623:6631 Clef.RFC0004.Paths <> size_else def
+R6591:6603 Clef.RFC0004.Paths <> lt_rule_sound thm
+R6608:6611 Clef.RFC0004.Paths <> hull def
+R6613:6621 Clef.RFC0004.Paths <> size_then def
+R6623:6631 Clef.RFC0004.Paths <> size_else def
+prf 7171:7193 <> hull_is_exact_falsified
+R7199:7201 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R7390:7390 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R7216:7223 Clef.RFC0004.Paths <> interval rec
+binder 7210:7210 <> i:44
+binder 7212:7212 <> j:45
+R7231:7233 Clef.RFC0004.Language <> var def
+binder 7227:7227 <> x:46
+R7241:7244 Clef.RFC0004.Language <> bexp ind
+binder 7237:7237 <> b:47
+R7255:7255 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R7322:7333 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+binder 7263:7264 <> st:48
+R7301:7304 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R7282:7285 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R7267:7272 Clef.RFC0004.Paths <> in_itv def
+R7275:7276 Clef.RFC0004.Paths <> st:48 var
+R7278:7278 Clef.RFC0004.Paths <> x:46 var
+R7281:7281 Clef.RFC0004.Paths <> i:44 var
+R7286:7291 Clef.RFC0004.Paths <> in_itv def
+R7294:7295 Clef.RFC0004.Paths <> st:48 var
+R7297:7297 Clef.RFC0004.Paths <> x:46 var
+R7300:7300 Clef.RFC0004.Paths <> j:45 var
+R7315:7317 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7305:7309 Clef.RFC0004.Language <> beval def
+R7311:7312 Clef.RFC0004.Paths <> st:48 var
+R7314:7314 Clef.RFC0004.Paths <> b:47 var
+R7318:7321 Corelib.Init.Datatypes <> true constr
+binder 7341:7342 <> st:49
+R7369:7372 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R7345:7350 Clef.RFC0004.Paths <> in_itv def
+R7353:7354 Clef.RFC0004.Paths <> st:49 var
+R7356:7356 Clef.RFC0004.Paths <> x:46 var
+R7360:7363 Clef.RFC0004.Paths <> hull def
+R7365:7365 Clef.RFC0004.Paths <> i:44 var
+R7367:7367 Clef.RFC0004.Paths <> j:45 var
+R7383:7385 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7373:7377 Clef.RFC0004.Language <> beval def
+R7379:7380 Clef.RFC0004.Paths <> st:49 var
+R7382:7382 Clef.RFC0004.Paths <> b:47 var
+R7386:7389 Corelib.Init.Datatypes <> true constr
+binder 7436:7437 <> st:50
+R7498:7529 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R7467:7470 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R7440:7445 Clef.RFC0004.Paths <> in_itv def
+R7448:7449 Clef.RFC0004.Paths <> st:50 var
+R7458:7466 Clef.RFC0004.Paths <> size_then def
+R7471:7476 Clef.RFC0004.Paths <> in_itv def
+R7479:7480 Clef.RFC0004.Paths <> st:50 var
+R7489:7497 Clef.RFC0004.Paths <> size_else def
+R7574:7576 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7530:7534 Clef.RFC0004.Language <> beval def
+R7536:7537 Clef.RFC0004.Paths <> st:50 var
+R7540:7543 Clef.RFC0004.Language <> BNot constr
+R7546:7548 Clef.RFC0004.Language <> BEq constr
+R7551:7554 Clef.RFC0004.Language <> AVar constr
+R7564:7567 Clef.RFC0004.Language <> ANum constr
+R7577:7580 Corelib.Init.Datatypes <> true constr
+binder 7436:7437 <> st:51
+R7498:7529 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R7467:7470 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R7440:7445 Clef.RFC0004.Paths <> in_itv def
+R7448:7449 Clef.RFC0004.Paths <> st:51 var
+R7458:7466 Clef.RFC0004.Paths <> size_then def
+R7471:7476 Clef.RFC0004.Paths <> in_itv def
+R7479:7480 Clef.RFC0004.Paths <> st:51 var
+R7489:7497 Clef.RFC0004.Paths <> size_else def
+R7574:7576 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7530:7534 Clef.RFC0004.Language <> beval def
+R7536:7537 Clef.RFC0004.Paths <> st:51 var
+R7540:7543 Clef.RFC0004.Language <> BNot constr
+R7546:7548 Clef.RFC0004.Language <> BEq constr
+R7551:7554 Clef.RFC0004.Language <> AVar constr
+R7564:7567 Clef.RFC0004.Language <> ANum constr
+R7577:7580 Corelib.Init.Datatypes <> true constr
+R7610:7615 Clef.RFC0004.Paths <> in_itv def
+R7675:7678 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R7670:7672 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7687:7689 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7675:7678 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R7670:7672 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7687:7689 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7772:7777 Clef.RFC0004.Paths <> in_itv def
+R7802:7805 Clef.RFC0004.Paths <> hull def
+R7807:7815 Clef.RFC0004.Paths <> size_then def
+R7817:7825 Clef.RFC0004.Paths <> size_else def
+R7772:7777 Clef.RFC0004.Paths <> in_itv def
+R7802:7805 Clef.RFC0004.Paths <> hull def
+R7807:7815 Clef.RFC0004.Paths <> size_then def
+R7817:7825 Clef.RFC0004.Paths <> size_else def
+R7841:7846 Clef.RFC0004.Paths <> in_itv def
+R7879:7887 Clef.RFC0004.Paths <> size_then def
+R7889:7897 Clef.RFC0004.Paths <> size_else def
+R7879:7887 Clef.RFC0004.Paths <> size_then def
+R7889:7897 Clef.RFC0004.Paths <> size_else def
+def 8280:8285 <> all_of
+R8292:8295 Corelib.Init.Datatypes <> list ind
+R8297:8300 Clef.RFC0004.Language <> bexp ind
+binder 8288:8288 <> G:52
+R8305:8308 Clef.RFC0004.Language <> bexp ind
+R8321:8321 Clef.RFC0004.Paths <> G:52 var
+R8332:8333 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R8338:8342 Clef.RFC0004.Language <> BTrue constr
+R8349:8352 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R8359:8362 Clef.RFC0004.Language <> BAnd constr
+R8367:8372 Clef.RFC0004.Paths <> all_of:53 def
+def 8508:8513 <> any_of
+R8520:8523 Corelib.Init.Datatypes <> list ind
+R8526:8529 Corelib.Init.Datatypes <> list ind
+R8531:8534 Clef.RFC0004.Language <> bexp ind
+binder 8516:8516 <> E:55
+R8540:8543 Clef.RFC0004.Language <> bexp ind
+R8556:8556 Clef.RFC0004.Paths <> E:55 var
+R8567:8568 Stdlib.Lists.List ListNotations ::list_scope:'['_']' not
+R8573:8578 Clef.RFC0004.Language <> BFalse constr
+R8585:8588 Corelib.Init.Datatypes <> ::list_scope:x_'::'_x not
+R8595:8597 Clef.RFC0004.Language <> BOr constr
+R8600:8605 Clef.RFC0004.Paths <> all_of def
+R8611:8616 Clef.RFC0004.Paths <> any_of:56 def
+prf 8636:8647 <> all_of_holds
+R8655:8659 Clef.RFC0004.Language <> state def
+binder 8650:8651 <> st:58
+R8667:8670 Corelib.Init.Datatypes <> list ind
+R8672:8675 Clef.RFC0004.Language <> bexp ind
+binder 8663:8663 <> G:59
+R8706:8710 Corelib.Init.Logic <> ::type_scope:x_'<->'_x not
+R8699:8701 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8680:8684 Clef.RFC0004.Language <> beval def
+R8686:8687 Clef.RFC0004.Paths <> st:58 var
+R8690:8695 Clef.RFC0004.Paths <> all_of def
+R8697:8697 Clef.RFC0004.Paths <> G:59 var
+R8702:8705 Corelib.Init.Datatypes <> true constr
+R8711:8715 Clef.RFC0004.Language <> holds def
+R8717:8718 Clef.RFC0004.Paths <> st:58 var
+R8720:8720 Clef.RFC0004.Paths <> G:59 var
+R8794:8802 Clef.RFC0004.Language <> holds_nil thm
+R8794:8802 Clef.RFC0004.Language <> holds_nil thm
+R8832:8844 Stdlib.Bool.Bool <> andb_true_iff thm
+R8851:8860 Clef.RFC0004.Language <> holds_cons thm
+R8832:8844 Stdlib.Bool.Bool <> andb_true_iff thm
+R8832:8844 Stdlib.Bool.Bool <> andb_true_iff thm
+R8851:8860 Clef.RFC0004.Language <> holds_cons thm
+R8851:8860 Clef.RFC0004.Language <> holds_cons thm
+prf 9118:9139 <> disjunctive_join_exact
+R9146:9149 Corelib.Init.Datatypes <> list ind
+R9152:9155 Corelib.Init.Datatypes <> list ind
+R9157:9160 Clef.RFC0004.Language <> bexp ind
+binder 9142:9142 <> E:60
+R9170:9174 Clef.RFC0004.Language <> state def
+binder 9165:9166 <> st:61
+R9207:9211 Corelib.Init.Logic <> ::type_scope:x_'<->'_x not
+R9200:9202 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9181:9185 Clef.RFC0004.Language <> beval def
+R9187:9188 Clef.RFC0004.Paths <> st:61 var
+R9191:9196 Clef.RFC0004.Paths <> any_of def
+R9198:9198 Clef.RFC0004.Paths <> E:60 var
+R9203:9206 Corelib.Init.Datatypes <> true constr
+R9212:9218 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R9220:9221 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 9219:9219 <> G:62
+R9228:9231 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R9222:9223 Stdlib.Lists.List <> In def
+R9227:9227 Clef.RFC0004.Paths <> E:60 var
+R9225:9225 Clef.RFC0004.Paths <> G:62 var
+R9232:9236 Clef.RFC0004.Language <> holds def
+R9238:9239 Clef.RFC0004.Paths <> st:61 var
+R9241:9241 Clef.RFC0004.Paths <> G:62 var
+R9346:9357 Stdlib.Bool.Bool <> orb_true_iff thm
+R9364:9375 Clef.RFC0004.Paths <> all_of_holds thm
+R9346:9357 Stdlib.Bool.Bool <> orb_true_iff thm
+R9346:9357 Stdlib.Bool.Bool <> orb_true_iff thm
+R9364:9375 Clef.RFC0004.Paths <> all_of_holds thm
+R9364:9375 Clef.RFC0004.Paths <> all_of_holds thm
+prf 9542:9552 <> any_of_size
+R9559:9562 Corelib.Init.Datatypes <> list ind
+R9565:9568 Corelib.Init.Datatypes <> list ind
+R9570:9573 Clef.RFC0004.Language <> bexp ind
+binder 9555:9555 <> E:63
+R9588:9591 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R9580:9585 Corelib.Init.Datatypes <> length def
+R9587:9587 Clef.RFC0004.Paths <> E:63 var
+R9592:9596 Clef.RFC0004.Language <> bsize def
+R9599:9604 Clef.RFC0004.Paths <> any_of def
+R9606:9606 Clef.RFC0004.Paths <> E:63 var
+prf 10003:10024 <> disjunctive_join_grows
+R10031:10033 Corelib.Init.Datatypes <> nat ind
+binder 10027:10027 <> k:64
+R10044:10047 Corelib.Init.Peano <> ::nat_scope:x_'<='_x not
+R10040:10042 Stdlib.Arith.PeanoNat <> ::nat_scope:x_'^'_x not
+R10043:10043 Clef.RFC0004.Paths <> k:64 var
+R10048:10052 Clef.RFC0004.Language <> bsize def
+R10055:10060 Clef.RFC0004.Paths <> any_of def
+R10063:10067 Clef.RFC0004.Paths <> paths def
+R10070:10074 Clef.RFC0004.Inference <> chain def
+R10076:10076 Clef.RFC0004.Paths <> k:64 var
+R10107:10130 Clef.RFC0004.Paths <> path_environments_double thm
+R10107:10130 Clef.RFC0004.Paths <> path_environments_double thm
+R10107:10130 Clef.RFC0004.Paths <> path_environments_double thm
+R10139:10149 Clef.RFC0004.Paths <> any_of_size thm
+R10139:10149 Clef.RFC0004.Paths <> any_of_size thm

@@ -8,6 +8,8 @@ obj/
 *.vok
 *.vos
 .*.aux
+.lia.cache
+.nia.cache
 
 # Site output, and the pages Site.fs generates from site/pages.
 site/output/
